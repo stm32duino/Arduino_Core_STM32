@@ -597,7 +597,7 @@ size_t Uart::write(const uint8_t *buffer, size_t size)
     ret = 0;
   } else {
     size_t size_intermediate;
-    size_t available = availableForWrite();
+    size_t available;
     size_t available_till_buffer_end = SERIAL_TX_BUFFER_SIZE - _serial.tx_head;
 
     _written = true;
@@ -610,7 +610,7 @@ size_t Uart::write(const uint8_t *buffer, size_t size)
 
     // If the output buffer is full, there's nothing for it other than to
     // wait for the interrupt handler to free space
-    while (!availableForWrite()) {
+    while ((available = availableForWrite()) == 0) {
       // nop, the interrupt handler will free up space for us
     }
 
