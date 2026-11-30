@@ -101,13 +101,19 @@ It is also possible to change the default pins used by the `Wire` instance using
 ### Enable general call mode
 Available in core version greater than **1.5.0**
 
-Adding `true` as last parameters of the 3 `Wire::begin()` methods will enable the general call mode otherwise `false` per default:
+Adding `true` as last parameters of the `Wire::begin()` methods will enable the general call mode otherwise `false` per default:
 
-* `void begin(bool generalCall = false)`
-* `void begin(uint8_t, bool generalCall = false)`
-* `void begin(int, bool generalCall = false)`
+* `void begin(bool generalCall)`
+* `void begin(uint8_t address)` (general call disabled)
+* `void begin(uint8_t address, bool generalCall, bool NoStretchMode)`
+* `void begin(int address, bool generalCall = false, bool NoStretchMode = false)`
+
+`NoStretchMode` set to `true` disables the clock stretching (slave mode).
+
+A `uint8_t` address with only the `generalCall` parameter (`Wire.begin(addr, true);`) is handled by the `int` overload.
 
 #### Example
+`Wire.begin(true);` or `Wire.begin(0x70,true);`
 `Wire.begin(true);` or `Wire.begin(0x70,true);`
 
 ## I2C buffer management

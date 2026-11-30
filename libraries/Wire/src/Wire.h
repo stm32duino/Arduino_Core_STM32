@@ -198,10 +198,9 @@ class TwoWire : public arduino::HardwareI2C {
      * any other address initializes it as slave using this address.
      * @param address 7-bit own address for slave mode, 0x01 for master mode.
      * @param generalCall true to enable the general call address.
-     *                    Default: false.
-     * @param NoStretchMode true to disable clock stretching. Default: false.
+     * @param NoStretchMode true to disable clock stretching.
      */
-    void begin(uint8_t address, bool generalCall = false, bool NoStretchMode = false);
+    void begin(uint8_t address, bool generalCall, bool NoStretchMode);
     /**
      * @brief Initialize the TWI interface as master or slave.
      *
