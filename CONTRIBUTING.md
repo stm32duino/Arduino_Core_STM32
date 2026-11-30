@@ -46,29 +46,49 @@ to read log of changes.
 
 Your commits need to be atomic which allows the repository to remain flexible after merging.
 
+Commit messages follow the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) format:
+```
+<type>(<scope>): <summary>
+```
+The scope is optional.
+
+- **type**: `feat`, `fix`, `perf`, `refactor`, `docs`, `ci`, `build`, `chore`, `style`, `test` or `revert`.
+- **scope**: the area touched, for example `core`, `system`, `uart`, `usb`, `i2c`, `spi`, `timer`, `cmake`, `ci`, `docs`,
+`variants` (or the STM32 series in lowercase such as `h5`, `c5`, `wl3` for series-wide changes).
+Check `git log` to reuse the scopes already in use.
+- A breaking change is marked with `!` before the colon (`feat(api)!: ...`) or with a `BREAKING CHANGE:` footer.
+
 If you did not read the following 7 points before or just want to fresh up. Please read up on them on this [website](https://chris.beams.io/posts/git-commit) by Chris Beams.
+They apply with the adaptations listed in points 2, 3 and 5.
 
 1. Separate subject from body with a blank line
-2. Limit the subject line (first line) to 50 characters
-3. Capitalize the subject line
+2. Limit the subject line (first line) to 50 characters if possible, 72 at most (the `type(scope): ` prefix counts)
+3. Start the summary after the prefix with a lowercase letter (except for acronyms and identifiers such as `HAL` or `I3C`)
 4. Do not end the subject line with a period `(.)`
 5. Use the imperative mood in the subject line.
-This should be in the written as giving an instruction for example "Fixed save-as bug" (it shows what the PR achieves when merging it)
+This should be in the written as giving an instruction for example "fix save-as bug" (it shows what the PR achieves when merging it)
 6. Wrap body at 72 characters
 7. Use the body to explain what, why and how
 
-If your pull request fixes, closes or resolves an issue please reference it in the body with the following [syntax](https://help.github.com/articles/closing-issues-via-commit-messages/). Also see the last lines of the following example.
+Every commit must be signed off (`git commit -s`).
+This adds a `Signed-off-by: Your Name <your.email@example.com>` trailer.
 
-A general example with these 7 guidelines in mind is shown below (from the same website of [Chris Beams](https://chris.beams.io/posts/git-commit)):
+If an AI assistant helped to write the change, add an `Assisted-by: <tool>: <model>` trailer
+(for example `Assisted-by: GitHub Copilot: claude-sonnet-5.5`).
+Do not use `Co-authored-by:` for this, it is reserved for human co-authors.
+You remain responsible for the change and must review it before submitting.
+If your pull request fixes, closes or resolves an issue please reference it in the body with the following [syntax](https://help.github.com/articles/closing-issues-via-commit-messages/). Also see the last lines of the following example.
+For an issue of another repository use the full form `owner/repo#123`.
+
+A general example with these guidelines in mind is shown below:
 ```
-Summarize changes in around 50 characters or less
+fix(uart): use no parity for the debug UART
 
 More detailed explanatory text, if necessary. Wrap it to about 72
-characters or so. In some contexts, the first line is treated as the
-subject of the commit and the rest of the text as the body. The
-blank line separating the summary from the body is critical (unless
-you omit the body entirely); various tools like `log`, `shortlog`
-and `rebase` can get confused if you run the two together.
+characters or so. The blank line separating the summary from the
+body is critical (unless you omit the body entirely); various tools
+like `log`, `shortlog` and `rebase` can get confused if you run the
+two together.
 
 Explain the problem that this commit is solving. Focus on why you
 are making this change as opposed to how (the code explains that).
@@ -79,15 +99,13 @@ Further paragraphs come after blank lines.
 
  - Bullet points are okay, too
 
- - Typically a hyphen or asterisk is used for the bullet, preceded
-   by a single space, with blank lines in between, but conventions
-   vary here
-
 If you use an issue tracker, put references to them at the bottom,
 like this:
 
-Resolves: #123
-See also: #456, #789
+Fixes: #123
+Refs: #456, #789
+Assisted-by: GitHub Copilot: claude-sonnet-5.5
+Signed-off-by: Your Name <your.email@example.com>
 ```
 
 ### 5. Rebasing pull requests
