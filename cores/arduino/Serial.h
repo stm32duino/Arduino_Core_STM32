@@ -533,6 +533,14 @@ class Uart : public arduino::HardwareSerial {
      * @brief Reconfigure the UART for low-power operation.
      */
     void configForLowPower(void);
+    /**
+     * @brief Wait until there is free space in the TX buffer.
+     *
+     * The TX interrupt is polled if it can't be executed (interrupts disabled,
+     * call from a high priority exception).
+     * @return The free space in bytes, 0 if it can't be freed.
+     */
+    size_t waitTxSpace(void);
 };
 
 

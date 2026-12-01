@@ -573,7 +573,12 @@ void Uart::flush(uint32_t timeout)
   if (_written) {
     uint32_t tickstart = HAL_GetTick();
     while ((_serial.tx_head != _serial.tx_tail)) {
-      // the interrupt handler will free up space for us
+      // the interrupt handler will free up space for us, unless it can't
+      // be executed: then process its events here
+      if (uart_irq_poll(&_serial) == UART_IRQ_UNAVAILABLE) {
+        // nothing can make the transmission progress, don't wait for ever
+        break;
+      }
       // Only manage timeout if any
       if ((timeout != 0) && ((HAL_GetTick() - tickstart) >= timeout)) {
         // clear any transmit data
@@ -586,6 +591,21 @@ void Uart::flush(uint32_t timeout)
   }
 }
 
+size_t Uart::waitTxSpace(void)
+{
+  size_t space;
+  // If the output buffer is full, there's nothing for it other than to
+  // wait for the interrupt handler to free space
+  while ((space = availableForWrite()) == 0) {
+    // The interrupt handler will free up space for us, unless it can't be
+    // executed: then process its events here
+    if (uart_irq_poll(&_serial) == UART_IRQ_UNAVAILABLE) {
+      break;
+    }
+  }
+  return space;
+}
+
 size_t Uart::write(const uint8_t *buffer, size_t size)
 {
   size_t ret = size;
@@ -596,10 +616,6 @@ size_t Uart::write(const uint8_t *buffer, size_t size)
   if (!_ready) {
     ret = 0;
   } else {
-    size_t size_intermediate;
-    size_t available;
-    size_t available_till_buffer_end = SERIAL_TX_BUFFER_SIZE - _serial.tx_head;
-
     _written = true;
     if (isHalfDuplex()) {
       if (_rx_enabled) {
@@ -608,21 +624,29 @@ size_t Uart::write(const uint8_t *buffer, size_t size)
       }
     }
 
-    // If the output buffer is full, there's nothing for it other than to
-    // wait for the interrupt handler to free space
-    while ((available = availableForWrite()) == 0) {
-      // nop, the interrupt handler will free up space for us
+    size_t size_intermediate;
+    size_t available = availableForWrite();
+    if (available == 0) {
+      available = waitTxSpace();
     }
+    size_t available_till_buffer_end = SERIAL_TX_BUFFER_SIZE - _serial.tx_head;
 
     // HAL doesn't manage rollover, so split transfer till end of TX buffer
     // Also, split transfer according to available space in buffer
-    while ((size > available_till_buffer_end) || (size > available)) {
+    while ((available != 0) && ((size > available_till_buffer_end) || (size > available))) {
       size_intermediate = min(available, available_till_buffer_end);
       write(buffer, size_intermediate);
       size -= size_intermediate;
       buffer += size_intermediate;
-      available = availableForWrite();
+      available = waitTxSpace();
       available_till_buffer_end = SERIAL_TX_BUFFER_SIZE - _serial.tx_head;
+    }
+
+    if (available == 0) {
+      // The TX interrupt can't free space and can't be polled: drop the
+      // remaining data instead of waiting for ever
+      ret -= size;
+      size = 0;
     }
 
     // Copy data to buffer. Take into account rollover if necessary.
@@ -662,7 +686,7 @@ size_t Uart::write(const uint8_t *buffer, size_t size)
 
     __set_PRIMASK(primask);
   }
-  /* Return 0 if not ready else requested transfer size */
+  /* Return 0 if not ready, else the number of bytes queued */
   return ret;
 }
 
