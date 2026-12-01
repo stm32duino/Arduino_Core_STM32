@@ -351,6 +351,31 @@ void uart_attach_tx_callback(serial_t *obj, int (*callback)(serial_t *), size_t 
  * @return Non-zero if the TX transaction is ongoing, 0 otherwise.
  */
 uint8_t serial_tx_active(serial_t *obj);
+
+/**
+ * @brief Result of uart_irq_poll().
+ */
+typedef enum {
+  /** The U(S)ART interrupt can be executed: just wait for it. */
+  UART_IRQ_AVAILABLE,
+  /** The U(S)ART interrupt is blocked: its events have been processed by hand. */
+  UART_IRQ_POLLED,
+  /** The U(S)ART interrupt is blocked and can't be polled: waiting is endless. */
+  UART_IRQ_UNAVAILABLE
+} uart_irq_status_t;
+
+/**
+ * @brief Let a transfer progress when the U(S)ART interrupt can't be executed.
+ *
+ * It is the case when interrupts are disabled (PRIMASK, BASEPRI), or when called
+ * from an exception of an equal or higher priority than the U(S)ART interrupt
+ * (SysTick, HardFault, ...). The pending events are then processed by calling
+ * the HAL IRQ handler, as if the interrupt occurred.
+ * To be called in the loops which wait for the end of a transfer.
+ * @param obj The serial object.
+ * @return The status, see uart_irq_status_t.
+ */
+uart_irq_status_t uart_irq_poll(serial_t *obj);
 /**
  * @brief Determine if the serial peripheral is already in use for RX.
  * @param obj The serial object.

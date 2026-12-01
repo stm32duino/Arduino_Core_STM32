@@ -948,7 +948,8 @@ size_t uart_debug_write(uint8_t *data, uint32_t size)
   }
 
   while (serial_tx_active(obj)) {
-    if ((HAL_GetTick() - tickstart) >= TX_TIMEOUT) {
+    if ((uart_irq_poll(obj) == UART_IRQ_UNAVAILABLE)
+        || ((HAL_GetTick() - tickstart) >= TX_TIMEOUT)) {
       return 0;
     }
   }
@@ -967,6 +968,60 @@ uint8_t serial_tx_active(serial_t *obj)
 #else
   return ((HAL_UART_GetState(uart_handlers[obj->index]) & HAL_UART_STATE_BUSY_TX) == HAL_UART_STATE_BUSY_TX);
 #endif
+}
+
+/**
+  * @brief Check if the U(S)ART interrupt can't be executed now
+  * @param obj Pointer on the serial object
+  * @return true if the interrupt is masked or can't preempt the current context
+  */
+static bool uart_irq_blocked(serial_t *obj)
+{
+  bool blocked = (__get_PRIMASK() != 0U);
+
+  /* NVIC_GetPriority() returns the priority without the unused low bits.
+   * It reads the NVIC (slow), only do it when needed: this function is called
+   * in loops waiting for the interrupt. */
+#if defined(__CORTEX_M) && (__CORTEX_M > 0U)
+  if (!blocked) {
+    uint32_t basepri = __get_BASEPRI();
+    /* BASEPRI masks the interrupts with a priority value greater or equal */
+    blocked = (basepri != 0U)
+              && ((NVIC_GetPriority(obj->irq) << (8U - __NVIC_PRIO_BITS)) >= basepri);
+  }
+#endif
+
+  if (!blocked) {
+    uint32_t ipsr = __get_IPSR();
+    if (ipsr != 0U) {
+      /* NMI and HardFault (exception 2 and 3) have a fixed priority, above any interrupt.
+       * Otherwise, an exception can't be preempted by one of an equal or lower priority */
+      blocked = (ipsr < 4U)
+                || (NVIC_GetPriority((IRQn_Type)((int32_t)ipsr - 16)) <= NVIC_GetPriority(obj->irq));
+    }
+  }
+  return blocked;
+}
+
+uart_irq_status_t uart_irq_poll(serial_t *obj)
+{
+  uart_irq_status_t status = UART_IRQ_AVAILABLE;
+
+  if (uart_irq_blocked(obj)) {
+    /* The HAL handler is not reentrant: don't call it from the U(S)ART interrupt itself
+     * (e.g. from a hook) or if it has been preempted. The latter can't be detected on Cortex-M0(+) */
+    bool reentrant = (__get_IPSR() == ((uint32_t)obj->irq + 16U));
+#if defined(__CORTEX_M) && (__CORTEX_M > 0U)
+    reentrant = reentrant || (NVIC_GetActive(obj->irq) != 0U);
+#endif
+    if (reentrant) {
+      status = UART_IRQ_UNAVAILABLE;
+    } else {
+      HAL_UART_IRQHandler(uart_handlers[obj->index]);
+      status = UART_IRQ_POLLED;
+    }
+  }
+  return status;
 }
 
 /*
