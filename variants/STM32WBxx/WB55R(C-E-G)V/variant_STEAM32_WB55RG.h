@@ -115,8 +115,8 @@
 #define P14                     PB14
 #define P15                     PB15
 #define P16                     PE4
-#define P19                     PC1
-#define P20                     PC0
+#define P19                     PC0
+#define P20                     PC1
 #define P24                     GPIO3
 #define P25                     GPIO4
 #define P28                     GPIO1
