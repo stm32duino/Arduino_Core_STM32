@@ -179,12 +179,14 @@
 #define PIN_WIRE_SCL            I2C_EXT_SCL
 
 // Timer Definitions
-// Use TIM6/TIM7 when possible as servo and tone don't need GPIO output pin
+// No TIM6/TIM7 on STM32WB55. TIM17 has no default PWM pin on the edge
+// connector, so tone() (used with the on-board buzzer) does not disturb
+// analogWrite(). Servo takes TIM16, shared with analogWrite() on P10 (PA6).
 #ifndef TIMER_TONE
-  #define TIMER_TONE            TIM16
+  #define TIMER_TONE            TIM17
 #endif
 #ifndef TIMER_SERVO
-  #define TIMER_SERVO           TIM17
+  #define TIMER_SERVO           TIM16
 #endif
 
 // UART Definitions
