@@ -1,6 +1,6 @@
 # STM32CubeWB HAL Driver MCU Component
 
-![latest tag](https://img.shields.io/github/v/tag/STMicroelectronics/stm32wbxx_hal_driver.svg?color=brightgreen)
+![tag](https://img.shields.io/badge/tag-v1.14.8-brightgreen.svg)
 
 ## Overview
 
