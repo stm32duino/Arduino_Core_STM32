@@ -58,8 +58,10 @@ The reference is part of the versioned site and is published at `/<version>/doxy
 
 ### Comment conventions
 
-- API contracts (`@brief`, `@param`, `@return`, `@note`) are written in the header files. Do not duplicate them in the source file.
-- Static and source-only functions are documented directly above their definition in the `.c`/`.cpp` file.
+- Put public API contracts in header files (`.h` / `.hpp`): `@brief`, `@param`, `@return` or `@retval`, applicable `@throw` / `@throws`, and usage notes. Keep headers focused on behavior and usage, not implementation details.
+- Put implementation details, algorithm steps, and ordinary code comments in source files (`.c` / `.cpp`); do not duplicate a header's Doxygen block in the source.
+- Document static or otherwise source-only functions directly above their definition in the `.c`/`.cpp` file.
+- Keep parameter names consistent between header declarations and source definitions.
 - The ST HAL, LL and CMSIS drivers (`system/Drivers`), the middlewares (`system/Middlewares`) and `cores/arduino/api` (ArduinoCore-API) are excluded from the reference.
 - Only documented items are listed (`EXTRACT_ALL = NO`).
 - Code under a guard such as `HAL_TIM_MODULE_ENABLED` is only documented if the macro is listed in `PREDEFINED` in `doxygen/Doxyfile`. Add the macro there when a new guard hides documented code.
