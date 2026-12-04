@@ -227,7 +227,7 @@ class HardwareTimer {
 
     /**
      * @brief Configure hardwareTimer prescaler
-     * @param prescaler Prescaler factor
+     * @param prescaler Prescaler factor, limited to [1..65536]
      */
     void setPrescaleFactor(uint32_t prescaler);
     /**
@@ -243,6 +243,9 @@ class HardwareTimer {
      *        immediately, but become effective at the next update event
      *        (usually the next timer overflow). See setPreloadEnable()
      *        for controlling this behaviour.
+     *        Tick and time requests saturate at the hardware limit. Zero hertz
+     *        leaves the configuration unchanged. Requests above the timer
+     *        clock select a one-tick period.
      * @param overflow Overflow value, depends on format parameter
      * @param format Format of overflow parameter. If omitted default format
      *               is Tick
@@ -251,7 +254,7 @@ class HardwareTimer {
      *                            overflow
      *           HERTZ_FORMAT:    overflow is the frequency in hertz for overflow
      */
-    void setOverflow(uint32_t overflow, TimerFormat_t format = TICK_FORMAT);
+    void setOverflow(uint64_t overflow, TimerFormat_t format = TICK_FORMAT);
     /**
      * @brief Retrieve overflow (rollover) value from hardware register
      * @param format Format of returned value. If omitted default format is Tick
@@ -260,7 +263,7 @@ class HardwareTimer {
      *           MICROSEC_FORMAT: return number of microsecondes for overflow
      *           HERTZ_FORMAT:    return frequency in hertz for overflow
      */
-    uint32_t getOverflow(TimerFormat_t format = TICK_FORMAT);
+    uint64_t getOverflow(TimerFormat_t format = TICK_FORMAT);
 
     /**
      * @brief All in one function to configure PWM
