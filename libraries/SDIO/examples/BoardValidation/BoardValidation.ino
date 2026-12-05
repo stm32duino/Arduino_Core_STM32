@@ -1,12 +1,17 @@
 #include <Arduino.h>
 #include <SDIO.h>
-#include <SDIOExampleClock.h>
 
 // Set to 1 for MMC/eMMC 8-bit validation. H562 in LQFP64 can only use
 // MMC 1/4-bit: change VALIDATION_WIDTH accordingly on that package.
 #ifndef SDIO_VALIDATION_MMC
 #define SDIO_VALIDATION_MMC 0
 #endif
+
+#if defined(STM32_SDIO_ENABLED) && \
+    ((!SDIO_VALIDATION_MMC && defined(HAL_SD_MODULE_ENABLED)) || \
+     (SDIO_VALIDATION_MMC && defined(HAL_MMC_MODULE_ENABLED)))
+#include <SDIOExampleClock.h>
+
 #ifndef SDIO_VALIDATION_WIDTH
 #define SDIO_VALIDATION_WIDTH (SDIO_VALIDATION_MMC ? SDIO_MODE_8B : SDIO_MODE_4B)
 #endif
@@ -104,5 +109,10 @@ void setup()
   SDCard.end();
   dumpLog();
 }
+
+#else
+// The selected SD/MMC test requires a supported controller and HAL module.
+void setup() {}
+#endif
 
 void loop() {}

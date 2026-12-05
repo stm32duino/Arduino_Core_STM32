@@ -1,4 +1,7 @@
+#include <Arduino.h>
 #include <SDIO.h>
+
+#if defined(STM32_SDIO_ENABLED) && defined(HAL_SD_MODULE_ENABLED)
 #include <SDIOExampleClock.h>
 
 // Keep the buffer in DMA-accessible SRAM, aligned to a 32-bit word.
@@ -43,5 +46,10 @@ void setup()
   }
   SDCard.end();
 }
+
+#else
+// Keep the sketch buildable on targets without SDIO/SDMMC or HAL SD support.
+void setup() {}
+#endif
 
 void loop() {}
