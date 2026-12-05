@@ -8,13 +8,17 @@ inline bool SDIOExampleConfigureClock()
 #if defined(STM32H5xx)
   // Respect a clock already supplied by the board. The generic H562 variant
   // leaves SystemClock_Config empty, so its SDMMC kernel clock is stopped.
-  if (HAL_RCCEx_GetPeriphCLKFreq(RCC_PERIPHCLK_SDMMC1) != 0U) { return true; }
+  if (HAL_RCCEx_GetPeriphCLKFreq(RCC_PERIPHCLK_SDMMC1) != 0U) {
+    return true;
+  }
   RCC_OscInitTypeDef osc = {};
   osc.OscillatorType = RCC_OSCILLATORTYPE_CSI;
   osc.CSIState = RCC_CSI_ON;
   osc.CSICalibrationValue = RCC_CSICALIBRATION_DEFAULT;
   osc.PLL.PLLState = RCC_PLL_NONE;
-  if (HAL_RCC_OscConfig(&osc) != HAL_OK) { return false; }
+  if (HAL_RCC_OscConfig(&osc) != HAL_OK) {
+    return false;
+  }
   RCC_PeriphCLKInitTypeDef clock = {};
   clock.PeriphClockSelection = RCC_PERIPHCLK_SDMMC1;
   clock.Sdmmc1ClockSelection = RCC_SDMMC1CLKSOURCE_PLL2R;

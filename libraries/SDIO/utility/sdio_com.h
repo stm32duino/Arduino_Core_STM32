@@ -17,33 +17,37 @@
 
 #include <stdbool.h>
 #include "stm32_def.h"
+#if (defined(STM32F1xx) || defined(STM32F2xx) || defined(STM32F4xx) || defined(STM32F7xx) || defined(STM32H5xx)) && \
+  (defined(SDIO) || defined(SDMMC1) || defined(SDMMC2)) && defined(HAL_SD_MODULE_ENABLED)
+  /** @brief SDIO API is available for this target and HAL configuration. */
+  #define STM32_SDIO_ENABLED
+#endif
+
+#if defined(STM32_SDIO_ENABLED)
 #include "PeripheralPins.h"
 
-#if !(defined(STM32F1xx) || defined(STM32F2xx) || defined(STM32F4xx) || defined(STM32F7xx) || defined(STM32H5xx)) || \
-    !(defined(SDIO) || defined(SDMMC1) || defined(SDMMC2))
-#error "SDIO requires an STM32F1/F2/F4/F7/H5 with SDIO or SDMMC"
-#endif
-#if !defined(HAL_SD_MODULE_ENABLED)
-#error "Enable HAL_SD_MODULE_ENABLED for the whole build"
+#if defined(STM32H5xx)
+  #define SDIO_USE_IDMA 1
+#else
+  #define SDIO_USE_IDMA 0
 #endif
 
-#if defined(STM32H5xx)
-#define SDIO_USE_IDMA 1
+/** @brief DMA is optional; disabled builds use blocking transfers. */
+#if defined(HAL_DMA_MODULE_ENABLED)
+  #define SDIO_DMA_ENABLED 1
 #else
-#define SDIO_USE_IDMA 0
-#if !defined(HAL_DMA_MODULE_ENABLED)
-#error "Enable HAL_DMA_MODULE_ENABLED for external DMA"
+  #define SDIO_DMA_ENABLED 0
 #endif
-#endif
+#define SDIO_USE_EXTERNAL_DMA (SDIO_DMA_ENABLED && !SDIO_USE_IDMA)
 
 #if defined(SDMMC1) || defined(SDMMC2)
-#define SD_BUS_WIDE_1B SDMMC_BUS_WIDE_1B
-#define SD_BUS_WIDE_4B SDMMC_BUS_WIDE_4B
-#define SD_BUS_WIDE_8B SDMMC_BUS_WIDE_8B
+  #define SD_BUS_WIDE_1B SDMMC_BUS_WIDE_1B
+  #define SD_BUS_WIDE_4B SDMMC_BUS_WIDE_4B
+  #define SD_BUS_WIDE_8B SDMMC_BUS_WIDE_8B
 #else
-#define SD_BUS_WIDE_1B SDIO_BUS_WIDE_1B
-#define SD_BUS_WIDE_4B SDIO_BUS_WIDE_4B
-#define SD_BUS_WIDE_8B SDIO_BUS_WIDE_8B
+  #define SD_BUS_WIDE_1B SDIO_BUS_WIDE_1B
+  #define SD_BUS_WIDE_4B SDIO_BUS_WIDE_4B
+  #define SD_BUS_WIDE_8B SDIO_BUS_WIDE_8B
 #endif
 
 #ifdef __cplusplus
@@ -121,10 +125,10 @@ typedef struct {
   sd_log_phase_e phase;
   sd_status_e status;
   SDIOMode mode;
-  bool mmc:1;
-  bool dma:1;
-  bool registers_valid:1;
-  bool high_speed:1;
+  bool mmc: 1;
+  bool dma: 1;
+  bool registers_valid: 1;
+  bool high_speed: 1;
 } sd_log_entry_t;
 
 /**
@@ -137,14 +141,14 @@ typedef struct sd_s {
 #if defined(HAL_MMC_MODULE_ENABLED)
   MMC_HandleTypeDef mmc;
 #endif
-#if !SDIO_USE_IDMA
+#if SDIO_USE_EXTERNAL_DMA
   DMA_HandleTypeDef dma_rx;
   DMA_HandleTypeDef dma_tx;
 #endif
   SD_TypeDef *sd;
   SD_TypeDef *requested_instance;
   IRQn_Type irq;
-#if !SDIO_USE_IDMA
+#if SDIO_USE_EXTERNAL_DMA
   IRQn_Type dma_rx_irq;
   IRQn_Type dma_tx_irq;
 #endif
@@ -174,14 +178,14 @@ typedef struct sd_s {
   sd_log_operation_e log_operation;
   uint32_t log_address;
   uint32_t log_blocks;
-  bool logging:1;
-  bool log_pending:1;
+  bool logging: 1;
+  bool log_pending: 1;
 #endif
-  bool high_speed:1;
-  bool useDMA:1;
-  bool isMMC:1;
-  bool initialized:1;
-  bool detection_interrupt:1;
+  bool high_speed: 1;
+  bool useDMA: 1;
+  bool isMMC: 1;
+  bool initialized: 1;
+  bool detection_interrupt: 1;
 } sd_t;
 
 /**
@@ -189,7 +193,7 @@ typedef struct sd_s {
  * @param obj Controller configuration and runtime state.
  * @param speed Requested maximum data clock in Hz.
  * @param mode Bus width.
- * @param dmaEnabled Nonzero enables DMA.
+ * @param dmaEnabled Nonzero requests DMA; ignored if HAL DMA is disabled.
  * @return SD_OK on success, SD_ERROR on initialization failure.
  */
 sd_status_e sd_init(sd_t *obj, uint32_t speed, SDIOMode mode, uint8_t dmaEnabled);
@@ -198,7 +202,7 @@ sd_status_e sd_init(sd_t *obj, uint32_t speed, SDIOMode mode, uint8_t dmaEnabled
  * @param obj Controller configuration and runtime state.
  * @param speed Requested maximum data clock in Hz.
  * @param mode One-, four- or eight-bit bus mode.
- * @param dmaEnabled Nonzero enables DMA.
+ * @param dmaEnabled Nonzero requests DMA; ignored if HAL DMA is disabled.
  * @return SD_OK on success, SD_ERROR on failure, including missing HAL MMC support.
  */
 sd_status_e sd_init_mmc(sd_t *obj, uint32_t speed, SDIOMode mode, uint8_t dmaEnabled);
@@ -323,4 +327,5 @@ void SDIO_MspDeInit(sd_t *obj, void *params);
 #ifdef __cplusplus
 }
 #endif
+#endif // STM32_SDIO_ENABLED
 #endif

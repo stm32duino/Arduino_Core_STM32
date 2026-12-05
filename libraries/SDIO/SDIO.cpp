@@ -5,6 +5,8 @@
  */
 #include "SDIO.h"
 
+#if defined(STM32_SDIO_ENABLED)
+
 SDIOClass SDCard;
 
 // The core EXTI registration API has C++ linkage. Keep its bridge here.
@@ -35,26 +37,26 @@ extern "C" void sd_detachDetectionInterrupt(sd_t *obj)
  * @note PinMap defaults are resolved during initialization. All required
  * signals must belong to one controller; only one object may own it.
  */
- SDIOClass::SDIOClass(uint32_t pin_d0, uint32_t pin_d1, uint32_t pin_d2, uint32_t pin_d3, uint32_t pin_cmd, uint32_t sclk)
- {
-   memset((void *)&_sd, 0, sizeof(_sd));
-   _sd.pin_d0 = digitalPinToPinName(pin_d0);
-   _sd.pin_d1 = digitalPinToPinName(pin_d1);
-   _sd.pin_d2 = digitalPinToPinName(pin_d2);
-   _sd.pin_d3 = digitalPinToPinName(pin_d3);
-   _sd.pin_d4 = _sd.pin_d5 = _sd.pin_d6 = _sd.pin_d7 = NC;
-   _sd.pin_cmd = digitalPinToPinName(pin_cmd);
-   _sd.pin_sck = digitalPinToPinName(sclk);
-   _sd.pin_detect = NC;
-   _sd.busMode = SDIO_MODE_4B;
-   _sd.requested_clock = SDIO_SPEED_CLOCK_DEFAULT;
- }
+SDIOClass::SDIOClass(uint32_t pin_d0, uint32_t pin_d1, uint32_t pin_d2, uint32_t pin_d3, uint32_t pin_cmd, uint32_t sclk)
+{
+  memset((void *)&_sd, 0, sizeof(_sd));
+  _sd.pin_d0 = digitalPinToPinName(pin_d0);
+  _sd.pin_d1 = digitalPinToPinName(pin_d1);
+  _sd.pin_d2 = digitalPinToPinName(pin_d2);
+  _sd.pin_d3 = digitalPinToPinName(pin_d3);
+  _sd.pin_d4 = _sd.pin_d5 = _sd.pin_d6 = _sd.pin_d7 = NC;
+  _sd.pin_cmd = digitalPinToPinName(pin_cmd);
+  _sd.pin_sck = digitalPinToPinName(sclk);
+  _sd.pin_detect = NC;
+  _sd.busMode = SDIO_MODE_4B;
+  _sd.requested_clock = SDIO_SPEED_CLOCK_DEFAULT;
+}
 
- /**
- * @brief Initialize SD media, or MMC when eight-bit mode is selected.
- * @param useDMA Enable asynchronous DMA instead of blocking transfers.
- * @return True if pins, media, clock negotiation and DMA setup succeed.
- */
+/**
+* @brief Initialize SD media, or MMC when eight-bit mode is selected.
+* @param useDMA Request DMA; falls back to blocking transfers if HAL DMA is disabled.
+* @return True if pins, media, clock negotiation and DMA setup succeed.
+*/
 bool SDIOClass::begin(bool useDMA)
 {
   return sd_init(&_sd, _sd.requested_clock, _sd.busMode, useDMA) == SD_OK;
@@ -62,7 +64,7 @@ bool SDIOClass::begin(bool useDMA)
 
 /**
  * @brief Initialize MMC/eMMC with the configured bus width and clock.
- * @param useDMA Enable asynchronous DMA transfers.
+ * @param useDMA Request DMA; falls back to blocking transfers if HAL DMA is disabled.
  * @return True on successful initialization.
  * @note Eight-bit mode requires all eight data signals and HAL MMC support.
  */
@@ -81,7 +83,9 @@ bool SDIOClass::beginMMC(bool useDMA)
 bool SDIOClass::setClock(uint32_t hz)
 {
   if (_sd.initialized || !hz || hz > SDIO_SPEED_CLOCK_MAX ||
-      (_sd.busMode == SDIO_MODE_1B && hz > 25000000U)) { return false; }
+      (_sd.busMode == SDIO_MODE_1B && hz > 25000000U)) {
+    return false;
+  }
   _sd.requested_clock = hz;
   return true;
 }
@@ -176,7 +180,7 @@ bool SDIOClass::wait(uint32_t timeout)
  * Buffers require four-byte alignment, or 32-byte alignment with Cortex-M7 DMA,
  * and must reside in DMA-accessible memory. Inspect getError() on failure.
  */
- bool SDIOClass::read(void *buf, uint32_t address, size_t blocks)
+bool SDIOClass::read(void *buf, uint32_t address, size_t blocks)
 {
   bool ret = false;
   if (sd_read(&_sd, (uint8_t *)buf, address, blocks) == 0) {
@@ -194,7 +198,7 @@ bool SDIOClass::wait(uint32_t timeout)
  * @note With DMA, retain the source unchanged until wait() succeeds, including
  * card programming. Alignment and memory requirements are the same as read().
  */
- bool SDIOClass::write(const void *buf, uint32_t address, size_t blocks)
+bool SDIOClass::write(const void *buf, uint32_t address, size_t blocks)
 {
   bool ret = false;
   if (sd_write(&_sd, (const uint8_t *)buf, address, blocks) == 0) {
@@ -209,7 +213,7 @@ bool SDIOClass::wait(uint32_t timeout)
  * @param endAddress Last 512-byte logical sector.
  * @return True on successful completion.
  */
- bool SDIOClass::erase(uint32_t startAddress, uint32_t endAddress)
+bool SDIOClass::erase(uint32_t startAddress, uint32_t endAddress)
 {
   bool ret = false;
   if (sd_erase(&_sd, startAddress, endAddress) == 0) {
@@ -223,55 +227,57 @@ bool SDIOClass::wait(uint32_t timeout)
  * @param mode SDIO_MODE_1B, SDIO_MODE_4B or SDIO_MODE_8B.
  * @note Changes are ignored while initialized. Eight-bit operation requires MMC/eMMC.
  */
- void SDIOClass::setDataMode(uint8_t mode)
- {
-   setDataMode((SDIOMode)mode);
- }
+void SDIOClass::setDataMode(uint8_t mode)
+{
+  setDataMode((SDIOMode)mode);
+}
 
 /**
  * @brief Select bus width before initialization.
  * @param mode SDIO_MODE_1B, SDIO_MODE_4B or SDIO_MODE_8B.
  * @note Changes are ignored while initialized. Eight-bit operation requires MMC/eMMC.
  */
- void SDIOClass::setDataMode(SDIOMode mode)
- {
-   // Like pin setters, mode changes apply on the next begin().
-   if (!_sd.initialized) {
-     _sd.busMode = mode;
-   }
- }
+void SDIOClass::setDataMode(SDIOMode mode)
+{
+  // Like pin setters, mode changes apply on the next begin().
+  if (!_sd.initialized) {
+    _sd.busMode = mode;
+  }
+}
 
 /**
  * @brief Compatibility placeholder; performs no operation.
  * @param interruptNumber Ignored interrupt number.
  */
- void SDIOClass::usingInterrupt(int interruptNumber)
- {
-   UNUSED(interruptNumber);
- }
+void SDIOClass::usingInterrupt(int interruptNumber)
+{
+  UNUSED(interruptNumber);
+}
 
- /**
- * @brief Compatibility placeholder; performs no operation.
- * @param interruptNumber Ignored interrupt number.
- */
- void SDIOClass::notUsingInterrupt(int interruptNumber)
- {
-   UNUSED(interruptNumber);
- }
+/**
+* @brief Compatibility placeholder; performs no operation.
+* @param interruptNumber Ignored interrupt number.
+*/
+void SDIOClass::notUsingInterrupt(int interruptNumber)
+{
+  UNUSED(interruptNumber);
+}
 
- /**
- * @brief Compatibility placeholder; performs no operation.
- */
- void SDIOClass::attachInterrupt(void)
- {
-   // Should be enableInterrupt()
- }
+/**
+* @brief Compatibility placeholder; performs no operation.
+*/
+void SDIOClass::attachInterrupt(void)
+{
+  // Should be enableInterrupt()
+}
 
- /**
- * @brief Compatibility placeholder; performs no operation.
- */
- void SDIOClass::detachInterrupt(void)
- {
-   // Should be disableInterrupt()
- }
+/**
+* @brief Compatibility placeholder; performs no operation.
+*/
+void SDIOClass::detachInterrupt(void)
+{
+  // Should be disableInterrupt()
+}
+
+#endif // STM32_SDIO_ENABLED
 
