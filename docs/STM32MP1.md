@@ -214,7 +214,7 @@ Then enable `TIM1` for the coprocessor:
 };
 ```
 
-The [`stm32mp157c-dk2-m4-examples.dts` example](https://github.com/STMicroelectronics/meta-st-stm32mp/blob/d8cbac759e1275b1a27d4ba38b64a0d83d0e8c9f/recipes-kernel/linux/linux-stm32mp/4.19/4.19.49/0029-ARM-stm32mp1-r2-DEVICETREE.patch#L4334) is a useful starting point. See the [complete peripheral pin map](https://github.com/stm32duino/Arduino_Core_STM32/blob/main/variants/STM32MP1xx/MP153AAC_MP153CAC_MP153DAC_MP153FAC_MP157AAC_MP157CAC_MP157FAC/PeripheralPins_STM32MP157_DK.c) for the peripherals used by the Arduino firmware.
+The [`stm32mp157c-dk2-m4-examples.dts` example](https://github.com/STMicroelectronics/meta-st-stm32mp/blob/d8cbac759e1275b1a27d4ba38b64a0d83d0e8c9f/recipes-kernel/linux/linux-stm32mp/4.19/4.19.49/0029-ARM-stm32mp1-r2-DEVICETREE.patch#L4334) is a useful starting point. See the [complete peripheral pin map](https://github.com/stm32duino/Arduino_Core_STM32/blob/main/variants/STM32MP1xx/MP153AAC_MP153CAC_MP153DAC_MP153FAC_MP157AAC_MP157CAC_MP157DAC_MP157FAC/PeripheralPins_STM32MP157_DK.c) for the peripherals used by the Arduino firmware.
 
 ## Limitations
 

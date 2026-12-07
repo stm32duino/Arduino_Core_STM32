@@ -15,7 +15,7 @@ This part describes the STM32 core functions.
 ### Core version
 The core version API was introduced in version **1.5.0** and follows [Semantic Versioning 2.0.0](https://semver.org/).
 
-The version is defined in [`stm32_def.h`](https://github.com/stm32duino/Arduino_Core_STM32/blob/main/cores/arduino/stm32/stm32_def.h).
+The version is defined in [`stm32_def.h`](https://github.com/stm32duino/Arduino_Core_STM32/blob/main/libraries/SrcWrapper/inc/stm32_def.h).
 
 `STM32_CORE_VERSION` defines the core version with:
 

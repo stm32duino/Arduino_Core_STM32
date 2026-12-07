@@ -18932,11 +18932,11 @@ STM32MP1.menu.dbg.enable_all.build.flags.debug=-g
 
 GenC0.menu.dbg.none=None
 GenC0.menu.dbg.enable=Symbols Enabled (-g)
-GenC0.menu.dbg.enable.build.flags.debug=-g
+GenC0.menu.dbg.enable.build.flags.debug=-g -DNDEBUG
 
 GenC5.menu.dbg.none=None
 GenC5.menu.dbg.enable=Symbols Enabled (-g)
-GenC5.menu.dbg.enable.build.flags.debug=-g
+GenC5.menu.dbg.enable.build.flags.debug=-g -DNDEBUG
 
 GenF0.menu.dbg.none=None
 GenF0.menu.dbg.enable_sym=Symbols Enabled (-g)
