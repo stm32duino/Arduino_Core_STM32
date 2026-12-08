@@ -241,16 +241,16 @@ void HardwareTimer::pauseChannel(uint32_t channel)
     timAssociatedInputChannel = getAssociatedChannel(channel);
     switch (timAssociatedInputChannel) {
       case 1:
-        LL_TIM_EnableIT_CC1(_timerObj.instance);
+        LL_TIM_DisableIT_CC1(_timerObj.instance);
         break;
       case 2:
-        LL_TIM_EnableIT_CC2(_timerObj.instance);
+        LL_TIM_DisableIT_CC2(_timerObj.instance);
         break;
       case 3:
-        LL_TIM_EnableIT_CC3(_timerObj.instance);
+        LL_TIM_DisableIT_CC3(_timerObj.instance);
         break;
       case 4:
-        LL_TIM_EnableIT_CC4(_timerObj.instance);
+        LL_TIM_DisableIT_CC4(_timerObj.instance);
         break;
       default:
         Error_Handler();
@@ -268,8 +268,9 @@ void HardwareTimer::resume(void)
       baseStart = false;
     }
   }
-  // Clear flag and enable IT
-  if (callbacks[0]) {
+  // Clear flag and enable IT, unless already enabled to not lose a pending IT
+  if (callbacks[0] && !LL_TIM_IsEnabledIT_UPDATE(_timerObj.instance)) {
+    LL_TIM_ClearFlag_UPDATE(_timerObj.instance);
     LL_TIM_EnableIT_UPDATE(_timerObj.instance);
   }
 
@@ -411,10 +412,11 @@ uint32_t HardwareTimer::getLLChannel(uint32_t channel)
 bool HardwareTimer::manageIT(uint32_t channel, ChannelITConfig_t config)
 {
   bool isEnabled = false;
-  // Clear flag before enabling IT
+  // Clear flag before enabling IT. If IT is already enabled, a pending flag
+  // is a real event not yet serviced: keep it.
   switch (channel) {
     case 1:
-      if (config == CLEAR_IT) {
+      if ((config == CLEAR_IT) || ((config == CLEAR_AND_ENABLE_IT) && !LL_TIM_IsEnabledIT_CC1(_timerObj.instance))) {
         LL_TIM_ClearFlag_CC1(_timerObj.instance);
       }
       if (config == DISABLE_IT) {
@@ -426,7 +428,7 @@ bool HardwareTimer::manageIT(uint32_t channel, ChannelITConfig_t config)
       isEnabled = LL_TIM_IsEnabledIT_CC1(_timerObj.instance);
       break;
     case 2:
-      if (config == CLEAR_IT) {
+      if ((config == CLEAR_IT) || ((config == CLEAR_AND_ENABLE_IT) && !LL_TIM_IsEnabledIT_CC2(_timerObj.instance))) {
         LL_TIM_ClearFlag_CC2(_timerObj.instance);
       }
       if (config == DISABLE_IT) {
@@ -438,7 +440,7 @@ bool HardwareTimer::manageIT(uint32_t channel, ChannelITConfig_t config)
       isEnabled = LL_TIM_IsEnabledIT_CC2(_timerObj.instance);
       break;
     case 3:
-      if (config == CLEAR_IT) {
+      if ((config == CLEAR_IT) || ((config == CLEAR_AND_ENABLE_IT) && !LL_TIM_IsEnabledIT_CC3(_timerObj.instance))) {
         LL_TIM_ClearFlag_CC3(_timerObj.instance);
       }
       if (config == DISABLE_IT) {
@@ -450,7 +452,7 @@ bool HardwareTimer::manageIT(uint32_t channel, ChannelITConfig_t config)
       isEnabled = LL_TIM_IsEnabledIT_CC3(_timerObj.instance);
       break;
     case 4:
-      if (config == CLEAR_IT) {
+      if ((config == CLEAR_IT) || ((config == CLEAR_AND_ENABLE_IT) && !LL_TIM_IsEnabledIT_CC4(_timerObj.instance))) {
         LL_TIM_ClearFlag_CC4(_timerObj.instance);
       }
       if (config == DISABLE_IT) {
