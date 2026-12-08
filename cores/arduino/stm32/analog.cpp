@@ -688,8 +688,8 @@ static void adc_msp_deinit(ADC_HandleTypeDef *hadc)
 #ifdef __HAL_RCC_ADC2_CLK_DISABLE
     __HAL_RCC_ADC2_CLK_DISABLE();
 #endif
-#ifdef __HAL_RCC_ADC2_CLK_DISABLE
-    __HAL_RCC_ADC2_CLK_DISABLE();
+#ifdef __HAL_RCC_ADC12_CLK_DISABLE
+    __HAL_RCC_ADC12_CLK_DISABLE();
 #endif
   }
 #endif
@@ -1447,8 +1447,8 @@ static void dac_msp_deinit(DAC_HandleTypeDef *hdac)
 #ifdef __HAL_RCC_DAC1_CLK_DISABLE
     __HAL_RCC_DAC1_CLK_DISABLE();
 #endif
-#ifdef __HAL_RCC_DAC12_CLK_ENABLE
-    __HAL_RCC_DAC12_CLK_ENABLE();
+#ifdef __HAL_RCC_DAC12_CLK_DISABLE
+    __HAL_RCC_DAC12_CLK_DISABLE();
 #endif
   }
 #ifdef DAC2
@@ -1465,11 +1465,11 @@ static void dac_msp_deinit(DAC_HandleTypeDef *hdac)
 #ifdef __HAL_RCC_DAC12_RELEASE_RESET
     __HAL_RCC_DAC12_RELEASE_RESET();
 #endif
-#ifdef __HAL_RCC_DAC2_CLK_ENABLE
-    __HAL_RCC_DAC2_CLK_ENABLE();
+#ifdef __HAL_RCC_DAC2_CLK_DISABLE
+    __HAL_RCC_DAC2_CLK_DISABLE();
 #endif
-#ifdef __HAL_RCC_DAC12_CLK_ENABLE
-    __HAL_RCC_DAC12_CLK_ENABLE();
+#ifdef __HAL_RCC_DAC12_CLK_DISABLE
+    __HAL_RCC_DAC12_CLK_DISABLE();
 #endif
   }
 #endif
