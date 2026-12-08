@@ -29,6 +29,8 @@ This limits the directly configured counter period and compare values to the 16-
     void pauseChannel(uint32_t channel); // Timer is still running but channel (output and interrupt) is disabled
     void resume(void); // Resume counter and all output channels
     void resumeChannel(uint32_t channel); // Resume only one channel
+    bool isRunning();  // returns true if the timer counter is enabled
+    bool isRunningChannel(uint32_t channel);  // returns true if the timer is running and the channel output or interrupt is enabled
 
     void setPrescaleFactor(uint32_t prescaler); // set prescaler register (which is factor value - 1)
     uint32_t getPrescaleFactor();
@@ -76,11 +78,8 @@ This limits the directly configured counter period and compare values to the 16-
     TIM_HandleTypeDef *getHandle();  // return the handle address for HAL related configuration
     uint32_t getChannel(uint32_t channel);
     uint32_t getLLChannel(uint32_t channel);
-    uint32_t getIT(uint32_t channel);
+    bool manageIT(uint32_t channel, ChannelITConfig_t config = DISABLE_IT);
     uint32_t getAssociatedChannel(uint32_t channel);
-#if defined(TIM_CCER_CC1NE)
-    bool isComplementaryChannel[TIMER_CHANNELS];
-#endif
 ```
 ##  3. <a name='Usage'></a>Usage
 
