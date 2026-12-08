@@ -270,6 +270,7 @@ void HardwareTimer::resume(void)
   }
   // Clear flag and enable IT
   if (callbacks[0]) {
+    LL_TIM_ClearFlag_UPDATE(_timerObj.instance);
     LL_TIM_EnableIT_UPDATE(_timerObj.instance);
   }
 
