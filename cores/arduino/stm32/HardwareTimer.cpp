@@ -241,16 +241,16 @@ void HardwareTimer::pauseChannel(uint32_t channel)
     timAssociatedInputChannel = getAssociatedChannel(channel);
     switch (timAssociatedInputChannel) {
       case 1:
-        LL_TIM_EnableIT_CC1(_timerObj.instance);
+        LL_TIM_DisableIT_CC1(_timerObj.instance);
         break;
       case 2:
-        LL_TIM_EnableIT_CC2(_timerObj.instance);
+        LL_TIM_DisableIT_CC2(_timerObj.instance);
         break;
       case 3:
-        LL_TIM_EnableIT_CC3(_timerObj.instance);
+        LL_TIM_DisableIT_CC3(_timerObj.instance);
         break;
       case 4:
-        LL_TIM_EnableIT_CC4(_timerObj.instance);
+        LL_TIM_DisableIT_CC4(_timerObj.instance);
         break;
       default:
         Error_Handler();
