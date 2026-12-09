@@ -183,6 +183,7 @@ bool I3CBus::initGPIO()
 bool I3CBus::initClocks()
 {
   bool result = false;
+  uint32_t primask = core_critical_enter();
 
 #if defined(I3C1)
   if (_instance == I3C1) {
@@ -206,6 +207,7 @@ bool I3CBus::initClocks()
   }
 #endif
 
+  core_critical_exit(primask);
   return result;
 }
 
@@ -550,6 +552,7 @@ void I3CBus::end()
 
 void I3CBus::deinitClocks()
 {
+  uint32_t primask = core_critical_enter();
 #if defined(I3C1)
   if (_instance == I3C1) {
 #if defined(USE_HALV2_DRIVER)
@@ -572,6 +575,7 @@ void I3CBus::deinitClocks()
 #endif
   }
 #endif
+  core_critical_exit(primask);
 }
 
 void I3CBus::deinitGPIO()

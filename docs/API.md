@@ -54,6 +54,49 @@ _Params_ `func` pointer to the callback function
 
 [`build_opt.h`][build_opt.h] can be used to define it by adding `-DCORE_CALLBACK`.
 
+### Critical section
+
+[`stm32_def.h`](https://github.com/stm32duino/Arduino_Core_STM32/blob/main/libraries/SrcWrapper/inc/stm32_def.h) provides two helpers to enter and exit a short critical section by masking the interrupts (PRIMASK):
+
+* `uint32_t core_critical_enter(void)`: save the PRIMASK value then disable the interrupts
+_Returns_ the previous PRIMASK value, to be given to `core_critical_exit()`
+
+* `void core_critical_exit(uint32_t primask)`: restore the PRIMASK value
+_Params_ `primask` value returned by `core_critical_enter()`
+
+The core uses them to protect the read-modify-write of registers shared by several peripherals, like the RCC clock enable and reset registers (`__HAL_RCC_xxx_CLK_ENABLE()`, `__HAL_RCC_xxx_FORCE_RESET()`, ...). Without protection, an interrupt or an RTOS task switch updating another bit of the same register between the read and the write back makes that update silently lost.
+Use them the same way when a sketch or a library enables a peripheral clock or resets a peripheral while interrupts or several tasks can do the same.
+
+Sections can be nested, as the previous PRIMASK value is restored. Keep them short: only register accesses, no wait on `HAL_GetTick()`, no `delay()`, no ready flag loop, no `Serial` output.
+
+#### Example
+
+```C
+uint32_t primask = core_critical_enter();
+__HAL_RCC_SPI2_CLK_ENABLE();
+__HAL_RCC_SPI2_FORCE_RESET();
+__HAL_RCC_SPI2_RELEASE_RESET();
+core_critical_exit(primask);
+```
+
+A library which also supports older core versions can check `CORE_CRITICAL_SECTION`, defined when these helpers are available:
+
+```C
+#if !defined(CORE_CRITICAL_SECTION)
+static inline uint32_t core_critical_enter(void)
+{
+  uint32_t primask = __get_PRIMASK();
+  __disable_irq();
+  return primask;
+}
+
+static inline void core_critical_exit(uint32_t primask)
+{
+  __set_PRIMASK(primask);
+}
+#endif
+```
+
 ## STM32 extensions
 
 ### Analog

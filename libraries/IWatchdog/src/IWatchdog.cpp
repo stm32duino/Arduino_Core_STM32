@@ -27,7 +27,9 @@ bool IWatchdogClass::_enabled = false;
 IWatchdogClass::IWatchdogClass()
 {
 #if defined(LL_APB0_GRP1_PERIPH_WDG)
+  uint32_t primask = core_critical_enter();
   LL_APB0_GRP1_EnableClock(LL_APB0_GRP1_PERIPH_WDG);
+  core_critical_exit(primask);
 #endif
 }
 

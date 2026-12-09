@@ -249,6 +249,37 @@ __STATIC_INLINE void LL_RTC_SetBinMixBCDU(RTC_TypeDef *RTCx, uint32_t BinMixBcdU
   #define WEAK __attribute__ ((weak))
 #endif
 
+/**
+ * @brief Defined when core_critical_enter()/core_critical_exit() are available.
+ * @note Allows libraries to use them while still supporting older cores.
+ */
+#define CORE_CRITICAL_SECTION
+
+/**
+ * @brief Enter a short critical section by masking interrupts (PRIMASK).
+ * @note Used to protect the read-modify-write of registers shared by several
+ *       peripherals, like the RCC clock enable and reset registers, against
+ *       an interrupt (or an RTOS task switch) updating another bit of the
+ *       same register. Keep the section short and never wait on HAL_GetTick()
+ *       inside it. Sections can be nested.
+ * @return Previous PRIMASK value, to be given to core_critical_exit().
+ */
+__STATIC_INLINE uint32_t core_critical_enter(void)
+{
+  uint32_t primask = __get_PRIMASK();
+  __disable_irq();
+  return primask;
+}
+
+/**
+ * @brief Exit a critical section entered with core_critical_enter().
+ * @param primask PRIMASK value returned by core_critical_enter().
+ */
+__STATIC_INLINE void core_critical_exit(uint32_t primask)
+{
+  __set_PRIMASK(primask);
+}
+
 #ifdef __cplusplus
 extern "C" {
 #endif // __cplusplus

@@ -37,6 +37,7 @@ timerObj_t *get_timer_obj(TIM_HandleTypeDef *htim)
 /* Exported functions */
 void enableTimerClock(TIM_TypeDef *instance)
 {
+  uint32_t primask = core_critical_enter();
   // Enable TIM clock
 #if defined(TIM1_BASE)
   if (instance == TIM1) {
@@ -196,10 +197,12 @@ void enableTimerClock(TIM_TypeDef *instance)
     __HAL_RCC_TIM22_CLK_ENABLE();
   }
 #endif
+  core_critical_exit(primask);
 }
 
 void disableTimerClock(TIM_TypeDef *instance)
 {
+  uint32_t primask = core_critical_enter();
   // Disable TIM clock
 #if defined(TIM1_BASE)
   if (instance == TIM1) {
@@ -359,6 +362,7 @@ void disableTimerClock(TIM_TypeDef *instance)
     __HAL_RCC_TIM22_CLK_DISABLE();
   }
 #endif
+  core_critical_exit(primask);
 }
 
 IRQn_Type getTimerUpIrq(TIM_TypeDef *tim)

@@ -84,6 +84,7 @@ serial_t *get_serial_obj(UART_HandleTypeDef *huart)
 bool uart_enable_clock(serial_t *obj)
 {
   bool status = true;
+  uint32_t primask = core_critical_enter();
   /* Enable USART clock */
   if (obj->uart == NP) {
     status = false;
@@ -305,10 +306,11 @@ bool uart_enable_clock(serial_t *obj)
   }
 #endif
   else {
-    if (obj != &serial_debug) {
-      core_debug("ERROR: [U(S)ART] Peripheral not supported!\n");
-    }
     status = false;
+  }
+  core_critical_exit(primask);
+  if (!status && (obj->uart != NP) && (obj != &serial_debug)) {
+    core_debug("ERROR: [U(S)ART] Peripheral not supported!\n");
   }
   return status;
 }
@@ -569,6 +571,7 @@ void uart_deinit(serial_t *obj)
   /* Ensure uart is set to prevent deinitializing uart at index 0 */
   if (obj->uart) {
     /* Reset UART and disable clock */
+    uint32_t primask = core_critical_enter();
     switch (obj->index) {
 #if defined(USART1_BASE)
       case UART1_INDEX:
@@ -747,6 +750,7 @@ void uart_deinit(serial_t *obj)
         break;
 #endif
     }
+    core_critical_exit(primask);
 
     HAL_UART_DeInit(uart_handlers[obj->index]);
 

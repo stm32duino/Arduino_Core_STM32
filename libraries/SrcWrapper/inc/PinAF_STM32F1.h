@@ -184,6 +184,7 @@ static inline void pinF1_DisconnectDebug(PinName pin)
     * to lose traces
     */
 #ifndef STM32F1_LOCK_DEBUG
+  uint32_t primask = core_critical_enter();
   // Enable AFIO clock
   __HAL_RCC_AFIO_CLK_ENABLE();
 
@@ -195,6 +196,7 @@ static inline void pinF1_DisconnectDebug(PinName pin)
   if ((pin == PA_15) || (pin == PB_3) || (pin == PB_4)) {
     __HAL_AFIO_REMAP_SWJ_NOJTAG(); // JTAG-DP Disabled and SW-DP enabled
   }
+  core_critical_exit(primask);
 #else
   (void)pin;
 #endif /* STM32F1_FORCE_DEBUG */
@@ -206,6 +208,7 @@ static inline void pinF1_DisconnectDebug(PinName pin)
   */
 static inline void pin_SetF1AFPin(uint32_t afnum)
 {
+  uint32_t primask = core_critical_enter();
   // Enable AFIO clock
   __HAL_RCC_AFIO_CLK_ENABLE();
 
@@ -516,6 +519,7 @@ static inline void pin_SetF1AFPin(uint32_t afnum)
     case AFIO_NONE:
       break;
   }
+  core_critical_exit(primask);
 }
 
 #ifdef __cplusplus

@@ -51,6 +51,7 @@ PCD_HandleTypeDef g_hpcd;
 static void pcd_msp_init(PCD_HandleTypeDef *hpcd)
 {
   const PinMap *map = NULL;
+  uint32_t primask;
 
 #if defined(PIN_UCPD_TCPP)
   /* Set TCPP default state: Type-C legacy */
@@ -80,7 +81,9 @@ static void pcd_msp_init(PCD_HandleTypeDef *hpcd)
     }
 
     /* Enable USB FS Clock */
+    primask = core_critical_enter();
     __HAL_RCC_USB_CLK_ENABLE();
+    core_critical_exit(primask);
 
 #if defined(SYSCFG_CFGR1_USB_IT_RMP) && defined(USE_USB_INTERRUPT_REMAPPED)
     /* USB interrupt remapping enable */
@@ -133,7 +136,9 @@ static void pcd_msp_init(PCD_HandleTypeDef *hpcd)
     }
 
     /* Enable USB FS Clock */
+    primask = core_critical_enter();
     __HAL_RCC_USB_OTG_FS_CLK_ENABLE();
+    core_critical_exit(primask);
 
     /* Set USB FS Interrupt priority */
     HAL_NVIC_SetPriority(OTG_FS_IRQn, USBD_IRQ_PRIO, USBD_IRQ_SUBPRIO);
@@ -170,6 +175,7 @@ static void pcd_msp_init(PCD_HandleTypeDef *hpcd)
       pin_function(map->pin, map->function);
       map++;
     }
+    primask = core_critical_enter();
 #if !defined(USE_USB_HS_IN_FS) && defined(__HAL_RCC_USB_OTG_HS_ULPI_CLK_ENABLE)
     __HAL_RCC_USB_OTG_HS_ULPI_CLK_ENABLE();
 #endif /* USE_USB_HS_IN_FS */
@@ -178,6 +184,7 @@ static void pcd_msp_init(PCD_HandleTypeDef *hpcd)
 #ifdef __HAL_RCC_USBPHYC_CLK_ENABLE
     __HAL_RCC_USBPHYC_CLK_ENABLE();
 #endif
+    core_critical_exit(primask);
 #if defined (PWR_VOSR_USBPWREN)
     HAL_PWREx_EnableUSBHSTranceiverSupply();
 #endif
@@ -186,7 +193,9 @@ static void pcd_msp_init(PCD_HandleTypeDef *hpcd)
 #endif
 #if defined(RCC_AHB2ENR_OTGPHYEN)
     /* STM32H5E/F specific PHY initialization */
+    primask = core_critical_enter();
     __HAL_RCC_OTGPHY_CLK_ENABLE();
+    core_critical_exit(primask);
     /* Adjust the disconnect threshold and the squelch threshold */
     /* Recommended values */
     HAL_SBS_SetOTGPHYDisconnectThreshold(SBS_OTG_HS_PHY_DISCONNECT_5_9PERCENT);
@@ -228,6 +237,7 @@ static void pcd_msp_init(PCD_HandleTypeDef *hpcd)
   */
 static void pcd_msp_deinit(PCD_HandleTypeDef *hpcd)
 {
+  uint32_t primask = core_critical_enter();
   /* Disable USB FS Clock */
 #if defined (USB)
   if (hpcd->Instance == USB) {
@@ -246,6 +256,7 @@ static void pcd_msp_deinit(PCD_HandleTypeDef *hpcd)
     __HAL_RCC_USB_OTG_HS_CLK_DISABLE();
   }
 #endif /* USB_OTG_HS */
+  core_critical_exit(primask);
 }
 
 /*******************************************************************************

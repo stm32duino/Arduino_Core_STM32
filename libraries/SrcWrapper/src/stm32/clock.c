@@ -217,6 +217,7 @@ void configHSECapacitorTuning(void)
 
 void configIPClock(void)
 {
+  uint32_t primask = core_critical_enter();
 #ifdef HSEM_BASE
   __HAL_RCC_HSEM_CLK_ENABLE();
 #endif
@@ -239,6 +240,7 @@ void configIPClock(void)
   __HAL_RCC_CRC_CLK_ENABLE();
 #endif
 #endif
+  core_critical_exit(primask);
 }
 
 #ifdef __cplusplus
