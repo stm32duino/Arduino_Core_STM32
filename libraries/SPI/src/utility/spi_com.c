@@ -256,6 +256,7 @@ void spi_init(spi_t *obj, uint32_t speed, spi_mode_e dataMode, bool msbFirst, sp
 #if defined(SUBGHZSPI_BASE)
     }
 #endif
+    uint32_t primask = core_critical_enter();
 #if defined SPI1_BASE
     // Enable SPI clock
     if (obj->spi == SPI1) {
@@ -327,6 +328,7 @@ void spi_init(spi_t *obj, uint32_t speed, spi_mode_e dataMode, bool msbFirst, sp
       __HAL_RCC_SUBGHZSPI_RELEASE_RESET();
     }
 #endif
+    core_critical_exit(primask);
 #if defined(USE_HALV2_DRIVER)
     hal_spi_handle_t *hspi = &(obj->handle);
     hal_spi_config_t spi_config;
@@ -458,6 +460,7 @@ void spi_deinit(spi_t *obj)
     SPI_HandleTypeDef *handle = &(obj->handle);
 #endif /* USE_HALV2_DRIVER */
     HAL_SPI_DeInit(handle);
+    uint32_t primask = core_critical_enter();
 #if defined SPI1_BASE
     // Reset SPI and disable clock
     if (obj->spi == SPI1) {
@@ -528,6 +531,7 @@ void spi_deinit(spi_t *obj)
       __HAL_RCC_SUBGHZSPI_CLK_DISABLE();
     }
 #endif
+    core_critical_exit(primask);
   }
 }
 

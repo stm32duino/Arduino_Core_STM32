@@ -777,6 +777,7 @@ void i2c_init(i2c_t *obj, uint32_t timing, uint32_t ownAddress)
         core_debug("ERROR: I2C pins mismatch\n");
 
       } else {
+        uint32_t primask = core_critical_enter();
 
 #if defined I2C1_BASE
         // Enable I2C1 clock if not done
@@ -869,6 +870,7 @@ void i2c_init(i2c_t *obj, uint32_t timing, uint32_t ownAddress)
           i2c_handles[I2C6_INDEX] = &(obj->handle);
         }
 #endif // I2C6_BASE
+        core_critical_exit(primask);
 
         /* Configure I2C GPIO pins */
         pinmap_pinout(obj->scl, PinMap_I2C_SCL);
@@ -962,6 +964,7 @@ void i2c_deinit(i2c_t *obj)
   pin_function(obj->scl, STM_PIN_DATA(STM_MODE_ANALOG, LL_GPIO_PULL_NO, 0));
   pin_function(obj->sda, STM_PIN_DATA(STM_MODE_ANALOG, LL_GPIO_PULL_NO, 0));
   // Reset I2Cx and disable clock
+  uint32_t primask = core_critical_enter();
 #if defined I2C1_BASE
   if (obj->i2c == I2C1) {
 #if defined(USE_HALV2_DRIVER)
@@ -1014,6 +1017,7 @@ void i2c_deinit(i2c_t *obj)
     __HAL_RCC_I2C6_CLK_DISABLE();
   }
 #endif // I2C6_BASE
+  core_critical_exit(primask);
 }
 
 void i2c_setTiming(i2c_t *obj, uint32_t frequency)

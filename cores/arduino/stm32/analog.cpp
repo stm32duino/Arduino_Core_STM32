@@ -551,6 +551,7 @@ uint32_t get_adc_internal_channel(PinName pin)
 static void adc_msp_init(ADC_HandleTypeDef *hadc)
 {
   /*##-1- Enable peripherals and GPIO Clocks #################################*/
+  uint32_t primask = core_critical_enter();
   /* ADC Periph clock enable */
 #ifdef ADC1
   if (hadc->Instance == ADC1) {
@@ -614,6 +615,7 @@ static void adc_msp_init(ADC_HandleTypeDef *hadc)
 #ifdef __HAL_RCC_ADC_CLK_ENABLE
   __HAL_RCC_ADC_CLK_ENABLE();
 #endif
+  core_critical_exit(primask);
   /* For STM32F1xx, STM32H7xx, and STM32MP1xx ADC prescaler is configured in
      SystemClock_Config (variant.cpp) */
 #if defined(__HAL_RCC_ADC_CONFIG) && !defined(STM32F1xx) && \
@@ -636,6 +638,7 @@ static void adc_msp_init(ADC_HandleTypeDef *hadc)
   */
 static void adc_msp_deinit(ADC_HandleTypeDef *hadc)
 {
+  uint32_t primask = core_critical_enter();
 #ifdef __HAL_RCC_ADC_FORCE_RESET
   __HAL_RCC_ADC_FORCE_RESET();
 #endif
@@ -761,6 +764,7 @@ static void adc_msp_deinit(ADC_HandleTypeDef *hadc)
   __HAL_RCC_ADC_RELEASE_RESET();
   __HAL_RCC_ADC_CLK_DISABLE();
 #endif
+  core_critical_exit(primask);
 }
 
 uint16_t adc_read_value(PinName pin, uint32_t resolution)
@@ -1298,6 +1302,7 @@ uint32_t get_dac_channel(PinName pin)
   */
 static void dac_msp_init(DAC_HandleTypeDef *hdac)
 {
+  uint32_t primask = core_critical_enter();
   /* DAC Periph clock enable */
   if (hdac->Instance == DAC1) {
 #ifdef __HAL_RCC_DAC_CLK_ENABLE
@@ -1334,6 +1339,7 @@ static void dac_msp_init(DAC_HandleTypeDef *hdac)
 #endif
   }
 #endif
+  core_critical_exit(primask);
 
   /* Configure DAC GPIO pins */
   pinmap_pinout(g_current_pin, PinMap_DAC);
@@ -1421,6 +1427,7 @@ void dac_write_value(PinName pin, uint32_t value, bool do_init)
   */
 static void dac_msp_deinit(DAC_HandleTypeDef *hdac)
 {
+  uint32_t primask = core_critical_enter();
   /* DAC Periph clock disable */
   if (hdac->Instance == DAC1) {
 #ifdef __HAL_RCC_DAC_FORCE_RESET
@@ -1499,6 +1506,7 @@ static void dac_msp_deinit(DAC_HandleTypeDef *hdac)
 #endif
   }
 #endif
+  core_critical_exit(primask);
 }
 
 void dac_stop(PinName pin)

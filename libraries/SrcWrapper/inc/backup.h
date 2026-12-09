@@ -126,6 +126,7 @@ static inline void enableBackupDomain(void)
   /* Allow access to Backup domain */
   HAL_PWR_EnableBkUpAccess();
 #endif
+  uint32_t primask = core_critical_enter();
 #ifdef __HAL_RCC_BKP_CLK_ENABLE
   /* Enable BKP CLK for backup registers */
   __HAL_RCC_BKP_CLK_ENABLE();
@@ -138,6 +139,7 @@ static inline void enableBackupDomain(void)
   /* Enable RTC CLK for TAMP backup registers */
   __HAL_RCC_RTCAPB_CLK_ENABLE();
 #endif
+  core_critical_exit(primask);
 #if defined(LL_APB0_GRP1_PERIPH_RTC)
   if (!LL_RCC_IsEnabledRTC()) {
     if (LL_RCC_LSE_IsEnabled()) {
@@ -172,6 +174,7 @@ static inline void disableBackupDomain(void)
   /* Forbid access to Backup domain */
   HAL_PWR_DisableBkUpAccess();
 #endif
+  uint32_t primask = core_critical_enter();
 #ifdef __HAL_RCC_BKPSRAM_CLK_DISABLE
   /* Disable BKPSRAM CLK for backup SRAM */
   __HAL_RCC_BKPSRAM_CLK_DISABLE();
@@ -184,6 +187,7 @@ static inline void disableBackupDomain(void)
   /* Disable RTC CLK for TAMP backup registers */
   __HAL_RCC_RTCAPB_CLK_DISABLE();
 #endif
+  core_critical_exit(primask);
 #if defined(LL_APB0_GRP1_PERIPH_RTC)
   LL_RCC_DisableRTC();
 #endif

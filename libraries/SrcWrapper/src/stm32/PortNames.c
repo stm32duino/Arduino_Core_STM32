@@ -67,6 +67,7 @@ GPIO_TypeDef *GPIOPort_list[MAX_NB_PORT] = {
 GPIO_TypeDef *set_GPIO_Port_Clock(uint32_t port_idx)
 {
   GPIO_TypeDef *gpioPort = 0;
+  uint32_t primask = core_critical_enter();
   switch (port_idx) {
     case PortA:
       gpioPort = (GPIO_TypeDef *)GPIOA_BASE;
@@ -194,5 +195,6 @@ GPIO_TypeDef *set_GPIO_Port_Clock(uint32_t port_idx)
       gpioPort = 0;
       break;
   }
+  core_critical_exit(primask);
   return gpioPort;
 }
