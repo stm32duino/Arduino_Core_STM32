@@ -18,7 +18,7 @@ function(overall_settings)
   endif()
 
   if(${WANT_CORE_CALLBACK})
-    target_compile_options(user_settings INTERFACE
+    target_compile_definitions(user_settings INTERFACE
       CORE_CALLBACK
     )
   endif()
@@ -106,7 +106,7 @@ function(overall_settings)
   if(DEFINED WANT_DISABLE_HAL_MODULES)
     foreach(MOD IN LISTS WANT_DISABLE_HAL_MODULES)
       string(TOUPPER ${MOD} MOD)
-      add_compile_definitions(user_settings INTERFACE
+      target_compile_definitions(user_settings INTERFACE
         HAL_${MOD}_MODULE_DISABLED
       )
     endforeach()
