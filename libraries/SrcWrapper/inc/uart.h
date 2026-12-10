@@ -314,11 +314,12 @@ bool uart_init(serial_t *obj, uint32_t baudrate, uint32_t databits, uint32_t par
 void uart_deinit(serial_t *obj);
 /**
  * @brief Configure the UART interface for low power operation:
- *        select HSI (LSE on STM32WB0x) as the source clock of the low power
- *        wakeup and enable the wakeup EXTI line when available.
+ *        select HSI (HSIK with HAL v2, LSE on STM32WB0x) as the source clock
+ *        of the low power wakeup and enable the wakeup EXTI line when available.
  * @param obj Pointer to serial_t structure.
  */
-#if defined(HAL_PWR_MODULE_ENABLED) && (defined(UART_IT_WUF) || defined(LPUART1_BASE))
+#if (defined(HAL_PWR_MODULE_ENABLED) || (defined(USE_HAL_PWR_MODULE) && (USE_HAL_PWR_MODULE == 1))) && \
+    (defined(UART_IT_WUF) || defined(LPUART1_BASE))
 void uart_config_lowpower(serial_t *obj);
 #endif
 /**

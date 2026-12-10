@@ -795,12 +795,61 @@ void uart_init_lpuart(UART_HandleTypeDef *huart)
 #endif /* LPUART1_BASE || LPUART2_BASE */
 
 
-#if defined(HAL_PWR_MODULE_ENABLED) && (defined(UART_IT_WUF) || defined(LPUART1_BASE))
+#if (defined(HAL_PWR_MODULE_ENABLED) || (defined(USE_HAL_PWR_MODULE) && (USE_HAL_PWR_MODULE == 1))) && \
+    (defined(UART_IT_WUF) || defined(LPUART1_BASE))
 void uart_config_lowpower(serial_t *obj)
 {
   if (obj == NULL) {
     return;
   }
+#if defined(USE_HALV2_DRIVER)
+  /* HSIK is requested on demand by the U(S)ART to wake up from Stop mode */
+  enableClock(HSI_CLOCK);
+  switch (obj->index) {
+#if defined(USART1_BASE)
+    case UART1_INDEX:
+      HAL_RCC_USART1_SetKernelClkSource(HAL_RCC_USART1_CLK_SRC_HSIK);
+      break;
+#endif
+#if defined(USART2_BASE)
+    case UART2_INDEX:
+      HAL_RCC_USART2_SetKernelClkSource(HAL_RCC_USART2_CLK_SRC_HSIK);
+      break;
+#endif
+#if defined(USART3_BASE)
+    case UART3_INDEX:
+      HAL_RCC_USART3_SetKernelClkSource(HAL_RCC_USART3_CLK_SRC_HSIK);
+      break;
+#endif
+#if defined(UART4_BASE)
+    case UART4_INDEX:
+      HAL_RCC_UART4_SetKernelClkSource(HAL_RCC_UART4_CLK_SRC_HSIK);
+      break;
+#endif
+#if defined(UART5_BASE)
+    case UART5_INDEX:
+      HAL_RCC_UART5_SetKernelClkSource(HAL_RCC_UART5_CLK_SRC_HSIK);
+      break;
+#endif
+#if defined(USART6_BASE)
+    case UART6_INDEX:
+      HAL_RCC_USART6_SetKernelClkSource(HAL_RCC_USART6_CLK_SRC_HSIK);
+      break;
+#endif
+#if defined(UART7_BASE)
+    case UART7_INDEX:
+      HAL_RCC_UART7_SetKernelClkSource(HAL_RCC_UART7_CLK_SRC_HSIK);
+      break;
+#endif
+#if defined(LPUART1_BASE)
+    case LPUART1_INDEX:
+      HAL_RCC_LPUART1_SetKernelClkSource(HAL_RCC_LPUART1_CLK_SRC_HSIK);
+      break;
+#endif
+    default:
+      break;
+  }
+#else
   /* Ensure clock is enable */
 #if defined(STM32WB0x)
   enableClock(LSE_CLOCK);
@@ -886,6 +935,7 @@ void uart_config_lowpower(serial_t *obj)
   LL_EXTI_EnableIT_0_31(UART_WAKEUP_EXTI_LINE);
 #endif
   hsem_unlock(CFG_HW_RCC_CRRCR_CCIPR_SEMID);
+#endif /* USE_HALV2_DRIVER */
 }
 #endif
 
