@@ -29,6 +29,8 @@
       {% for syswkup in syswkup_list %}
         {% if syswkup_type == "PINNAME" %}
 #ifdef PWR_WAKEUP_{{syswkup[0].replace("_", "")}}
+        {% elif halv2 %}
+#ifdef HAL_PWR_WAKEUP_{{syswkup_type}}_{{outer_loop.index}}
         {% else %}
 #ifdef PWR_WAKEUP_{{syswkup_type}}{{outer_loop.index}}
         {% endif %}
@@ -36,7 +38,11 @@
 #endif
       {% endfor %}
     {% else %}
-      {% if syswkup_type != "PINNAME" %}
+      {% if halv2 %}
+#ifdef HAL_PWR_WAKEUP_{{syswkup_type}}_{{loop.index}}
+  SYS_WKUP{{loop.index}} = NC,
+#endif
+      {% elif syswkup_type != "PINNAME" %}
 #ifdef PWR_WAKEUP_{{syswkup_type}}{{loop.index}}
   SYS_WKUP{{loop.index}} = NC,
 #endif
