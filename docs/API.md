@@ -236,6 +236,42 @@ Example for the `Serial3`:
 
 #### New API functions
 
+##### Receive notification
+
+Use `void onReceive(callback_function_t callback)` on a `Uart` to register a
+function that runs in the UART interrupt after an incoming byte is stored in
+the receive buffer. Keep the function short and nonblocking. If the buffer is
+full, the new byte is dropped without a callback. If TX polling buffers a byte
+while the UART interrupt cannot run, its notification waits until the interrupt
+can run. By then, `available()` reflects the current buffer occupancy.
+
+Call `onReceive()` from sketch or task context. Pass `nullptr` to unregister.
+The registration survives `end()` and `begin()`. Replacing or unregistering the
+callback discards pending notifications for it. Starting or stopping the UART
+clears pending notifications, and `end()` also discards unread data.
+
+```C++
+volatile bool rxReady = false;
+
+void setup() {
+  Serial.begin(115200);
+  Serial.onReceive([] { rxReady = true; });
+}
+
+void loop() {
+  const uint32_t primask = core_critical_enter();
+  const bool ready = rxReady;
+  rxReady = false;
+  core_critical_exit(primask);
+
+  if (ready) {
+    while (Serial.available()) {
+      Serial.read(); // Process the byte here.
+    }
+  }
+}
+```
+
 ##### Change default `Serial` instance pins
 It is also possible to change the default pins used by the `Serial` instance using above API:
 
