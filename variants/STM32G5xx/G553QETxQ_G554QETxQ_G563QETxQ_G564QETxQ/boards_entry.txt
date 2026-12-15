@@ -1,0 +1,41 @@
+# This file help to add generic board entry.
+# upload.maximum_size and product_line have to be verified
+# and changed if needed.
+# See: https://stm32duino.github.io/development/Add-a-new-variant/
+
+# Generic G553QETxQ
+GenG5.menu.pnum.GENERIC_G553QETXQ=Generic G553QETxQ
+GenG5.menu.pnum.GENERIC_G553QETXQ.upload.maximum_size=524288
+GenG5.menu.pnum.GENERIC_G553QETXQ.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G553QETXQ.build.board=GENERIC_G553QETXQ
+GenG5.menu.pnum.GENERIC_G553QETXQ.build.product_line=STM32G553xx
+GenG5.menu.pnum.GENERIC_G553QETXQ.build.variant=STM32G5xx/G553QETxQ_G554QETxQ_G563QETxQ_G564QETxQ
+GenG5.menu.pnum.GENERIC_G553QETXQ.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G553.svd
+
+# Generic G554QETxQ
+GenG5.menu.pnum.GENERIC_G554QETXQ=Generic G554QETxQ
+GenG5.menu.pnum.GENERIC_G554QETXQ.upload.maximum_size=524288
+GenG5.menu.pnum.GENERIC_G554QETXQ.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G554QETXQ.build.board=GENERIC_G554QETXQ
+GenG5.menu.pnum.GENERIC_G554QETXQ.build.product_line=STM32G554xx
+GenG5.menu.pnum.GENERIC_G554QETXQ.build.variant=STM32G5xx/G553QETxQ_G554QETxQ_G563QETxQ_G564QETxQ
+GenG5.menu.pnum.GENERIC_G554QETXQ.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G554.svd
+
+# Generic G563QETxQ
+GenG5.menu.pnum.GENERIC_G563QETXQ=Generic G563QETxQ
+GenG5.menu.pnum.GENERIC_G563QETXQ.upload.maximum_size=524288
+GenG5.menu.pnum.GENERIC_G563QETXQ.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G563QETXQ.build.board=GENERIC_G563QETXQ
+GenG5.menu.pnum.GENERIC_G563QETXQ.build.product_line=STM32G563xx
+GenG5.menu.pnum.GENERIC_G563QETXQ.build.variant=STM32G5xx/G553QETxQ_G554QETxQ_G563QETxQ_G564QETxQ
+GenG5.menu.pnum.GENERIC_G563QETXQ.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G563.svd
+
+# Generic G564QETxQ
+GenG5.menu.pnum.GENERIC_G564QETXQ=Generic G564QETxQ
+GenG5.menu.pnum.GENERIC_G564QETXQ.upload.maximum_size=524288
+GenG5.menu.pnum.GENERIC_G564QETXQ.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G564QETXQ.build.board=GENERIC_G564QETXQ
+GenG5.menu.pnum.GENERIC_G564QETXQ.build.product_line=STM32G564xx
+GenG5.menu.pnum.GENERIC_G564QETXQ.build.variant=STM32G5xx/G553QETxQ_G554QETxQ_G563QETxQ_G564QETxQ
+GenG5.menu.pnum.GENERIC_G564QETXQ.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G564.svd
+

@@ -1,0 +1,77 @@
+# This file help to add generic board entry.
+# upload.maximum_size and product_line have to be verified
+# and changed if needed.
+# See: https://stm32duino.github.io/development/Add-a-new-variant/
+
+# Generic G553HBUx
+GenG5.menu.pnum.GENERIC_G553HBUX=Generic G553HBUx
+GenG5.menu.pnum.GENERIC_G553HBUX.upload.maximum_size=131072
+GenG5.menu.pnum.GENERIC_G553HBUX.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G553HBUX.build.board=GENERIC_G553HBUX
+GenG5.menu.pnum.GENERIC_G553HBUX.build.product_line=STM32G553xx
+GenG5.menu.pnum.GENERIC_G553HBUX.build.variant=STM32G5xx/G553H(B-C-E)U_G554HEU_G563HEU_G564H(B-C-E)U
+GenG5.menu.pnum.GENERIC_G553HBUX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G553.svd
+
+# Generic G553HCUx
+GenG5.menu.pnum.GENERIC_G553HCUX=Generic G553HCUx
+GenG5.menu.pnum.GENERIC_G553HCUX.upload.maximum_size=262144
+GenG5.menu.pnum.GENERIC_G553HCUX.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G553HCUX.build.board=GENERIC_G553HCUX
+GenG5.menu.pnum.GENERIC_G553HCUX.build.product_line=STM32G553xx
+GenG5.menu.pnum.GENERIC_G553HCUX.build.variant=STM32G5xx/G553H(B-C-E)U_G554HEU_G563HEU_G564H(B-C-E)U
+GenG5.menu.pnum.GENERIC_G553HCUX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G553.svd
+
+# Generic G553HEUx
+GenG5.menu.pnum.GENERIC_G553HEUX=Generic G553HEUx
+GenG5.menu.pnum.GENERIC_G553HEUX.upload.maximum_size=524288
+GenG5.menu.pnum.GENERIC_G553HEUX.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G553HEUX.build.board=GENERIC_G553HEUX
+GenG5.menu.pnum.GENERIC_G553HEUX.build.product_line=STM32G553xx
+GenG5.menu.pnum.GENERIC_G553HEUX.build.variant=STM32G5xx/G553H(B-C-E)U_G554HEU_G563HEU_G564H(B-C-E)U
+GenG5.menu.pnum.GENERIC_G553HEUX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G553.svd
+
+# Generic G554HEUx
+GenG5.menu.pnum.GENERIC_G554HEUX=Generic G554HEUx
+GenG5.menu.pnum.GENERIC_G554HEUX.upload.maximum_size=524288
+GenG5.menu.pnum.GENERIC_G554HEUX.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G554HEUX.build.board=GENERIC_G554HEUX
+GenG5.menu.pnum.GENERIC_G554HEUX.build.product_line=STM32G554xx
+GenG5.menu.pnum.GENERIC_G554HEUX.build.variant=STM32G5xx/G553H(B-C-E)U_G554HEU_G563HEU_G564H(B-C-E)U
+GenG5.menu.pnum.GENERIC_G554HEUX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G554.svd
+
+# Generic G563HEUx
+GenG5.menu.pnum.GENERIC_G563HEUX=Generic G563HEUx
+GenG5.menu.pnum.GENERIC_G563HEUX.upload.maximum_size=524288
+GenG5.menu.pnum.GENERIC_G563HEUX.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G563HEUX.build.board=GENERIC_G563HEUX
+GenG5.menu.pnum.GENERIC_G563HEUX.build.product_line=STM32G563xx
+GenG5.menu.pnum.GENERIC_G563HEUX.build.variant=STM32G5xx/G553H(B-C-E)U_G554HEU_G563HEU_G564H(B-C-E)U
+GenG5.menu.pnum.GENERIC_G563HEUX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G563.svd
+
+# Generic G564HBUx
+GenG5.menu.pnum.GENERIC_G564HBUX=Generic G564HBUx
+GenG5.menu.pnum.GENERIC_G564HBUX.upload.maximum_size=131072
+GenG5.menu.pnum.GENERIC_G564HBUX.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G564HBUX.build.board=GENERIC_G564HBUX
+GenG5.menu.pnum.GENERIC_G564HBUX.build.product_line=STM32G564xx
+GenG5.menu.pnum.GENERIC_G564HBUX.build.variant=STM32G5xx/G553H(B-C-E)U_G554HEU_G563HEU_G564H(B-C-E)U
+GenG5.menu.pnum.GENERIC_G564HBUX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G564.svd
+
+# Generic G564HCUx
+GenG5.menu.pnum.GENERIC_G564HCUX=Generic G564HCUx
+GenG5.menu.pnum.GENERIC_G564HCUX.upload.maximum_size=262144
+GenG5.menu.pnum.GENERIC_G564HCUX.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G564HCUX.build.board=GENERIC_G564HCUX
+GenG5.menu.pnum.GENERIC_G564HCUX.build.product_line=STM32G564xx
+GenG5.menu.pnum.GENERIC_G564HCUX.build.variant=STM32G5xx/G553H(B-C-E)U_G554HEU_G563HEU_G564H(B-C-E)U
+GenG5.menu.pnum.GENERIC_G564HCUX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G564.svd
+
+# Generic G564HEUx
+GenG5.menu.pnum.GENERIC_G564HEUX=Generic G564HEUx
+GenG5.menu.pnum.GENERIC_G564HEUX.upload.maximum_size=524288
+GenG5.menu.pnum.GENERIC_G564HEUX.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G564HEUX.build.board=GENERIC_G564HEUX
+GenG5.menu.pnum.GENERIC_G564HEUX.build.product_line=STM32G564xx
+GenG5.menu.pnum.GENERIC_G564HEUX.build.variant=STM32G5xx/G553H(B-C-E)U_G554HEU_G563HEU_G564H(B-C-E)U
+GenG5.menu.pnum.GENERIC_G564HEUX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G564.svd
+
