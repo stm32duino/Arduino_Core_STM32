@@ -975,6 +975,23 @@
 | Generic G4A1REYx | [STM32G4A1RE](https://www.st.com/en/microcontrollers-microprocessors/stm32g4a1re.html) | `GENERIC_G4A1REYX` | 2.3.0 |  |
 | Generic G4A1VETx | [STM32G4A1VE](https://www.st.com/en/microcontrollers-microprocessors/stm32g4a1ve.html) | `GENERIC_G4A1VETX` | 2.4.0 |  |
 
+### Generic STM32G5 series boards
+
+| Board | STM32 MCU | `build.board` | First release | Notes |
+| --- | --- | --- | --- | --- |
+| Generic G553RBTx | [STM32G553RB](https://www.st.com/en/microcontrollers-microprocessors/stm32g553rb.html) | `GENERIC_G553RBTX` | Next release |  |
+| Generic G553RCTx | [STM32G553RC](https://www.st.com/en/microcontrollers-microprocessors/stm32g553rc.html) | `GENERIC_G553RCTX` | Next release |  |
+| Generic G553RETx | [STM32G553RE](https://www.st.com/en/microcontrollers-microprocessors/stm32g553re.html) | `GENERIC_G553RETX` | Next release |  |
+| Generic G554RETx | [STM32G554RE](https://www.st.com/en/microcontrollers-microprocessors/stm32g554re.html) | `GENERIC_G554RETX` | Next release |  |
+| Generic G554RETxZ | [STM32G554RE](https://www.st.com/en/microcontrollers-microprocessors/stm32g554re.html) | `GENERIC_G554RETXZ` | Next release |  |
+| Generic G563RETx | [STM32G563RE](https://www.st.com/en/microcontrollers-microprocessors/stm32g563re.html) | `GENERIC_G563RETX` | Next release |  |
+| Generic G564RBTx | [STM32G564RB](https://www.st.com/en/microcontrollers-microprocessors/stm32g564rb.html) | `GENERIC_G564RBTX` | Next release |  |
+| Generic G564RBTxZ | [STM32G564RB](https://www.st.com/en/microcontrollers-microprocessors/stm32g564rb.html) | `GENERIC_G564RBTXZ` | Next release |  |
+| Generic G564RCTx | [STM32G564RC](https://www.st.com/en/microcontrollers-microprocessors/stm32g564rc.html) | `GENERIC_G564RCTX` | Next release |  |
+| Generic G564RCTxZ | [STM32G564RC](https://www.st.com/en/microcontrollers-microprocessors/stm32g564rc.html) | `GENERIC_G564RCTXZ` | Next release |  |
+| Generic G564RETx | [STM32G564RE](https://www.st.com/en/microcontrollers-microprocessors/stm32g564re.html) | `GENERIC_G564RETX` | Next release |  |
+| Generic G564RETxZ | [STM32G564RE](https://www.st.com/en/microcontrollers-microprocessors/stm32g564re.html) | `GENERIC_G564RETXZ` | Next release |  |
+
 ### Generic STM32H5 series boards
 
 | Board | STM32 MCU | `build.board` | First release | Notes |
