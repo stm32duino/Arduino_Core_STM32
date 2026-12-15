@@ -73,7 +73,6 @@ static inline void resetBackupDomain(void)
 #if defined(USE_HALV2_DRIVER)
   HAL_PWR_DisableRTCDomainWriteProtection();
   HAL_RCC_ResetRTCDomain();
-  LL_RCC_EnableRTC();
 #else
 #if defined(PWR_ENABLE_BACKUP_ACCESS_EXIST)
   /*  Enable access to the RTC registers */
@@ -105,22 +104,8 @@ static inline void enableBackupDomain(void)
 {
 #if defined(USE_HALV2_DRIVER)
   HAL_PWR_DisableRTCDomainWriteProtection();
+  /* Enable RTC APB clock for TAMP backup registers */
   HAL_RCC_RTCAPB_EnableClock();
-  if (!LL_RCC_IsEnabledRTC()) {
-    if (LL_RCC_LSE_IsEnabled()) {
-      LL_RCC_LSCO_SetSource(LL_RCC_LSCO_CLKSOURCE_LSE);
-    } else {
-      /* Configure the Low Speed Clock to LSI */
-      LL_RCC_LSCO_SetSource(LL_RCC_LSCO_CLKSOURCE_LSI);
-      if (!LL_RCC_LSI_IsEnabled()) {
-        /* Enable LSI */
-        LL_RCC_LSI_Enable();
-        /* Wait until LSI is ready */
-        while (!LL_RCC_LSI_IsReady());
-      }
-    }
-    LL_RCC_EnableRTC();
-  }
 #else
 #if defined(PWR_ENABLE_BACKUP_ACCESS_EXIST)
   /* Allow access to Backup domain */
@@ -168,7 +153,6 @@ static inline void disableBackupDomain(void)
 #if defined(USE_HALV2_DRIVER)
   HAL_PWR_EnableRTCDomainWriteProtection();
   HAL_RCC_RTCAPB_DisableClock();
-  LL_RCC_DisableRTC();
 #else
 #if defined(PWR_ENABLE_BACKUP_ACCESS_EXIST)
   /* Forbid access to Backup domain */
