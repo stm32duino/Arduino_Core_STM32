@@ -81,11 +81,20 @@ void enableClock(sourceClock_t source)
       status = HAL_RCC_LSI_Enable();
       break;
     case HSI_CLOCK:
+#if defined(LL_RCC_HSIK_DIV_1)
       /* Compute divider should be done ? */
       status = HAL_RCC_HSIK_Enable(HAL_RCC_HSIK_DIV1);
+#else
+      /* Keep the current divider as it could clock the system */
+      status = HAL_RCC_HSI_Enable((hal_rcc_hsi_div_t)LL_RCC_HSI_GetDivider());
+#endif
       break;
     case LSE_CLOCK:
+#if defined(LL_RCC_LSEDRIVE_LOW)
       status = HAL_RCC_LSE_Enable(HAL_RCC_LSE_ON, HAL_RCC_LSE_DRIVE_LOW);
+#else
+      status = HAL_RCC_LSE_Enable(HAL_RCC_LSE_ON, HAL_RCC_LSE_DRIVE_MEDIUMLOW);
+#endif
       break;
     case HSE_CLOCK:
       status = HAL_RCC_HSE_Enable(HAL_RCC_HSE_ON);
