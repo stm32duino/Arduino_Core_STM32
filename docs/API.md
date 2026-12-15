@@ -54,6 +54,35 @@ _Params_ `func` pointer to the callback function
 
 [`build_opt.h`][build_opt.h] can be used to define it by adding `-DCORE_CALLBACK`.
 
+### yield() hook
+
+`delay()` calls `yield()` repeatedly while it waits. By default, `yield()` is an empty weak function defined in [`hooks.c`](https://github.com/stm32duino/Arduino_Core_STM32/blob/main/cores/arduino/hooks.c). A sketch or a library can override it, to run a function while the sketch waits: for example to poll a communication stack or to run a cooperative scheduler.
+
+```C++
+void myUpdate(void)
+{
+  /* Update your system */
+}
+
+void yield(void)
+{
+  myUpdate();
+}
+
+void loop()
+{
+  myUpdate();
+  /* ... */
+}
+```
+
+* `yield()` is only called by `delay()`: not by `delayMicroseconds()`, nor while `loop()` runs without calling `delay()`. Call the function from `loop()` too if it must also run when the sketch does not wait, as in the example above.
+* `yield()` can be called before `setup()`, and even before the global C++ objects are constructed: for example, the core calls `delay()` while USB re-enumerates at start-up. Make it safe to call at any time.
+* Keep it short, and do not call `delay()` from it (infinite recursion).
+* Only one `yield()` can be defined in the whole application. In a library C++ file, include `Arduino.h` before defining it, so it gets the C linkage of its declaration.
+
+For a function that must run at a fixed rate whatever the sketch does, use a [`HardwareTimer`](HardwareTimer-library.md) callback instead.
+
 ### Critical section
 
 [`stm32_def.h`](https://github.com/stm32duino/Arduino_Core_STM32/blob/main/libraries/SrcWrapper/inc/stm32_def.h) provides two helpers to enter and exit a short critical section by masking the interrupts (PRIMASK):
