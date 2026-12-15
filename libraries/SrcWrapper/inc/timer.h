@@ -68,7 +68,7 @@ extern "C" {
       defined(STM32WBxx) || defined(STM32WBAxx) ||defined(STM32WLxx)
 #define TIM1_IRQn TIM1_UP_IRQn
 #define TIM1_IRQHandler TIM1_UP_IRQHandler
-#elif defined(STM32C5xx)
+#elif defined(STM32C5xx) || defined(STM32G5xx)
 #define TIM1_IRQn TIM1_UPD_IRQn
 #define TIM1_IRQHandler TIM1_UPD_IRQHandler
 #endif
@@ -92,9 +92,9 @@ extern "C" {
 #if defined(STM32G0xx) || defined(STM32U0xx)
 #define TIM6_IRQn TIM6_DAC_LPTIM1_IRQn
 #define TIM6_IRQHandler TIM6_DAC_LPTIM1_IRQHandler
-#elif !defined(STM32C5xx) && !defined(STM32F1xx) && !defined(STM32H5xx) &&\
-      !defined(STM32L1xx) && !defined(STM32L5xx) && !defined(STM32MP1xx) &&\
-       !defined(STM32U3xx) && !defined(STM32U5xx)
+#elif !defined(STM32C5xx) && !defined(STM32F1xx) && !defined(STM32G5xx) &&\
+      !defined(STM32H5xx) && !defined(STM32L1xx) && !defined(STM32L5xx) &&\
+      !defined(STM32MP1xx) && !defined(STM32U3xx) && !defined(STM32U5xx)
 #define TIM6_IRQn TIM6_DAC_IRQn
 #define TIM6_IRQHandler TIM6_DAC_IRQHandler
 #endif
@@ -121,7 +121,7 @@ extern "C" {
       defined(STM32U5xx)
 #define TIM8_IRQn TIM8_UP_IRQn
 #define TIM8_IRQHandler TIM8_UP_IRQHandler
-#elif defined(STM32C5xx)
+#elif defined(STM32C5xx) || defined(STM32G5xx)
 #define TIM8_IRQn TIM8_UPD_IRQn
 #define TIM8_IRQHandler TIM8_UPD_IRQHandler
 #endif
@@ -205,6 +205,9 @@ extern "C" {
 #if defined(STM32F3xx) || defined(STM32G4xx)
 #define TIM20_IRQn TIM20_UP_IRQn
 #define TIM20_IRQHandler TIM20_UP_IRQHandler
+#elif defined(STM32G5xx)
+#define TIM20_IRQn TIM20_UPD_IRQn
+#define TIM20_IRQHandler TIM20_UPD_IRQHandler
 #endif
 #endif
 
