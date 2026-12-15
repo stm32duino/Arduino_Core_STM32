@@ -67,7 +67,11 @@ void hw_config_init(void)
 #if !defined (SKIP_DISABLING_UCPD_DEAD_BATTERY)
 #if defined(PWR_CR3_UCPD_DBDIS) || defined(PWR_UCPDR_UCPD_DBDIS)
   /* Disable the internal Pull-Up in Dead Battery pins of UCPD peripheral */
+#if defined(USE_HALV2_DRIVER)
+  HAL_PWR_LP_DisableUCPDDeadBattery();
+#else
   HAL_PWREx_DisableUCPDDeadBattery();
+#endif
 #endif
 #if defined(SYSCFG_CFGR1_UCPD1_STROBE) || defined(SYSCFG_CFGR1_UCPD2_STROBE)
   /* Disable the internal Pull-Up in Dead Battery pins of UCPD peripheral */
