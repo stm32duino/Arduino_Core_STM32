@@ -10599,6 +10599,169 @@ GenG4.menu.upload_method.OpenOCDDapLink.debug.server.openocd.scripts.0=interface
 GenG4.menu.upload_method.OpenOCDDapLink.debug.server.openocd.scripts.1={runtime.platform.path}/debugger/select_swd.cfg
 
 ################################################################################
+# Generic G5
+GenG5.name=Generic STM32G5 series
+
+GenG5.build.core=arduino
+GenG5.build.board=GenG5
+GenG5.build.st_extra_flags=-D{build.product_line} {build.enable_usb} {build.xSerial}
+GenG5.build.mcu=cortex-m33
+GenG5.build.fpu=-mfpu=fpv5-sp-d16
+GenG5.build.float-abi=-mfloat-abi=hard
+GenG5.build.series=STM32G5xx
+GenG5.build.hal=-DUSE_HALV2_DRIVER
+GenG5.build.flash_offset=0x0
+GenG5.upload.maximum_size=0
+GenG5.upload.maximum_data_size=0
+# Current openocd version does not support G5
+# GenG5.openocd.target=stm32g5x
+GenG5.vid.0=0x0483
+GenG5.pid.0=0x5740
+
+# Generic G553RBTx
+GenG5.menu.pnum.GENERIC_G553RBTX=Generic G553RBTx
+GenG5.menu.pnum.GENERIC_G553RBTX.upload.maximum_size=131072
+GenG5.menu.pnum.GENERIC_G553RBTX.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G553RBTX.build.board=GENERIC_G553RBTX
+GenG5.menu.pnum.GENERIC_G553RBTX.build.product_line=STM32G553xx
+GenG5.menu.pnum.GENERIC_G553RBTX.build.variant=STM32G5xx/G553R(B-C-E)T_G554RETx(Z)_G563RET_G564R(B-C-E)Tx(Z)
+GenG5.menu.pnum.GENERIC_G553RBTX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G553.svd
+
+# Generic G553RCTx
+GenG5.menu.pnum.GENERIC_G553RCTX=Generic G553RCTx
+GenG5.menu.pnum.GENERIC_G553RCTX.upload.maximum_size=262144
+GenG5.menu.pnum.GENERIC_G553RCTX.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G553RCTX.build.board=GENERIC_G553RCTX
+GenG5.menu.pnum.GENERIC_G553RCTX.build.product_line=STM32G553xx
+GenG5.menu.pnum.GENERIC_G553RCTX.build.variant=STM32G5xx/G553R(B-C-E)T_G554RETx(Z)_G563RET_G564R(B-C-E)Tx(Z)
+GenG5.menu.pnum.GENERIC_G553RCTX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G553.svd
+
+# Generic G553RETx
+GenG5.menu.pnum.GENERIC_G553RETX=Generic G553RETx
+GenG5.menu.pnum.GENERIC_G553RETX.upload.maximum_size=524288
+GenG5.menu.pnum.GENERIC_G553RETX.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G553RETX.build.board=GENERIC_G553RETX
+GenG5.menu.pnum.GENERIC_G553RETX.build.product_line=STM32G553xx
+GenG5.menu.pnum.GENERIC_G553RETX.build.variant=STM32G5xx/G553R(B-C-E)T_G554RETx(Z)_G563RET_G564R(B-C-E)Tx(Z)
+GenG5.menu.pnum.GENERIC_G553RETX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G553.svd
+
+# Generic G554RETx
+GenG5.menu.pnum.GENERIC_G554RETX=Generic G554RETx
+GenG5.menu.pnum.GENERIC_G554RETX.upload.maximum_size=524288
+GenG5.menu.pnum.GENERIC_G554RETX.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G554RETX.build.board=GENERIC_G554RETX
+GenG5.menu.pnum.GENERIC_G554RETX.build.product_line=STM32G554xx
+GenG5.menu.pnum.GENERIC_G554RETX.build.variant=STM32G5xx/G553R(B-C-E)T_G554RETx(Z)_G563RET_G564R(B-C-E)Tx(Z)
+GenG5.menu.pnum.GENERIC_G554RETX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G554.svd
+
+# Generic G554RETxZ
+GenG5.menu.pnum.GENERIC_G554RETXZ=Generic G554RETxZ
+GenG5.menu.pnum.GENERIC_G554RETXZ.upload.maximum_size=524288
+GenG5.menu.pnum.GENERIC_G554RETXZ.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G554RETXZ.build.board=GENERIC_G554RETXZ
+GenG5.menu.pnum.GENERIC_G554RETXZ.build.product_line=STM32G554xx
+GenG5.menu.pnum.GENERIC_G554RETXZ.build.variant=STM32G5xx/G553R(B-C-E)T_G554RETx(Z)_G563RET_G564R(B-C-E)Tx(Z)
+GenG5.menu.pnum.GENERIC_G554RETXZ.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G554.svd
+
+# Generic G563RETx
+GenG5.menu.pnum.GENERIC_G563RETX=Generic G563RETx
+GenG5.menu.pnum.GENERIC_G563RETX.upload.maximum_size=524288
+GenG5.menu.pnum.GENERIC_G563RETX.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G563RETX.build.board=GENERIC_G563RETX
+GenG5.menu.pnum.GENERIC_G563RETX.build.product_line=STM32G563xx
+GenG5.menu.pnum.GENERIC_G563RETX.build.variant=STM32G5xx/G553R(B-C-E)T_G554RETx(Z)_G563RET_G564R(B-C-E)Tx(Z)
+GenG5.menu.pnum.GENERIC_G563RETX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G563.svd
+
+# Generic G564RBTx
+GenG5.menu.pnum.GENERIC_G564RBTX=Generic G564RBTx
+GenG5.menu.pnum.GENERIC_G564RBTX.upload.maximum_size=131072
+GenG5.menu.pnum.GENERIC_G564RBTX.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G564RBTX.build.board=GENERIC_G564RBTX
+GenG5.menu.pnum.GENERIC_G564RBTX.build.product_line=STM32G564xx
+GenG5.menu.pnum.GENERIC_G564RBTX.build.variant=STM32G5xx/G553R(B-C-E)T_G554RETx(Z)_G563RET_G564R(B-C-E)Tx(Z)
+GenG5.menu.pnum.GENERIC_G564RBTX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G564.svd
+
+# Generic G564RBTxZ
+GenG5.menu.pnum.GENERIC_G564RBTXZ=Generic G564RBTxZ
+GenG5.menu.pnum.GENERIC_G564RBTXZ.upload.maximum_size=131072
+GenG5.menu.pnum.GENERIC_G564RBTXZ.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G564RBTXZ.build.board=GENERIC_G564RBTXZ
+GenG5.menu.pnum.GENERIC_G564RBTXZ.build.product_line=STM32G564xx
+GenG5.menu.pnum.GENERIC_G564RBTXZ.build.variant=STM32G5xx/G553R(B-C-E)T_G554RETx(Z)_G563RET_G564R(B-C-E)Tx(Z)
+GenG5.menu.pnum.GENERIC_G564RBTXZ.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G564.svd
+
+# Generic G564RCTx
+GenG5.menu.pnum.GENERIC_G564RCTX=Generic G564RCTx
+GenG5.menu.pnum.GENERIC_G564RCTX.upload.maximum_size=262144
+GenG5.menu.pnum.GENERIC_G564RCTX.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G564RCTX.build.board=GENERIC_G564RCTX
+GenG5.menu.pnum.GENERIC_G564RCTX.build.product_line=STM32G564xx
+GenG5.menu.pnum.GENERIC_G564RCTX.build.variant=STM32G5xx/G553R(B-C-E)T_G554RETx(Z)_G563RET_G564R(B-C-E)Tx(Z)
+GenG5.menu.pnum.GENERIC_G564RCTX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G564.svd
+
+# Generic G564RCTxZ
+GenG5.menu.pnum.GENERIC_G564RCTXZ=Generic G564RCTxZ
+GenG5.menu.pnum.GENERIC_G564RCTXZ.upload.maximum_size=262144
+GenG5.menu.pnum.GENERIC_G564RCTXZ.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G564RCTXZ.build.board=GENERIC_G564RCTXZ
+GenG5.menu.pnum.GENERIC_G564RCTXZ.build.product_line=STM32G564xx
+GenG5.menu.pnum.GENERIC_G564RCTXZ.build.variant=STM32G5xx/G553R(B-C-E)T_G554RETx(Z)_G563RET_G564R(B-C-E)Tx(Z)
+GenG5.menu.pnum.GENERIC_G564RCTXZ.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G564.svd
+
+# Generic G564RETx
+GenG5.menu.pnum.GENERIC_G564RETX=Generic G564RETx
+GenG5.menu.pnum.GENERIC_G564RETX.upload.maximum_size=524288
+GenG5.menu.pnum.GENERIC_G564RETX.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G564RETX.build.board=GENERIC_G564RETX
+GenG5.menu.pnum.GENERIC_G564RETX.build.product_line=STM32G564xx
+GenG5.menu.pnum.GENERIC_G564RETX.build.variant=STM32G5xx/G553R(B-C-E)T_G554RETx(Z)_G563RET_G564R(B-C-E)Tx(Z)
+GenG5.menu.pnum.GENERIC_G564RETX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G564.svd
+
+# Generic G564RETxZ
+GenG5.menu.pnum.GENERIC_G564RETXZ=Generic G564RETxZ
+GenG5.menu.pnum.GENERIC_G564RETXZ.upload.maximum_size=524288
+GenG5.menu.pnum.GENERIC_G564RETXZ.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G564RETXZ.build.board=GENERIC_G564RETXZ
+GenG5.menu.pnum.GENERIC_G564RETXZ.build.product_line=STM32G564xx
+GenG5.menu.pnum.GENERIC_G564RETXZ.build.variant=STM32G5xx/G553R(B-C-E)T_G554RETx(Z)_G563RET_G564R(B-C-E)Tx(Z)
+GenG5.menu.pnum.GENERIC_G564RETXZ.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G564.svd
+
+# Upload menu
+GenG5.menu.upload_method.swdMethod=STM32CubeProgrammer (SWD)
+GenG5.menu.upload_method.swdMethod.upload.protocol=swd
+GenG5.menu.upload_method.swdMethod.upload.options=-a {upload.address} -m {upload.mode} -s {upload.start} -f {upload.freq} -n {upload.stlink_sn}
+GenG5.menu.upload_method.swdMethod.upload.tool=stm32CubeProg
+
+GenG5.menu.upload_method.jlinkMethod=STM32CubeProgrammer (J-Link)
+GenG5.menu.upload_method.jlinkMethod.upload.protocol=jlink
+GenG5.menu.upload_method.jlinkMethod.upload.options=-a {upload.address} -s {upload.start}
+GenG5.menu.upload_method.jlinkMethod.upload.tool=stm32CubeProg
+
+GenG5.menu.upload_method.serialMethod=STM32CubeProgrammer (Serial)
+GenG5.menu.upload_method.serialMethod.upload.protocol=serial
+GenG5.menu.upload_method.serialMethod.upload.options=-c {serial.port.file} -a {upload.address} -s {upload.start} -p {upload.parity}
+GenG5.menu.upload_method.serialMethod.upload.tool=stm32CubeProg
+
+GenG5.menu.upload_method.dfuMethod=STM32CubeProgrammer (DFU)
+GenG5.menu.upload_method.dfuMethod.upload.protocol=dfu
+GenG5.menu.upload_method.dfuMethod.upload.options=-v {upload.vid} -p {upload.pid} -a {upload.address} -s {upload.start}
+GenG5.menu.upload_method.dfuMethod.upload.tool=stm32CubeProg
+
+GenG5.menu.upload_method.bmpMethod=BMP (Black Magic Probe)
+GenG5.menu.upload_method.bmpMethod.upload.protocol=gdb_bmp
+GenG5.menu.upload_method.bmpMethod.upload.tool=bmp_upload
+
+GenG5.menu.upload_method.OpenOCDSTLink=OpenOCD STLink (SWD)
+GenG5.menu.upload_method.OpenOCDSTLink.upload.protocol=stlink
+GenG5.menu.upload_method.OpenOCDSTLink.upload.tool=openocd_upload
+
+GenG5.menu.upload_method.OpenOCDDapLink=OpenOCD DapLink (SWD)
+GenG5.menu.upload_method.OpenOCDDapLink.upload.protocol=cmsis-dap
+GenG5.menu.upload_method.OpenOCDDapLink.upload.tool=openocd_upload
+GenG5.menu.upload_method.OpenOCDDapLink.debug.server.openocd.scripts.0=interface/cmsis-dap.cfg
+GenG5.menu.upload_method.OpenOCDDapLink.debug.server.openocd.scripts.1={runtime.platform.path}/debugger/select_swd.cfg
+
+################################################################################
 # Generic H5
 GenH5.name=Generic STM32H5 series
 
@@ -17435,6 +17598,12 @@ GenG4.menu.xserial.none.build.xSerial=-DHAL_UART_MODULE_ENABLED -DHWSERIAL_NONE
 GenG4.menu.xserial.disabled=Disabled (no Serial support)
 GenG4.menu.xserial.disabled.build.xSerial=
 
+GenG5.menu.xserial.generic=Enabled (generic 'Serial')
+GenG5.menu.xserial.none=Enabled (no generic 'Serial')
+GenG5.menu.xserial.none.build.xSerial=-DHAL_UART_MODULE_ENABLED -DHWSERIAL_NONE
+GenG5.menu.xserial.disabled=Disabled (no Serial support)
+GenG5.menu.xserial.disabled.build.xSerial=
+
 GenH5.menu.xserial.generic=Enabled (generic 'Serial')
 GenH5.menu.xserial.none=Enabled (no generic 'Serial')
 GenH5.menu.xserial.none.build.xSerial=-DHAL_UART_MODULE_ENABLED -DHWSERIAL_NONE
@@ -17777,6 +17946,14 @@ GenG4.menu.xusb.HS=High Speed
 GenG4.menu.xusb.HS.build.usb_speed=-DUSE_USB_HS
 GenG4.menu.xusb.HSFS=High Speed in Full Speed mode
 GenG4.menu.xusb.HSFS.build.usb_speed=-DUSE_USB_HS -DUSE_USB_HS_IN_FS
+
+GenC5.menu.usb.none=None
+GenC5.menu.usb.CDCgen=CDC (generic 'Serial' supersede U(S)ART)
+GenC5.menu.usb.CDCgen.build.enable_usb={build.usb_flags} -DUSBD_USE_CDC
+GenC5.menu.usb.CDC=CDC (no generic 'Serial')
+GenC5.menu.usb.CDC.build.enable_usb={build.usb_flags} -DUSBD_USE_CDC -DDISABLE_GENERIC_SERIALUSB
+GenC5.menu.usb.HID=HID (keyboard and mouse)
+GenC5.menu.usb.HID.build.enable_usb={build.usb_flags} -DUSBD_USE_HID_COMPOSITE
 
 GenH5.menu.usb.none=None
 GenH5.menu.usb.CDCgen=CDC (generic 'Serial' supersede U(S)ART)
@@ -18318,6 +18495,24 @@ GenG4.menu.opt.ogstd=Debug (-Og)
 GenG4.menu.opt.ogstd.build.flags.optimize=-Og
 GenG4.menu.opt.o0std=No Optimization (-O0)
 GenG4.menu.opt.o0std.build.flags.optimize=-O0
+
+GenG5.menu.opt.osstd=Smallest (-Os default)
+GenG5.menu.opt.oslto=Smallest (-Os) with LTO
+GenG5.menu.opt.oslto.build.flags.optimize=-Os -flto
+GenG5.menu.opt.o1std=Fast (-O1)
+GenG5.menu.opt.o1std.build.flags.optimize=-O1
+GenG5.menu.opt.o1lto=Fast (-O1) with LTO
+GenG5.menu.opt.o1lto.build.flags.optimize=-O1 -flto
+GenG5.menu.opt.o2std=Faster (-O2)
+GenG5.menu.opt.o2std.build.flags.optimize=-O2
+GenG5.menu.opt.o2lto=Faster (-O2) with LTO
+GenG5.menu.opt.o2lto.build.flags.optimize=-O2 -flto
+GenG5.menu.opt.o3std=Fastest (-O3)
+GenG5.menu.opt.o3std.build.flags.optimize=-O3
+GenG5.menu.opt.o3lto=Fastest (-O3) with LTO
+GenG5.menu.opt.o3lto.build.flags.optimize=-O3 -flto
+GenG5.menu.opt.ogstd=Debug (-Og)
+GenG5.menu.opt.ogstd.build.flags.optimize=-Og
 
 GenH5.menu.opt.osstd=Smallest (-Os default)
 GenH5.menu.opt.osstd.build.flags.optimize=-Os
@@ -18935,8 +19130,12 @@ GenC0.menu.dbg.enable=Symbols Enabled (-g)
 GenC0.menu.dbg.enable.build.flags.debug=-g -DNDEBUG
 
 GenC5.menu.dbg.none=None
-GenC5.menu.dbg.enable=Symbols Enabled (-g)
-GenC5.menu.dbg.enable.build.flags.debug=-g -DNDEBUG
+GenC5.menu.dbg.enable_sym=Symbols Enabled (-g)
+GenC5.menu.dbg.enable_sym.build.flags.debug=-g -DNDEBUG
+GenC5.menu.dbg.enable_log=Core logs Enabled
+GenC5.menu.dbg.enable_log.build.flags.debug=
+GenC5.menu.dbg.enable_all=Core Logs and Symbols Enabled (-g)
+GenC5.menu.dbg.enable_all.build.flags.debug=-g
 
 GenF0.menu.dbg.none=None
 GenF0.menu.dbg.enable_sym=Symbols Enabled (-g)
@@ -19001,6 +19200,14 @@ GenG4.menu.dbg.enable_log=Core logs Enabled
 GenG4.menu.dbg.enable_log.build.flags.debug=
 GenG4.menu.dbg.enable_all=Core Logs and Symbols Enabled (-g)
 GenG4.menu.dbg.enable_all.build.flags.debug=-g
+
+GenG5.menu.dbg.none=None
+GenG5.menu.dbg.enable_sym=Symbols Enabled (-g)
+GenG5.menu.dbg.enable_sym.build.flags.debug=-g -DNDEBUG
+GenG5.menu.dbg.enable_log=Core logs Enabled
+GenG5.menu.dbg.enable_log.build.flags.debug=
+GenG5.menu.dbg.enable_all=Core Logs and Symbols Enabled (-g)
+GenG5.menu.dbg.enable_all.build.flags.debug=-g
 
 GenH5.menu.dbg.none=None
 GenH5.menu.dbg.enable_sym=Symbols Enabled (-g)
@@ -19386,6 +19593,16 @@ GenG4.menu.rtlib.nanofps=Newlib Nano + Float Printf/Scanf
 GenG4.menu.rtlib.nanofps.build.flags.ldspecs=--specs=nano.specs -u _printf_float -u _scanf_float
 GenG4.menu.rtlib.full=Newlib Standard
 GenG4.menu.rtlib.full.build.flags.ldspecs=
+
+GenG5.menu.rtlib.nano=Newlib Nano (default)
+GenG5.menu.rtlib.nanofp=Newlib Nano + Float Printf
+GenG5.menu.rtlib.nanofp.build.flags.ldspecs=--specs=nano.specs -u _printf_float
+GenG5.menu.rtlib.nanofs=Newlib Nano + Float Scanf
+GenG5.menu.rtlib.nanofs.build.flags.ldspecs=--specs=nano.specs -u _scanf_float
+GenG5.menu.rtlib.nanofps=Newlib Nano + Float Printf/Scanf
+GenG5.menu.rtlib.nanofps.build.flags.ldspecs=--specs=nano.specs -u _printf_float -u _scanf_float
+GenG5.menu.rtlib.full=Newlib Standard
+GenG5.menu.rtlib.full.build.flags.ldspecs=
 
 GenH5.menu.rtlib.nano=Newlib Nano (default)
 GenH5.menu.rtlib.nanofp=Newlib Nano + Float Printf
