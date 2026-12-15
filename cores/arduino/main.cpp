@@ -78,7 +78,7 @@ extern "C" {
  * @brief Main entry point of the Arduino application.
  *
  * Calls initVariant() and setup() once, then runs loop() and serialEventRun()
- * forever. When CORE_CALLBACK is defined, CoreCallback() is called before each loop().
+ * forever.
  *
  * @return 0. Never reached in practice, the main loop never ends.
  */
@@ -89,9 +89,6 @@ int main(void)
   setup();
 
   for (;;) {
-#if defined(CORE_CALLBACK)
-    CoreCallback();
-#endif
     loop();
     serialEventRun();
   }

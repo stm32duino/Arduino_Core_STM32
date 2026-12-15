@@ -37,23 +37,6 @@ The version is defined in [`stm32_def.h`](https://github.com/stm32duino/Arduino_
 #endif
 ```
 
-### Core Callback
-
-CoreCallback functions allows to register a callback function called in the loop of the `main()` function.
-If you need to call as often as possible a function to update your system and you want to be sure this function to be called, you can add it to the callback list. Otherwise, your function should be called inside the `loop()` function of
-the sketch.
-
-* `void registerCoreCallback(void (*func)(void))`: register a callback function
-_Params_ `func` pointer to the callback function
-
-* `void unregisterCoreCallback(void (*func)(void))`: unregister a callback function
-_Params_ `func` pointer to the callback function
-
-> [!WARNING]
-> By default, the core callback feature is disabled, to enable it `CORE_CALLBACK` must be defined.
-
-[`build_opt.h`][build_opt.h] can be used to define it by adding `-DCORE_CALLBACK`.
-
 ### yield() hook
 
 `delay()` calls `yield()` repeatedly while it waits. By default, `yield()` is an empty weak function defined in [`hooks.c`](https://github.com/stm32duino/Arduino_Core_STM32/blob/main/cores/arduino/hooks.c). A sketch or a library can override it, to run a function while the sketch waits: for example to poll a communication stack or to run a cooperative scheduler.
