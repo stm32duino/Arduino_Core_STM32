@@ -4,5 +4,7 @@
 
 #ifdef STM32C5xx
   #include "stm32c5xx_hal_crs.c"
+#elif STM32G5xx
+  #include "stm32g5xx_hal_crs.c"
 #endif
 #pragma GCC diagnostic pop

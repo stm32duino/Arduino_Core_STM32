@@ -14,6 +14,8 @@
   #include "stm32g0xx_hal_rng.c"
 #elif STM32G4xx
   #include "stm32g4xx_hal_rng.c"
+#elif STM32G5xx
+  #include "stm32g5xx_hal_rng.c"
 #elif STM32H5xx
   #include "stm32h5xx_hal_rng.c"
 #elif STM32H7xx

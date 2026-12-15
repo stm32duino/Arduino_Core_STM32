@@ -18,6 +18,8 @@
   #include "system_stm32g0xx.c"
 #elif STM32G4xx
   #include "system_stm32g4xx.c"
+#elif STM32G5xx
+  #include "system_stm32g5xx.c"
 #elif STM32H5xx
   #include "system_stm32h5xx.c"
 #elif STM32H7xx

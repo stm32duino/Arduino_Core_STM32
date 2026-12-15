@@ -8,7 +8,9 @@
   #pragma GCC diagnostic ignored "-Wregister"
 #endif
 
-#ifdef STM32H5xx
+#ifdef STM32G5xx
+  #include "stm32g5xx_ll_dcache.h"
+#elif STM32H5xx
   #include "stm32h5xx_ll_dcache.h"
 #elif STM32U5xx
   #include "stm32u5xx_ll_dcache.h"
