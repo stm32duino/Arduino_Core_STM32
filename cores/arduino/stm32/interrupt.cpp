@@ -59,7 +59,7 @@ static std::function<void(void)> gpio_callback[2][16] = {
 typedef struct {
   IRQn_Type irqnb;
   std::function<void(void)> callback;
-#if defined(STM32C5xx)
+#if defined(STM32C5xx) || defined(STM32G5xx)
   hal_exti_handle_t hexti;
 #endif
 } gpio_irq_conf_str;
@@ -87,7 +87,7 @@ static gpio_irq_conf_str gpio_irq_conf[NB_EXTI] = {
   {.irqnb = EXTI4_15_IRQn,  .callback = NULL}, //GPIO_PIN_13
   {.irqnb = EXTI4_15_IRQn,  .callback = NULL}, //GPIO_PIN_14
   {.irqnb = EXTI4_15_IRQn,  .callback = NULL}  //GPIO_PIN_15
-#elif defined (STM32C5xx)
+#elif defined(STM32C5xx) || defined(STM32G5xx)
   {
     .irqnb = EXTI0_IRQn,     .callback = NULL,
     .hexti = {
@@ -337,7 +337,7 @@ void stm32_interrupt_disable(GPIO_TypeDef *port, uint16_t pin)
   }
   HAL_NVIC_DisableIRQ(irqnb);
 #else
-#if defined(STM32C5xx)
+#if defined(STM32C5xx) || defined(STM32G5xx)
   HAL_EXTI_DeInit(&gpio_irq_conf[id].hexti);
 #endif
   LL_EXTI_DisableIT_0_31(ll_exti_lines[id]);
@@ -401,7 +401,7 @@ void GPIOB_IRQHandler(void)
   }
 }
 #else
-#if defined(STM32C5xx)
+#if defined(STM32C5xx) || defined(STM32G5xx)
 /**
   * @brief Callback called by the HAL when a valid EXTI interrupt is detected.
   * @param hexti EXTI handle that triggered the interrupt.
@@ -430,7 +430,7 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
     gpio_irq_conf[irq_id].callback();
   }
 }
-#endif /* STM32C5xx */
+#endif /* STM32C5xx || STM32G5xx */
 #if defined(STM32C0xx) || defined(STM32G0xx) || defined(STM32H5xx) || \
     defined(STM32MP1xx) || defined(STM32L5xx) || defined(STM32U0xx) || \
     defined(STM32U3xx)  || defined(STM32U5xx)  || defined(STM32WBAxx)
@@ -488,7 +488,7 @@ void EXTI4_15_IRQHandler(void)
     HAL_GPIO_EXTI_IRQHandler(pin);
   }
 }
-#elif defined(STM32C5xx)
+#elif defined(STM32C5xx) || defined(STM32G5xx)
 /**
   * @brief This function handles external line 0 interrupt request.
   */
