@@ -1199,6 +1199,7 @@ def print_pinamevar():
             syswkup_pins_list=syswkup_pins_list,
             wusbpin=max(wusbpin),
             usb_pins_list=sorted_usb_pins_list,
+            halv2=True,
         )
     )
     alt_syswkup_list = []

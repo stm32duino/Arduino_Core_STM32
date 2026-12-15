@@ -62,28 +62,28 @@ PD_15_ALT1 = PD_15 | ALT1,
 PH_5_ALT1  = PH_5  | ALT1,
 
 /* SYS_WKUP */
-#ifdef PWR_WAKEUP_PIN1
+#ifdef HAL_PWR_WAKEUP_PIN_1
   SYS_WKUP1 = PA_0,
 #endif
-#ifdef PWR_WAKEUP_PIN2
+#ifdef HAL_PWR_WAKEUP_PIN_2
   SYS_WKUP2 = PA_2,
 #endif
-#ifdef PWR_WAKEUP_PIN3
+#ifdef HAL_PWR_WAKEUP_PIN_3
   SYS_WKUP3 = NC,
 #endif
-#ifdef PWR_WAKEUP_PIN4
+#ifdef HAL_PWR_WAKEUP_PIN_4
   SYS_WKUP4 = PC_13,
 #endif
-#ifdef PWR_WAKEUP_PIN5
+#ifdef HAL_PWR_WAKEUP_PIN_5
   SYS_WKUP5 = PB_7,
 #endif
-#ifdef PWR_WAKEUP_PIN6
+#ifdef HAL_PWR_WAKEUP_PIN_6
   SYS_WKUP6 = PC_1,
 #endif
-#ifdef PWR_WAKEUP_PIN7
+#ifdef HAL_PWR_WAKEUP_PIN_7
   SYS_WKUP7 = PD_2,
 #endif
-#ifdef PWR_WAKEUP_PIN8
+#ifdef HAL_PWR_WAKEUP_PIN_8
   SYS_WKUP8 = NC,
 #endif
 

@@ -337,7 +337,8 @@ void Uart::init(PinName _rx, PinName _tx, PinName _rts, PinName _cts)
 
 void Uart::configForLowPower(void)
 {
-#if defined(HAL_PWR_MODULE_ENABLED) && (defined(UART_IT_WUF) || defined(LPUART1_BASE))
+#if (defined(HAL_PWR_MODULE_ENABLED) || (defined(USE_HAL_PWR_MODULE) && (USE_HAL_PWR_MODULE == 1))) && \
+    (defined(UART_IT_WUF) || defined(LPUART1_BASE))
   // Reconfigure properly Serial instance to use HSI as clock source
   end();
   uart_config_lowpower(&_serial);
