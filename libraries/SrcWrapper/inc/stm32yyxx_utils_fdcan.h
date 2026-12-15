@@ -10,6 +10,8 @@
 
 #ifdef STM32C5xx
   #include "stm32_utils_fdcan.h"
+#elif STM32G5xx
+  #include "stm32_utils_fdcan.h"
 #endif
 #pragma GCC diagnostic pop
 #endif /* _STM32YYXX_UTILS_FDCAN_H_ */

@@ -12,6 +12,8 @@
   #include "stm32c5xx_ll_cordic.h"
 #elif STM32G4xx
   #include "stm32g4xx_ll_cordic.h"
+#elif STM32G5xx
+  #include "stm32g5xx_ll_cordic.h"
 #elif STM32H5xx
   #include "stm32h5xx_ll_cordic.h"
 #elif STM32H7xx

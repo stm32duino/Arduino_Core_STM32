@@ -4,5 +4,7 @@
 
 #ifdef STM32C5xx
   #include "stm32c5xx_dlyb_core.c"
+#elif STM32G5xx
+  #include "stm32g5xx_dlyb_core.c"
 #endif
 #pragma GCC diagnostic pop
