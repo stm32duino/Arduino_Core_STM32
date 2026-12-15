@@ -35,6 +35,8 @@ static PinName g_current_pin = NC;
 #ifndef ADC_SAMPLINGTIME
 #if defined(LL_ADC_SAMPLINGTIME_8CYCLES)
 #define ADC_SAMPLINGTIME        HAL_ADC_SAMPLING_TIME_8CYCLES
+#elif defined(LL_ADC_SAMPLINGTIME_12CYCLES_5)
+#define ADC_SAMPLINGTIME        HAL_ADC_SAMPLING_TIME_12CYCLES_5
 #else
 #error "ADC sampling time could not be defined!"
 #endif
@@ -42,6 +44,8 @@ static PinName g_current_pin = NC;
 #ifndef ADC_SAMPLINGTIME_INTERNAL
 #if defined(LL_ADC_SAMPLINGTIME_289CYCLES)
 #define ADC_SAMPLINGTIME_INTERNAL HAL_ADC_SAMPLING_TIME_289CYCLES
+#elif defined(LL_ADC_SAMPLINGTIME_848CYCLES_5)
+#define ADC_SAMPLINGTIME_INTERNAL HAL_ADC_SAMPLING_TIME_848CYCLES_5
 #else
 #error "ADC sampling time could not be defined for internal channels!"
 #endif
@@ -153,6 +157,36 @@ hal_adc_channel_t get_adc_channel(PinName pin)
     case 13:
       channel = HAL_ADC_CHANNEL_13;
       break;
+#if defined(LL_ADC_CHANNEL_14)
+    case 14:
+      channel = HAL_ADC_CHANNEL_14;
+      break;
+#endif
+#if defined(LL_ADC_CHANNEL_15)
+    case 15:
+      channel = HAL_ADC_CHANNEL_15;
+      break;
+#endif
+#if defined(LL_ADC_CHANNEL_16)
+    case 16:
+      channel = HAL_ADC_CHANNEL_16;
+      break;
+#endif
+#if defined(LL_ADC_CHANNEL_17)
+    case 17:
+      channel = HAL_ADC_CHANNEL_17;
+      break;
+#endif
+#if defined(LL_ADC_CHANNEL_18)
+    case 18:
+      channel = HAL_ADC_CHANNEL_18;
+      break;
+#endif
+#if defined(LL_ADC_CHANNEL_19)
+    case 19:
+      channel = HAL_ADC_CHANNEL_19;
+      break;
+#endif
     default:
       _Error_Handler("ADC: Unknown adc channel", (int)(STM_PIN_CHANNEL(function)));
       break;
