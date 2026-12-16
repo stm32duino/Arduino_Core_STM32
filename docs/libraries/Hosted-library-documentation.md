@@ -24,6 +24,14 @@ Libraries are grouped by the `category` of their `library.properties`, as in the
 - [Development API reference](https://stm32duino.github.io/STM32LoRaWAN/dev/)
 - [Source repository](https://github.com/stm32duino/STM32LoRaWAN)
 
+## Data Storage
+
+### MX25R6435F
+
+- [Latest released API reference](https://stm32duino.github.io/MX25R6435F/)
+- [Development API reference](https://stm32duino.github.io/MX25R6435F/dev/)
+- [Source repository](https://github.com/stm32duino/MX25R6435F)
+
 ## Sensors
 
 ### HTS221
