@@ -894,6 +894,23 @@ Nucleo_64.menu.pnum.NUCLEO_G474RE.build.variant=STM32G4xx/G473R(B-C)T_G473RETx(Z
 Nucleo_64.menu.pnum.NUCLEO_G474RE.openocd.target=stm32g4x
 Nucleo_64.menu.pnum.NUCLEO_G474RE.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G4xx/STM32G474.svd
 
+# NUCLEO_G564RE board
+# Docs: url=https://www.st.com/en/evaluation-tools/nucleo-g564re.html
+Nucleo_64.menu.pnum.NUCLEO_G564RE=Nucleo G564RE
+Nucleo_64.menu.pnum.NUCLEO_G564RE.node="NOD_G564RE"
+Nucleo_64.menu.pnum.NUCLEO_G564RE.upload.maximum_size=524288
+Nucleo_64.menu.pnum.NUCLEO_G564RE.upload.maximum_data_size=114688
+Nucleo_64.menu.pnum.NUCLEO_G564RE.build.mcu=cortex-m33
+Nucleo_64.menu.pnum.NUCLEO_G564RE.build.fpu=-mfpu=fpv5-sp-d16
+Nucleo_64.menu.pnum.NUCLEO_G564RE.build.float-abi=-mfloat-abi=hard
+Nucleo_64.menu.pnum.NUCLEO_G564RE.build.hal=-DUSE_HALV2_DRIVER
+Nucleo_64.menu.pnum.NUCLEO_G564RE.build.board=NUCLEO_G564RE
+Nucleo_64.menu.pnum.NUCLEO_G564RE.build.series=STM32G5xx
+Nucleo_64.menu.pnum.NUCLEO_G564RE.build.product_line=STM32G564xx
+Nucleo_64.menu.pnum.NUCLEO_G564RE.build.variant=STM32G5xx/G553R(B-C-E)T_G554RETx(Z)_G563RET_G564R(B-C-E)Tx(Z)
+# Nucleo_64.menu.pnum.NUCLEO_G564RE.openocd.target=stm32g5x
+Nucleo_64.menu.pnum.NUCLEO_G564RE.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G564.svd
+
 # NUCLEO H503RB
 # Docs: release=2.7.0
 # Docs: url=https://www.st.com/en/evaluation-tools/nucleo-h503rb.html
