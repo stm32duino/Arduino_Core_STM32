@@ -201,7 +201,6 @@ add_library(SrcWrapper_bin OBJECT EXCLUDE_FROM_ALL
   src/new.cpp
   src/stm32/bootloader.c
   src/stm32/clock.c
-  src/stm32/core_callback.c
   src/stm32/dwt.c
   src/stm32/hw_config.c
   src/stm32/otp.c

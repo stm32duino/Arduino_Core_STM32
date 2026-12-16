@@ -13,7 +13,6 @@
 #include "analog.h"
 #include "backup.h"
 #include "clock.h"
-#include "core_callback.h"
 #include "digital_io.h"
 #include "dwt.h"
 #include "hw_config.h"

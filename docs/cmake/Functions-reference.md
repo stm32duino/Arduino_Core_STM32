@@ -121,7 +121,6 @@ overall_settings(
   [LTO]
   [NO_RELATIVE_MACRO]
   [UNDEF_NDEBUG]
-  [CORE_CALLBACK]
   [OPTIMIZATION <optLevel>]
   [BUILD_OPT <path_to_build.opt>]
   [DISABLE_HAL_MODULES <modules...>]
@@ -139,8 +138,7 @@ Keywords that take no argument:
 - DEBUG_SYMBOLS: add `-g` to GCC (for debug);
 - LTO: enable Link-Time Optimizations (`-flto`);
 - NO_RELATIVE_MACRO: make `__FILE__` yield absolute paths; the default is the oppisite, for size and security reasons;
-- UNDEF_NDEBUG: do not define the `NDEBUG` macro; use this keyword for debug builds;
-- CORE_CALLBACK: define the `CORE_CALLBACK` macro; read about use cases [here](../API.md#core-callback).
+- UNDEF_NDEBUG: do not define the `NDEBUG` macro; use this keyword for debug builds.
 
 Keywords that take a single argument:
 

@@ -37,22 +37,34 @@ The version is defined in [`stm32_def.h`](https://github.com/stm32duino/Arduino_
 #endif
 ```
 
-### Core Callback
+### yield() hook
 
-CoreCallback functions allows to register a callback function called in the loop of the `main()` function.
-If you need to call as often as possible a function to update your system and you want to be sure this function to be called, you can add it to the callback list. Otherwise, your function should be called inside the `loop()` function of
-the sketch.
+`delay()` calls `yield()` repeatedly while it waits. By default, `yield()` is an empty weak function defined in [`hooks.c`](https://github.com/stm32duino/Arduino_Core_STM32/blob/main/cores/arduino/hooks.c). A sketch or a library can override it, to run a function while the sketch waits: for example to poll a communication stack or to run a cooperative scheduler.
 
-* `void registerCoreCallback(void (*func)(void))`: register a callback function
-_Params_ `func` pointer to the callback function
+```C++
+void myUpdate(void)
+{
+  /* Update your system */
+}
 
-* `void unregisterCoreCallback(void (*func)(void))`: unregister a callback function
-_Params_ `func` pointer to the callback function
+void yield(void)
+{
+  myUpdate();
+}
 
-> [!WARNING]
-> By default, the core callback feature is disabled, to enable it `CORE_CALLBACK` must be defined.
+void loop()
+{
+  myUpdate();
+  /* ... */
+}
+```
 
-[`build_opt.h`][build_opt.h] can be used to define it by adding `-DCORE_CALLBACK`.
+* `yield()` is only called by `delay()`: not by `delayMicroseconds()`, nor while `loop()` runs without calling `delay()`. Call the function from `loop()` too if it must also run when the sketch does not wait, as in the example above.
+* `yield()` can be called before `setup()`, and even before the global C++ objects are constructed: for example, the core calls `delay()` while USB re-enumerates at start-up. Make it safe to call at any time.
+* Keep it short, and do not call `delay()` from it (infinite recursion).
+* Only one `yield()` can be defined in the whole application. In a library C++ file, include `Arduino.h` before defining it, so it gets the C linkage of its declaration.
+
+For a function that must run at a fixed rate whatever the sketch does, use a [`HardwareTimer`](HardwareTimer-library.md) callback instead.
 
 ### Critical section
 
