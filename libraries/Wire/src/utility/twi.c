@@ -903,9 +903,9 @@ void i2c_init(i2c_t *obj, uint32_t timing, uint32_t ownAddress)
           HAL_I2C_SLAVE_DisableAckGeneralCall(handle);
         }
         if (obj->NoStretchMode) {
-          HAL_I2C_SLAVE_EnableClockStretching(handle);
-        } else {
           HAL_I2C_SLAVE_DisableClockStretching(handle);
+        } else {
+          HAL_I2C_SLAVE_EnableClockStretching(handle);
         }
 
         HAL_CORTEX_NVIC_SetPriority(obj->irq, I2C_IRQ_PRIO, I2C_IRQ_SUBPRIO);
