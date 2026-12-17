@@ -600,6 +600,71 @@ spi_status_e spi_transfer(spi_t *obj, const uint8_t *tx_buffer, uint8_t *rx_buff
   return ret;
 }
 
+uint16_t spi_transfer16(spi_t *obj, uint16_t data)
+{
+  SPI_TypeDef *_SPI = obj->spi;
+  const uint32_t dataWidth = LL_SPI_GetDataWidth(_SPI);
+#if defined(SPI_CR2_FRXTH)
+  const uint32_t rxThreshold = LL_SPI_GetRxFIFOThreshold(_SPI);
+#endif
+#if !defined(SPI_IFCR_EOTC)
+  const uint32_t wasEnabled = LL_SPI_IsEnabled(_SPI);
+#endif
+
+  /* The frame width can only be changed with SPI disabled. */
+  LL_SPI_Disable(_SPI);
+#if defined(USE_HALV2_DRIVER)
+  LL_SPI_SetDataWidth(_SPI, LL_SPI_DATA_WIDTH_16_BIT);
+#else
+  LL_SPI_SetDataWidth(_SPI, LL_SPI_DATAWIDTH_16BIT);
+#endif
+#if defined(SPI_CR2_FRXTH)
+  LL_SPI_SetRxFIFOThreshold(_SPI, LL_SPI_RX_FIFO_TH_HALF);
+#endif
+#if defined(SPI_CR2_TSIZE)
+  LL_SPI_SetTransferSize(_SPI, 1);
+#endif
+  LL_SPI_Enable(_SPI);
+#if defined(SPI_CR2_TSIZE)
+  LL_SPI_StartMasterTransfer(_SPI);
+#endif
+
+#if defined(SPI_SR_TXP)
+  while (!LL_SPI_IsActiveFlag_TXP(_SPI));
+#else
+  while (!LL_SPI_IsActiveFlag_TXE(_SPI));
+#endif
+  LL_SPI_TransmitData16(_SPI, data);
+#if defined(SPI_SR_RXP)
+  while (!LL_SPI_IsActiveFlag_RXP(_SPI));
+#else
+  while (!LL_SPI_IsActiveFlag_RXNE(_SPI));
+#endif
+  const uint16_t received = LL_SPI_ReceiveData16(_SPI);
+
+#if defined(SPI_IFCR_EOTC)
+  while (!LL_SPI_IsActiveFlag_EOT(_SPI));
+  // Keep the last bit and clock intact before disabling SPI (issue #1294).
+  delayMicroseconds(obj->disable_delay);
+  LL_SPI_ClearFlag_EOT(_SPI);
+  LL_SPI_ClearFlag_TXTF(_SPI);
+#else
+  while (LL_SPI_IsActiveFlag_BSY(_SPI));
+#endif
+  LL_SPI_Disable(_SPI);
+
+  LL_SPI_SetDataWidth(_SPI, dataWidth);
+#if defined(SPI_CR2_FRXTH)
+  LL_SPI_SetRxFIFOThreshold(_SPI, rxThreshold);
+#endif
+#if !defined(SPI_IFCR_EOTC)
+  if (wasEnabled) {
+    LL_SPI_Enable(_SPI);
+  }
+#endif
+  return received;
+}
+
 #ifdef __cplusplus
 }
 #endif
