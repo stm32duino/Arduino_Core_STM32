@@ -25,9 +25,6 @@
 extern "C" {
 #include "utility/stm32_eeprom.h"
 }
-#if defined(USE_HALV2_DRIVER)
-  #warning "EEPROM library is not yet compatible with HALv2 driver."
-#endif
 /**
  * @brief EERef class.
  *
@@ -52,11 +49,7 @@ struct EERef {
    */
   uint8_t operator*() const
   {
-#if defined(USE_HALV2_DRIVER)
-    return 0; //EEPROM library is not yet compatible with HALv2 driver.
-#else
     return eeprom_read_byte(/*(uint8_t*)*/ index);
-#endif
   }
   /**
    * @brief Implicit conversion to uint8_t, reads the referenced EEPROM cell.
@@ -84,11 +77,7 @@ struct EERef {
    */
   EERef &operator=(uint8_t in)
   {
-#if defined(USE_HALV2_DRIVER)
-    return *this; //EEPROM library is not yet compatible with HALv2 driver.
-#else
     return eeprom_write_byte(/*(uint8_t*)*/ index, in), *this;
-#endif
   }
   /**
    * @brief Add a value to the stored value and write the result back.
@@ -391,15 +380,11 @@ struct EEPROMClass {
   }
   /**
    * @brief Get the number of EEPROM bytes available.
-   * @return Size of the EEPROM in bytes, 0 when USE_HALV2_DRIVER is defined.
+   * @return Size of the EEPROM in bytes.
    */
   uint16_t length()
   {
-#if defined(USE_HALV2_DRIVER)
-    return 0;
-#else
     return E2END + 1;
-#endif
   }
 
   // Functionality to 'get' and 'put' objects to and from EEPROM.
