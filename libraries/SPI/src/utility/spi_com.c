@@ -369,6 +369,10 @@ void spi_init(spi_t *obj, uint32_t speed, spi_mode_e dataMode, bool msbFirst, sp
     obj->disable_delay = compute_disable_delay(spi_freq, spi_config.baud_rate_prescaler);
 #endif
     HAL_SPI_SetConfig(hspi, &spi_config);
+    if (busMode == SPI_CONTROLLER_C) {
+      /* Recommended setting to avoid glitches */
+      HAL_SPI_MASTER_EnableKeepIOState(hspi);
+    }
 #else
     SPI_HandleTypeDef *handle = &(obj->handle);
 
