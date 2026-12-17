@@ -825,26 +825,38 @@ void i2c_init(i2c_t *obj, uint32_t timing, uint32_t ownAddress)
 #if defined I2C3_BASE
         // Enable I2C3 clock if not done
         if (obj->i2c == I2C3) {
+          obj->irq = I2C3_EV_IRQn;
+#if defined(USE_HALV2_DRIVER)
+          HAL_RCC_I2C3_EnableClock();
+          HAL_RCC_I2C3_Reset();
+          obj->irqER = I2C3_ERR_IRQn;
+#else
           __HAL_RCC_I2C3_CLK_ENABLE();
           __HAL_RCC_I2C3_FORCE_RESET();
           __HAL_RCC_I2C3_RELEASE_RESET();
-          obj->irq = I2C3_EV_IRQn;
 #if !defined(STM32G0xx) && !defined(STM32L0xx) && !defined(STM32U0xx)
           obj->irqER = I2C3_ER_IRQn;
 #endif /* !STM32G0xx && !STM32L0xx && !STM32U0xx*/
+#endif /* USE_HALV2_DRIVER */
           i2c_handles[I2C3_INDEX] = &(obj->handle);
         }
 #endif // I2C3_BASE
 #if defined I2C4_BASE
         // Enable I2C4 clock if not done
         if (obj->i2c == I2C4) {
+          obj->irq = I2C4_EV_IRQn;
+#if defined(USE_HALV2_DRIVER)
+          HAL_RCC_I2C4_EnableClock();
+          HAL_RCC_I2C4_Reset();
+          obj->irqER = I2C4_ERR_IRQn;
+#else
           __HAL_RCC_I2C4_CLK_ENABLE();
           __HAL_RCC_I2C4_FORCE_RESET();
           __HAL_RCC_I2C4_RELEASE_RESET();
-          obj->irq = I2C4_EV_IRQn;
 #if !defined(STM32U0xx)
           obj->irqER = I2C4_ER_IRQn;
 #endif /* !STM32U0xx */
+#endif /* USE_HALV2_DRIVER */
           i2c_handles[I2C4_INDEX] = &(obj->handle);
         }
 #endif // I2C4_BASE
@@ -991,16 +1003,26 @@ void i2c_deinit(i2c_t *obj)
 #endif // I2C2_BASE
 #if defined I2C3_BASE
   if (obj->i2c == I2C3) {
+#if defined(USE_HALV2_DRIVER)
+    HAL_RCC_I2C3_Reset();
+    HAL_RCC_I2C3_DisableClock();
+#else
     __HAL_RCC_I2C3_FORCE_RESET();
     __HAL_RCC_I2C3_RELEASE_RESET();
     __HAL_RCC_I2C3_CLK_DISABLE();
+#endif
   }
 #endif // I2C3_BASE
 #if defined I2C4_BASE
   if (obj->i2c == I2C4) {
+#if defined(USE_HALV2_DRIVER)
+    HAL_RCC_I2C4_Reset();
+    HAL_RCC_I2C4_DisableClock();
+#else
     __HAL_RCC_I2C4_FORCE_RESET();
     __HAL_RCC_I2C4_RELEASE_RESET();
     __HAL_RCC_I2C4_CLK_DISABLE();
+#endif
   }
 #endif // I2C4_BASE
 #if defined I2C5_BASE
@@ -1523,7 +1545,7 @@ void I2C1_EV_IRQHandler(void)
 #endif /* STM32C0xx || STM32F0xx || STM32G0xx || STM32L0xx || STM32U0xx*/
 }
 
-#if defined(STM32C5xx)
+#if defined(USE_HALV2_DRIVER)
 /**
 * @brief  This function handles I2C1 error interrupt.
 */
@@ -1585,7 +1607,7 @@ void I2C2_EV_IRQHandler(void)
 #endif
 }
 
-#if defined(STM32C5xx)
+#if defined(USE_HALV2_DRIVER)
 /**
 * @brief  This function handles I2C2 error interrupt.
 */
@@ -1613,14 +1635,27 @@ void I2C2_ER_IRQHandler(void)
 */
 void I2C3_EV_IRQHandler(void)
 {
+#if defined(USE_HALV2_DRIVER)
+  hal_i2c_handle_t *handle = i2c_handles[I2C3_INDEX];
+#else
   I2C_HandleTypeDef *handle = i2c_handles[I2C3_INDEX];
+#endif
   HAL_I2C_EV_IRQHandler(handle);
 #if defined(STM32L0xx)
   HAL_I2C_ER_IRQHandler(handle);
 #endif /* STM32L0xx */
 }
 
-#if !defined(STM32L0xx)
+#if defined(USE_HALV2_DRIVER)
+/**
+* @brief  This function handles I2C3 error interrupt.
+*/
+void I2C3_ERR_IRQHandler(void)
+{
+  hal_i2c_handle_t *handle = i2c_handles[I2C3_INDEX];
+  HAL_I2C_ERR_IRQHandler(handle);
+}
+#elif !defined(STM32L0xx)
 /**
 * @brief  This function handles I2C3 interrupt.
 */
@@ -1638,11 +1673,26 @@ void I2C3_ER_IRQHandler(void)
 */
 void I2C4_EV_IRQHandler(void)
 {
+#if defined(USE_HALV2_DRIVER)
+  hal_i2c_handle_t *handle = i2c_handles[I2C4_INDEX];
+  HAL_I2C_EV_IRQHandler(handle);
+#else
   I2C_HandleTypeDef *handle = i2c_handles[I2C4_INDEX];
   HAL_I2C_EV_IRQHandler(handle);
   HAL_I2C_ER_IRQHandler(handle);
+#endif
 }
 
+#if defined(USE_HALV2_DRIVER)
+/**
+* @brief  This function handles I2C4 error interrupt.
+*/
+void I2C4_ERR_IRQHandler(void)
+{
+  hal_i2c_handle_t *handle = i2c_handles[I2C4_INDEX];
+  HAL_I2C_ERR_IRQHandler(handle);
+}
+#else
 /**
 * @brief  This function handles I2C4 interrupt.
 */
@@ -1651,6 +1701,7 @@ void I2C4_ER_IRQHandler(void)
   I2C_HandleTypeDef *handle = i2c_handles[I2C4_INDEX];
   HAL_I2C_ER_IRQHandler(handle);
 }
+#endif /* USE_HALV2_DRIVER */
 #endif // I2C4_BASE && !STM32U0xx
 
 #if defined(I2C5_BASE)
