@@ -181,7 +181,7 @@ bool IWatchdogClass::isReset(bool clear)
 
 void IWatchdogClass::clearReset(void)
 {
-#if defined(USE_HALV2_DRIVER)
+#if defined(STM32C5xx)
   LL_RCC_ForceClearResetFlags();
 #else
   LL_RCC_ClearResetFlags();
