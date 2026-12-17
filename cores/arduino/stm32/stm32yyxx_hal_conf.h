@@ -16,6 +16,14 @@
   #define USE_HAL_RCC_MODULE                      1U
   #define USE_HAL_PWR_MODULE                      1U
 
+  /* FLASH features required by the EEPROM library */
+  #if !defined(USE_HAL_FLASH_PROGRAM_BY_ADDR)
+    #define USE_HAL_FLASH_PROGRAM_BY_ADDR         1U
+  #endif
+  #if !defined(USE_HAL_FLASH_ERASE_BY_ADDR)
+    #define USE_HAL_FLASH_ERASE_BY_ADDR           1U
+  #endif
+
   /* Legacy compatibility macros */
   /*
   * Optional HAL modules, can be enabled/disabled using
