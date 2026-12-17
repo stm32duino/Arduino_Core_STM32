@@ -29,12 +29,15 @@
 #ifndef HardwareSerial_h
 #define HardwareSerial_h
 
+#include <functional>
 #include <inttypes.h>
 
 #include "api/Common.h"
 #include "HardwareSerial.h"
 #include "Stream.h"
 #include "uart.h"
+
+using callback_function_t = std::function<void(void)>;
 
 // Define constants and variables for buffering incoming serial data.  We're
 // using a ring buffer (I think), in which head is the index of the location
@@ -254,6 +257,13 @@ class Uart : public arduino::HardwareSerial {
      * clear the receive buffer.
      */
     void end() override;
+    /**
+     * @brief Register a short, nonblocking callback for each byte buffered by the UART IRQ.
+     *
+     * Call from sketch or task context. Registration survives end() and begin().
+     * @param callback Function to call in the UART IRQ, or nullptr to unregister.
+     */
+    void onReceive(callback_function_t callback);
     /**
      * @brief Get the number of bytes available to read.
      *
@@ -510,6 +520,8 @@ class Uart : public arduino::HardwareSerial {
 #endif // HAL_UART_MODULE_ENABLED && !HAL_UART_MODULE_ONLY
 
   private:
+    callback_function_t _receiveCallback;
+    static void _rx_pending_irq(serial_t *obj);
     /** true once begin() has successfully initialized the UART. */
     bool _ready;
     /**
