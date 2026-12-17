@@ -10,6 +10,8 @@
 
 #ifdef STM32C5xx
   #include "stm32_utils_i2c.h"
+#elif STM32G5xx
+  #include "stm32_utils_i2c.h"
 #endif
 #pragma GCC diagnostic pop
 #endif /* _STM32YYXX_UTILS_I2C_H_ */

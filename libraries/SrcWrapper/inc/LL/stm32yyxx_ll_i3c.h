@@ -10,6 +10,8 @@
 
 #ifdef STM32C5xx
   #include "stm32c5xx_ll_i3c.h"
+#elif STM32G5xx
+  #include "stm32g5xx_ll_i3c.h"
 #elif STM32H5xx
   #include "stm32h5xx_ll_i3c.h"
 #elif STM32U3xx

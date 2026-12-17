@@ -1497,7 +1497,7 @@ uint32_t HardwareTimer::getTimerClkFreq()
   return HAL_RCCEx_GetPeriphCLKFreq(clkSelection);
 #elif defined(STM32WB0x) || defined(STM32WL3x)
   return SystemCoreClock;
-#elif defined(STM32C5xx)
+#elif defined(STM32C5xx) || defined(STM32G5xx)
   return HAL_RCC_GetHCLKFreq();
 #else
   RCC_ClkInitTypeDef    clkconfig = {};

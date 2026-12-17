@@ -63,6 +63,7 @@
 | [Nucleo G0B1RE](https://www.st.com/en/evaluation-tools/nucleo-g0b1re.html) | [STM32G0B1RE](https://www.st.com/en/microcontrollers-microprocessors/stm32g0b1re.html) | `NUCLEO_G0B1RE` | 2.1.0 |  |
 | [Nucleo G431RB](https://www.st.com/en/evaluation-tools/nucleo-g431rb.html) | [STM32G431RB](https://www.st.com/en/microcontrollers-microprocessors/stm32g431rb.html) | `NUCLEO_G431RB` | 1.7.0 |  |
 | [Nucleo G474RE](https://www.st.com/en/evaluation-tools/nucleo-g474re.html) | [STM32G474RE](https://www.st.com/en/microcontrollers-microprocessors/stm32g474re.html) | `NUCLEO_G474RE` | 1.7.0 |  |
+| [Nucleo G564RE](https://www.st.com/en/evaluation-tools/nucleo-g564re.html) | [STM32G564RE](https://www.st.com/en/microcontrollers-microprocessors/stm32g564re.html) | `NUCLEO_G564RE` | Next release |  |
 | [Nucleo H503RB](https://www.st.com/en/evaluation-tools/nucleo-h503rb.html) | [STM32H503RB](https://www.st.com/en/microcontrollers-microprocessors/stm32h503rb.html) | `NUCLEO_H503RB` | 2.7.0 |  |
 | [Nucleo H533RE](https://www.st.com/en/evaluation-tools/nucleo-h533re.html) | [STM32H533RE](https://www.st.com/en/microcontrollers-microprocessors/stm32h533re.html) | `NUCLEO_H533RE` | 3.1.0 |  |
 | [Nucleo L010RB](https://www.st.com/en/evaluation-tools/nucleo-l010rb.html) | [STM32L010RB](https://www.st.com/en/microcontrollers-microprocessors/stm32l010rb.html) | `NUCLEO_L010RB` | 2.1.0 |  |

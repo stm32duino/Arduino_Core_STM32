@@ -6,6 +6,8 @@
   #include "stm32f3xx_hal_hrtim.c"
 #elif STM32G4xx
   #include "stm32g4xx_hal_hrtim.c"
+#elif STM32G5xx
+  #include "stm32g5xx_hal_hrtim.c"
 #elif STM32H7xx
   #include "stm32h7xx_hal_hrtim.c"
 #endif

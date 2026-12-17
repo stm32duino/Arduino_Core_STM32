@@ -10,6 +10,8 @@
 
 #ifdef STM32C5xx
   #include "stm32c5xx_ll_ramcfg.h"
+#elif STM32G5xx
+  #include "stm32g5xx_ll_ramcfg.h"
 #endif
 #pragma GCC diagnostic pop
 #endif /* _STM32YYXX_LL_RAMCFG_H_ */

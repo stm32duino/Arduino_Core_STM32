@@ -10,6 +10,8 @@
 
 #ifdef STM32C5xx
   #include "stm32c5xx_ll_tamp.h"
+#elif STM32G5xx
+  #include "stm32g5xx_ll_tamp.h"
 #endif
 #pragma GCC diagnostic pop
 #endif /* _STM32YYXX_LL_TAMP_H_ */
