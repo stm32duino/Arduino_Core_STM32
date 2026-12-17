@@ -346,7 +346,11 @@ def store_pin(pin, name, dest_list):
 
 # Store ADC list
 def store_adc(pin, instance, signal):
-    adclist.append([pin, instance, signal])
+    # Skip Negative input analog channels (INN, INM)
+    # Differential is currently not managed
+    # And skip PGA
+    if not re.search(r"IN[NM]|PGA", signal):
+        adclist.append([pin, instance, signal])
 
 
 # Store DAC list
