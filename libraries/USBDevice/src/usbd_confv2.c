@@ -29,6 +29,10 @@ static void USBD_V2_ConfigPinsAndIrq(void)
   /* The HAL v2 USB DRD FS PCD owns PA11/PA12 and configures these fixed USB
    * pins during peripheral initialization. */
 
+#if defined(PWR_USBSCR_USB33SV)
+  /* Validate the independent VDDUSB supply and remove the USB isolation */
+  HAL_PWR_EnableVddUSBIndependentSupply();
+#endif
   HAL_RCC_USB_EnableClock();
   HAL_CORTEX_NVIC_SetPriority(USB_IRQn, USBD_IRQ_PRIO, USBD_IRQ_SUBPRIO);
   HAL_CORTEX_NVIC_EnableIRQ(USB_IRQn);
@@ -191,7 +195,9 @@ void USB_IRQHandler(void)
 USBD_StatusTypeDef USBD_LL_Init(USBD_HandleTypeDef *pdev)
 {
   hal_pcd_config_t config = {
+#if defined(STM32C5xx)
     .dma_enable = HAL_PCD_DMA_DISABLED,
+#endif
     .pcd_speed = HAL_PCD_SPEED_FS,
     .phy_interface = HAL_PCD_PHY_EMBEDDED_FS,
     .sof_enable = HAL_PCD_SOF_DISABLED,
