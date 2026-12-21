@@ -151,6 +151,8 @@ static inline void enableBackupDomain(void)
 static inline void disableBackupDomain(void)
 {
 #if defined(USE_HALV2_DRIVER)
+  /* Read back TAMP to complete pending backup register writes */
+  (void)STM32_READ_REG(TAMP->CR1);
   HAL_PWR_EnableRTCDomainWriteProtection();
   HAL_RCC_RTCAPB_DisableClock();
 #else
