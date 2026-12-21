@@ -325,6 +325,10 @@ bool uart_init(serial_t *obj, uint32_t baudrate, uint32_t databits, uint32_t par
   if (obj == NULL) {
     status = false;
   } else {
+    obj->rx_pending = 0;
+#if !defined(__CORTEX_M) || (__CORTEX_M == 0U)
+    obj->irq_active = false;
+#endif
     /* Determine the U(S)ART peripheral to use (USART1, USART2, ...) */
     USART_TypeDef *uart_tx = pinmap_peripheral(obj->pin_tx, PinMap_UART_TX);
     USART_TypeDef *uart_rx = pinmap_peripheral(obj->pin_rx, PinMap_UART_RX);
@@ -1062,11 +1066,13 @@ uart_irq_status_t uart_irq_poll(serial_t *obj)
   uart_irq_status_t status = UART_IRQ_AVAILABLE;
 
   if (uart_irq_blocked(obj)) {
-    /* The HAL handler is not reentrant: don't call it from the U(S)ART interrupt itself
-     * (e.g. from a hook) or if it has been preempted. The latter can't be detected on Cortex-M0(+) */
+    /* The HAL handler is not reentrant: don't poll from the UART IRQ or while
+     * its dispatch has been preempted. */
     bool reentrant = (__get_IPSR() == ((uint32_t)obj->irq + 16U));
 #if defined(__CORTEX_M) && (__CORTEX_M > 0U)
     reentrant = reentrant || (NVIC_GetActive(obj->irq) != 0U);
+#else
+    reentrant = reentrant || obj->irq_active;
 #endif
     if (reentrant) {
       status = UART_IRQ_UNAVAILABLE;
