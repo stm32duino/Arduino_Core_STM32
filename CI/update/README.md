@@ -75,6 +75,11 @@ declared dependencies (linking STM32duino dependencies when available), and
 sorts entries alphabetically. Review and commit the updated documentation
 manually; this script is not run by CI.
 
+The script adds an `API documentation` line to each library whose repository has
+GitHub Pages enabled. It also keeps the lines already present in the page, so
+the line can be added by hand when the documentation of a library is set up,
+before its first publish.
+
 `REPO_STM32DUINO` in `CI/update/update_config.json` selects the local directory
 where library repositories are cloned or fetched. Absolute paths are used as
 configured; relative paths are resolved from the `Arduino_Core_STM32`

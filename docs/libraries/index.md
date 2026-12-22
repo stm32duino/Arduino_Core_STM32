@@ -8,6 +8,8 @@ depends on the library, board, and STM32 device, so check each library's
 requirements and examples before use. Install libraries through the Arduino
 Library Manager when available; see each library's documentation for required
 dependencies and board-specific setup.
+Libraries with an `API documentation` line have their API reference published
+online, for the latest release and for the development version.
 See [additional libraries and compatibility](additional-libraries.md) for
 Arduino libraries, community-tested libraries, and compatibility guidance.
 
@@ -63,9 +65,11 @@ This list is generated from public STM32duino repositories that contain a `libra
 * [STM32duino ST25R95](https://github.com/stm32duino/ST25R95): Allows controlling the ST ST25R95 component
     * Depends on: [STM32duino NFC-RFAL](https://github.com/stm32duino/NFC-RFAL)
 * [STM32duino STM32Ethernet](https://github.com/stm32duino/STM32Ethernet): Enables network connection (local and Internet) using the STM32 Board.
+    * API documentation: [latest release](https://stm32duino.github.io/STM32Ethernet/), [development](https://stm32duino.github.io/STM32Ethernet/dev/)
     * Depends on: [STM32duino LwIP](https://github.com/stm32duino/LwIP)
 * [STM32duinoBLE](https://github.com/stm32duino/STM32duinoBLE): Fork of ArduinoBLE library to add the support of STM32WB, SPBTLE-RF, SPBTLE-1S, BLUENRG-M2SP, BLUENRG-LP and BLUENRG-M0 BLE modules.
 * [STM32duinoLoRaWAN](https://github.com/stm32duino/STM32LoRaWAN): Support library for STM32WL microcontrollers featuring a sub-GHz radio based-on Semtech SX126x
+    * API documentation: [latest release](https://stm32duino.github.io/STM32LoRaWAN/), [development](https://stm32duino.github.io/STM32LoRaWAN/dev/)
     * Depends on: [STM32duino RTC](https://github.com/stm32duino/STM32RTC)
 
 ### Data Storage
@@ -73,12 +77,14 @@ This list is generated from public STM32duino repositories that contain a `libra
 * [FatFs](https://github.com/stm32duino/FatFs): FAT file system based on open-source FatFS solution.
 * [STM32duino M95640-R](https://github.com/stm32duino/M95640-R): This library includes drivers for ST M95640-R EEPROM.
 * [STM32duino MX25R6435F](https://github.com/stm32duino/MX25R6435F): Quad-SPI NOR Flash memory library.
+    * API documentation: [latest release](https://stm32duino.github.io/MX25R6435F/), [development](https://stm32duino.github.io/MX25R6435F/dev/)
 * [STM32duino STM32SD](https://github.com/stm32duino/STM32SD): Enables reading and writing on SD card using SD card slot connected to the SDIO/SDMMC-hardware of the STM32 MCU. For slots connected to SPI-hardware use the standard Arduino SD library.
     * Depends on: [FatFs](https://github.com/stm32duino/FatFs)
 
 ### Device Control
 
 * [STM32duino Low Power](https://github.com/stm32duino/STM32LowPower): Power save primitives features for STM32 boards
+    * API documentation: [latest release](https://stm32duino.github.io/STM32LowPower/), [development](https://stm32duino.github.io/STM32LowPower/dev/)
     * Depends on: [STM32duino RTC](https://github.com/stm32duino/STM32RTC)
 * [STM32duino Proximity Gesture](https://github.com/stm32duino/Proximity_Gesture): Allows performing simple gestures detection using proximity sensors
 * [STM32duino VL53L0X](https://github.com/stm32duino/VL53L0X): Allows controlling the VL53L0X (Time-of-Flight and gesture detection sensor)
@@ -93,6 +99,7 @@ This list is generated from public STM32duino repositories that contain a `libra
 * [STM32duino VL53L7CX](https://github.com/stm32duino/VL53L7CX): Allows controlling the VL53L7CX (Time-of-Flight 8x8 multizone ranging sensor with wide field view)
 * [STM32duino VL53L8CH](https://github.com/stm32duino/VL53L8CH): Allows controlling the VL53L8CH (Time-of-Flight 8x8 multizone ranging sensor with wide field view)
 * [STM32duino VL53L8CX](https://github.com/stm32duino/VL53L8CX): Allows controlling the VL53L8CX (Time-of-Flight 8x8 multizone ranging sensor with wide field view)
+* [STM32duino VL53L9CX](https://github.com/stm32duino/VL53L9CX): Arduino library for the VL53L9CX Time-of-Flight 3D LiDAR sensor over I3C or I2C.
 * [STM32duino VL6180](https://github.com/stm32duino/VL6180): Allows controlling the VL6180 (proximity sensor)
 * [STM32duino VL6180X](https://github.com/stm32duino/VL6180X): Allows controlling the VL6180X (proximity and ambient light sensing (ALS) sensor)
 
@@ -106,6 +113,7 @@ This list is generated from public STM32duino repositories that contain a `libra
 
 * [STM32duino ASM330LHH](https://github.com/stm32duino/ASM330LHH): Automotive inertial measurement unit.
 * [STM32duino HTS221](https://github.com/stm32duino/HTS221): Capacitive digital sensor for relative humidity and temperature.
+    * API documentation: [latest release](https://stm32duino.github.io/HTS221/), [development](https://stm32duino.github.io/HTS221/dev/)
 * [STM32duino IIS2DLPC](https://github.com/stm32duino/IIS2DLPC): High Performance Ultra Low Power 3D accelerometer.
 * [STM32duino IIS2DULPX](https://github.com/stm32duino/IIS2DULPX): Ultra Low Power inertial measurement unit with I3C support.
 * [STM32duino IIS2MDC](https://github.com/stm32duino/IIS2MDC): Ultra Low Power 3D magnetometer.
@@ -152,6 +160,7 @@ This list is generated from public STM32duino repositories that contain a `libra
 
 * [STM32duino FreeRTOS](https://github.com/stm32duino/STM32FreeRTOS): Real Time Operating System implemented for STM32
 * [STM32duino RTC](https://github.com/stm32duino/STM32RTC): Allows to use the RTC functionalities of STM32 based boards.
+    * API documentation: [latest release](https://stm32duino.github.io/STM32RTC/), [development](https://stm32duino.github.io/STM32RTC/dev/)
 
 ## Expansion boards
 
@@ -176,6 +185,8 @@ This list is generated from public STM32duino repositories that contain a `libra
     * Depends on: [STM32duino VL53L7CX](https://github.com/stm32duino/VL53L7CX)
 * [STM32duino X-NUCLEO-53L8A1](https://github.com/stm32duino/X-NUCLEO-53L8A1): Allows controlling the VL53L8CX sensors on board of X-NUCLEO-53L8A1
     * Depends on: [STM32duino VL53L8CX](https://github.com/stm32duino/VL53L8CX)
+* [STM32duino X-NUCLEO-53L9A1](https://github.com/stm32duino/X-NUCLEO-53L9A1): Allows controlling the VL53L9CX sensor on board of X-NUCLEO-53L9A1
+    * Depends on: [STM32duino VL53L9CX](https://github.com/stm32duino/VL53L9CX)
 * [STM32duino X-NUCLEO-6180A1](https://github.com/stm32duino/X-NUCLEO-6180A1): Allows controlling the VL6180 sensors on board of X-NUCLEO-6180A1
     * Depends on: [STM32duino VL6180](https://github.com/stm32duino/VL6180)
 * [STM32duino X-NUCLEO-6180XA1](https://github.com/stm32duino/X-NUCLEO-6180XA1): Allows controlling the VL6180X sensors on board of X-NUCLEO-6180XA1
