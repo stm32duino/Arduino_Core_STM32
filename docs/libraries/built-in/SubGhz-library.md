@@ -8,7 +8,7 @@ integrated in the microcontroller and connected to a dedicated internal SPI bus.
 
 The library offers an Arduino-style API to access the module: the user composes
 and sends the SPI commands. It does **not** provide a high-level interface to
-send or receive data. For LoRaWAN, see [STM32LoRaWAN](../Hosted-library-documentation.md).
+send or receive data. For LoRaWAN, see [STM32LoRaWAN](https://stm32duino.github.io/STM32LoRaWAN/).
 
 It defines a single class and a predefined instance named `SubGhz`.
 

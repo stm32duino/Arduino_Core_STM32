@@ -25,6 +25,7 @@ END_MARKER = "<!-- END GENERATED STM32duino library list -->"
 ORG_NAME = "stm32duino"
 GITHUB_API = "https://api.github.com"
 RAW_GITHUB = "https://raw.githubusercontent.com"
+LIBRARY_DOCS = "https://stm32duino.github.io"
 PER_PAGE = 100
 MAX_WORKERS = 8
 
@@ -254,7 +255,12 @@ def dependency_links(libraries):
     }
 
 
-def render_library_entry(library, links):
+def documented_repositories(document):
+    """Names of the repositories whose hosted documentation is linked in document."""
+    return set(re.findall(rf"{re.escape(LIBRARY_DOCS)}/([^/)\s]+)/", document))
+
+
+def render_library_entry(library, links, documented):
     repository = library["repository"]
     properties = library["properties"]
     name = properties.get("name", repository["name"])
@@ -262,6 +268,15 @@ def render_library_entry(library, links):
     entry = f"* [{name}](https://github.com/{repository['full_name']})"
     if description:
         entry += f": {description}"
+
+    # GitHub Pages is only enabled after the first publish: keep the links
+    # already added to the page when the documentation was set up.
+    if repository.get("has_pages") or repository["name"] in documented:
+        docs_url = f"{LIBRARY_DOCS}/{repository['name']}/"
+        entry += (
+            f"\n    * API documentation: [latest release]({docs_url}), "
+            f"[development]({docs_url}dev/)"
+        )
 
     dependencies = []
     for dependency in library_dependencies(properties):
@@ -275,7 +290,7 @@ def render_library_entry(library, links):
     return entry
 
 
-def render_libraries(libraries):
+def render_libraries(libraries, documented):
     categories = {}
     expansion_boards = []
     for library in libraries:
@@ -303,7 +318,7 @@ def render_libraries(libraries):
             .casefold(),
         )
         for library in entries:
-            lines.append(render_library_entry(library, links))
+            lines.append(render_library_entry(library, links, documented))
         lines.append("")
     if expansion_boards:
         lines.extend(("## Expansion boards", ""))
@@ -313,7 +328,7 @@ def render_libraries(libraries):
             .get("name", item["repository"]["name"])
             .casefold(),
         ):
-            lines.append(render_library_entry(library, links))
+            lines.append(render_library_entry(library, links, documented))
         lines.append("")
     lines.append(END_MARKER)
     return "\n".join(lines)
@@ -334,7 +349,10 @@ def update_index(libraries):
     if not libraries:
         raise RuntimeError("no STM32duino libraries with library.properties were found")
     original = INDEX_PATH.read_text(encoding="utf-8")
-    updated = replace_generated_section(original, render_libraries(libraries))
+    documented = documented_repositories(original)
+    updated = replace_generated_section(
+        original, render_libraries(libraries, documented)
+    )
     INDEX_PATH.write_text(updated, encoding="utf-8")
 
 
