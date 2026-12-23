@@ -147,10 +147,13 @@ add_library(SrcWrapper_bin OBJECT EXCLUDE_FROM_ALL
   src/HAL/stm32yyxx_hal_tsc.c
   src/HAL/stm32yyxx_hal_uart.c
   src/HAL/stm32yyxx_hal_uart_ex.c
+  src/HAL/stm32yyxx_hal_ucpd.c
   src/HAL/stm32yyxx_hal_usart.c
   src/HAL/stm32yyxx_hal_usart_ex.c
+  src/HAL/stm32yyxx_hal_vrefbuf.c
   src/HAL/stm32yyxx_hal_wwdg.c
   src/HAL/stm32yyxx_hal_xspi.c
+  src/HAL/stm32yyxx_otfdec_core.c
   src/HAL/stm32yyxx_usb_drd_core.c
   src/HAL/stm32yyxx_util_i3c.c
   src/HAL/stm32yyxx_utils_fdcan.c

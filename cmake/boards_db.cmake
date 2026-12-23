@@ -74837,6 +74837,642 @@ target_compile_options(GENERIC_G4A1VETX_xusb_HSFS INTERFACE
   "SHELL:-DUSE_USB_HS -DUSE_USB_HS_IN_FS"
 )
 
+# GENERIC_G553RBTX
+# -----------------------------------------------------------------------------
+
+set(GENERIC_G553RBTX_VARIANT_PATH "${CMAKE_CURRENT_LIST_DIR}/../variants/STM32G5xx/G553R(B-C-E)T_G554RETx(Z)_G563RET_G564R(B-C-E)Tx(Z)")
+set(GENERIC_G553RBTX_MAXSIZE 131072)
+set(GENERIC_G553RBTX_MAXDATASIZE 114688)
+set(GENERIC_G553RBTX_MCU cortex-m33)
+set(GENERIC_G553RBTX_FPCONF "-")
+add_library(GENERIC_G553RBTX INTERFACE)
+target_compile_options(GENERIC_G553RBTX INTERFACE
+  "SHELL:-DUSE_HALV2_DRIVER"
+  "SHELL:-DSTM32G553xx"
+  "SHELL:-mfpu=fpv5-sp-d16 -mfloat-abi=hard"
+  -mcpu=${GENERIC_G553RBTX_MCU}
+)
+target_compile_definitions(GENERIC_G553RBTX INTERFACE
+  "STM32G5xx"
+	"ARDUINO_GENERIC_G553RBTX"
+	"BOARD_NAME=\"GENERIC_G553RBTX\""
+	"BOARD_ID=GENERIC_G553RBTX"
+	"VARIANT_H=\"variant_generic.h\""
+)
+target_include_directories(GENERIC_G553RBTX INTERFACE
+  ${CMAKE_CURRENT_LIST_DIR}/../system/STM32G5xx
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/STM32G5xx_HAL_Driver/Inc
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/STM32G5xx_HAL_Driver/Src
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Include/
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Source/
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Source/Templates/gcc/
+  ${GENERIC_G553RBTX_VARIANT_PATH}
+)
+
+target_link_options(GENERIC_G553RBTX INTERFACE
+  "LINKER:--default-script=${GENERIC_G553RBTX_VARIANT_PATH}/ldscript.ld"
+  "LINKER:--defsym=LD_FLASH_OFFSET=0x0"
+  "LINKER:--defsym=LD_MAX_SIZE=131072"
+  "LINKER:--defsym=LD_MAX_DATA_SIZE=114688"
+  "SHELL:-mfpu=fpv5-sp-d16 -mfloat-abi=hard"
+  -mcpu=${GENERIC_G553RBTX_MCU}
+)
+
+add_library(GENERIC_G553RBTX_serial_disabled INTERFACE)
+target_compile_options(GENERIC_G553RBTX_serial_disabled INTERFACE
+)
+add_library(GENERIC_G553RBTX_serial_generic INTERFACE)
+target_compile_options(GENERIC_G553RBTX_serial_generic INTERFACE
+  "SHELL:-DHAL_UART_MODULE_ENABLED"
+)
+add_library(GENERIC_G553RBTX_serial_none INTERFACE)
+target_compile_options(GENERIC_G553RBTX_serial_none INTERFACE
+  "SHELL:-DHAL_UART_MODULE_ENABLED -DHWSERIAL_NONE"
+)
+
+# GENERIC_G553RCTX
+# -----------------------------------------------------------------------------
+
+set(GENERIC_G553RCTX_VARIANT_PATH "${CMAKE_CURRENT_LIST_DIR}/../variants/STM32G5xx/G553R(B-C-E)T_G554RETx(Z)_G563RET_G564R(B-C-E)Tx(Z)")
+set(GENERIC_G553RCTX_MAXSIZE 262144)
+set(GENERIC_G553RCTX_MAXDATASIZE 114688)
+set(GENERIC_G553RCTX_MCU cortex-m33)
+set(GENERIC_G553RCTX_FPCONF "-")
+add_library(GENERIC_G553RCTX INTERFACE)
+target_compile_options(GENERIC_G553RCTX INTERFACE
+  "SHELL:-DUSE_HALV2_DRIVER"
+  "SHELL:-DSTM32G553xx"
+  "SHELL:-mfpu=fpv5-sp-d16 -mfloat-abi=hard"
+  -mcpu=${GENERIC_G553RCTX_MCU}
+)
+target_compile_definitions(GENERIC_G553RCTX INTERFACE
+  "STM32G5xx"
+	"ARDUINO_GENERIC_G553RCTX"
+	"BOARD_NAME=\"GENERIC_G553RCTX\""
+	"BOARD_ID=GENERIC_G553RCTX"
+	"VARIANT_H=\"variant_generic.h\""
+)
+target_include_directories(GENERIC_G553RCTX INTERFACE
+  ${CMAKE_CURRENT_LIST_DIR}/../system/STM32G5xx
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/STM32G5xx_HAL_Driver/Inc
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/STM32G5xx_HAL_Driver/Src
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Include/
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Source/
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Source/Templates/gcc/
+  ${GENERIC_G553RCTX_VARIANT_PATH}
+)
+
+target_link_options(GENERIC_G553RCTX INTERFACE
+  "LINKER:--default-script=${GENERIC_G553RCTX_VARIANT_PATH}/ldscript.ld"
+  "LINKER:--defsym=LD_FLASH_OFFSET=0x0"
+  "LINKER:--defsym=LD_MAX_SIZE=262144"
+  "LINKER:--defsym=LD_MAX_DATA_SIZE=114688"
+  "SHELL:-mfpu=fpv5-sp-d16 -mfloat-abi=hard"
+  -mcpu=${GENERIC_G553RCTX_MCU}
+)
+
+add_library(GENERIC_G553RCTX_serial_disabled INTERFACE)
+target_compile_options(GENERIC_G553RCTX_serial_disabled INTERFACE
+)
+add_library(GENERIC_G553RCTX_serial_generic INTERFACE)
+target_compile_options(GENERIC_G553RCTX_serial_generic INTERFACE
+  "SHELL:-DHAL_UART_MODULE_ENABLED"
+)
+add_library(GENERIC_G553RCTX_serial_none INTERFACE)
+target_compile_options(GENERIC_G553RCTX_serial_none INTERFACE
+  "SHELL:-DHAL_UART_MODULE_ENABLED -DHWSERIAL_NONE"
+)
+
+# GENERIC_G553RETX
+# -----------------------------------------------------------------------------
+
+set(GENERIC_G553RETX_VARIANT_PATH "${CMAKE_CURRENT_LIST_DIR}/../variants/STM32G5xx/G553R(B-C-E)T_G554RETx(Z)_G563RET_G564R(B-C-E)Tx(Z)")
+set(GENERIC_G553RETX_MAXSIZE 524288)
+set(GENERIC_G553RETX_MAXDATASIZE 114688)
+set(GENERIC_G553RETX_MCU cortex-m33)
+set(GENERIC_G553RETX_FPCONF "-")
+add_library(GENERIC_G553RETX INTERFACE)
+target_compile_options(GENERIC_G553RETX INTERFACE
+  "SHELL:-DUSE_HALV2_DRIVER"
+  "SHELL:-DSTM32G553xx"
+  "SHELL:-mfpu=fpv5-sp-d16 -mfloat-abi=hard"
+  -mcpu=${GENERIC_G553RETX_MCU}
+)
+target_compile_definitions(GENERIC_G553RETX INTERFACE
+  "STM32G5xx"
+	"ARDUINO_GENERIC_G553RETX"
+	"BOARD_NAME=\"GENERIC_G553RETX\""
+	"BOARD_ID=GENERIC_G553RETX"
+	"VARIANT_H=\"variant_generic.h\""
+)
+target_include_directories(GENERIC_G553RETX INTERFACE
+  ${CMAKE_CURRENT_LIST_DIR}/../system/STM32G5xx
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/STM32G5xx_HAL_Driver/Inc
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/STM32G5xx_HAL_Driver/Src
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Include/
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Source/
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Source/Templates/gcc/
+  ${GENERIC_G553RETX_VARIANT_PATH}
+)
+
+target_link_options(GENERIC_G553RETX INTERFACE
+  "LINKER:--default-script=${GENERIC_G553RETX_VARIANT_PATH}/ldscript.ld"
+  "LINKER:--defsym=LD_FLASH_OFFSET=0x0"
+  "LINKER:--defsym=LD_MAX_SIZE=524288"
+  "LINKER:--defsym=LD_MAX_DATA_SIZE=114688"
+  "SHELL:-mfpu=fpv5-sp-d16 -mfloat-abi=hard"
+  -mcpu=${GENERIC_G553RETX_MCU}
+)
+
+add_library(GENERIC_G553RETX_serial_disabled INTERFACE)
+target_compile_options(GENERIC_G553RETX_serial_disabled INTERFACE
+)
+add_library(GENERIC_G553RETX_serial_generic INTERFACE)
+target_compile_options(GENERIC_G553RETX_serial_generic INTERFACE
+  "SHELL:-DHAL_UART_MODULE_ENABLED"
+)
+add_library(GENERIC_G553RETX_serial_none INTERFACE)
+target_compile_options(GENERIC_G553RETX_serial_none INTERFACE
+  "SHELL:-DHAL_UART_MODULE_ENABLED -DHWSERIAL_NONE"
+)
+
+# GENERIC_G554RETX
+# -----------------------------------------------------------------------------
+
+set(GENERIC_G554RETX_VARIANT_PATH "${CMAKE_CURRENT_LIST_DIR}/../variants/STM32G5xx/G553R(B-C-E)T_G554RETx(Z)_G563RET_G564R(B-C-E)Tx(Z)")
+set(GENERIC_G554RETX_MAXSIZE 524288)
+set(GENERIC_G554RETX_MAXDATASIZE 114688)
+set(GENERIC_G554RETX_MCU cortex-m33)
+set(GENERIC_G554RETX_FPCONF "-")
+add_library(GENERIC_G554RETX INTERFACE)
+target_compile_options(GENERIC_G554RETX INTERFACE
+  "SHELL:-DUSE_HALV2_DRIVER"
+  "SHELL:-DSTM32G554xx"
+  "SHELL:-mfpu=fpv5-sp-d16 -mfloat-abi=hard"
+  -mcpu=${GENERIC_G554RETX_MCU}
+)
+target_compile_definitions(GENERIC_G554RETX INTERFACE
+  "STM32G5xx"
+	"ARDUINO_GENERIC_G554RETX"
+	"BOARD_NAME=\"GENERIC_G554RETX\""
+	"BOARD_ID=GENERIC_G554RETX"
+	"VARIANT_H=\"variant_generic.h\""
+)
+target_include_directories(GENERIC_G554RETX INTERFACE
+  ${CMAKE_CURRENT_LIST_DIR}/../system/STM32G5xx
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/STM32G5xx_HAL_Driver/Inc
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/STM32G5xx_HAL_Driver/Src
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Include/
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Source/
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Source/Templates/gcc/
+  ${GENERIC_G554RETX_VARIANT_PATH}
+)
+
+target_link_options(GENERIC_G554RETX INTERFACE
+  "LINKER:--default-script=${GENERIC_G554RETX_VARIANT_PATH}/ldscript.ld"
+  "LINKER:--defsym=LD_FLASH_OFFSET=0x0"
+  "LINKER:--defsym=LD_MAX_SIZE=524288"
+  "LINKER:--defsym=LD_MAX_DATA_SIZE=114688"
+  "SHELL:-mfpu=fpv5-sp-d16 -mfloat-abi=hard"
+  -mcpu=${GENERIC_G554RETX_MCU}
+)
+
+add_library(GENERIC_G554RETX_serial_disabled INTERFACE)
+target_compile_options(GENERIC_G554RETX_serial_disabled INTERFACE
+)
+add_library(GENERIC_G554RETX_serial_generic INTERFACE)
+target_compile_options(GENERIC_G554RETX_serial_generic INTERFACE
+  "SHELL:-DHAL_UART_MODULE_ENABLED"
+)
+add_library(GENERIC_G554RETX_serial_none INTERFACE)
+target_compile_options(GENERIC_G554RETX_serial_none INTERFACE
+  "SHELL:-DHAL_UART_MODULE_ENABLED -DHWSERIAL_NONE"
+)
+
+# GENERIC_G554RETXZ
+# -----------------------------------------------------------------------------
+
+set(GENERIC_G554RETXZ_VARIANT_PATH "${CMAKE_CURRENT_LIST_DIR}/../variants/STM32G5xx/G553R(B-C-E)T_G554RETx(Z)_G563RET_G564R(B-C-E)Tx(Z)")
+set(GENERIC_G554RETXZ_MAXSIZE 524288)
+set(GENERIC_G554RETXZ_MAXDATASIZE 114688)
+set(GENERIC_G554RETXZ_MCU cortex-m33)
+set(GENERIC_G554RETXZ_FPCONF "-")
+add_library(GENERIC_G554RETXZ INTERFACE)
+target_compile_options(GENERIC_G554RETXZ INTERFACE
+  "SHELL:-DUSE_HALV2_DRIVER"
+  "SHELL:-DSTM32G554xx"
+  "SHELL:-mfpu=fpv5-sp-d16 -mfloat-abi=hard"
+  -mcpu=${GENERIC_G554RETXZ_MCU}
+)
+target_compile_definitions(GENERIC_G554RETXZ INTERFACE
+  "STM32G5xx"
+	"ARDUINO_GENERIC_G554RETXZ"
+	"BOARD_NAME=\"GENERIC_G554RETXZ\""
+	"BOARD_ID=GENERIC_G554RETXZ"
+	"VARIANT_H=\"variant_generic.h\""
+)
+target_include_directories(GENERIC_G554RETXZ INTERFACE
+  ${CMAKE_CURRENT_LIST_DIR}/../system/STM32G5xx
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/STM32G5xx_HAL_Driver/Inc
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/STM32G5xx_HAL_Driver/Src
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Include/
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Source/
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Source/Templates/gcc/
+  ${GENERIC_G554RETXZ_VARIANT_PATH}
+)
+
+target_link_options(GENERIC_G554RETXZ INTERFACE
+  "LINKER:--default-script=${GENERIC_G554RETXZ_VARIANT_PATH}/ldscript.ld"
+  "LINKER:--defsym=LD_FLASH_OFFSET=0x0"
+  "LINKER:--defsym=LD_MAX_SIZE=524288"
+  "LINKER:--defsym=LD_MAX_DATA_SIZE=114688"
+  "SHELL:-mfpu=fpv5-sp-d16 -mfloat-abi=hard"
+  -mcpu=${GENERIC_G554RETXZ_MCU}
+)
+
+add_library(GENERIC_G554RETXZ_serial_disabled INTERFACE)
+target_compile_options(GENERIC_G554RETXZ_serial_disabled INTERFACE
+)
+add_library(GENERIC_G554RETXZ_serial_generic INTERFACE)
+target_compile_options(GENERIC_G554RETXZ_serial_generic INTERFACE
+  "SHELL:-DHAL_UART_MODULE_ENABLED"
+)
+add_library(GENERIC_G554RETXZ_serial_none INTERFACE)
+target_compile_options(GENERIC_G554RETXZ_serial_none INTERFACE
+  "SHELL:-DHAL_UART_MODULE_ENABLED -DHWSERIAL_NONE"
+)
+
+# GENERIC_G563RETX
+# -----------------------------------------------------------------------------
+
+set(GENERIC_G563RETX_VARIANT_PATH "${CMAKE_CURRENT_LIST_DIR}/../variants/STM32G5xx/G553R(B-C-E)T_G554RETx(Z)_G563RET_G564R(B-C-E)Tx(Z)")
+set(GENERIC_G563RETX_MAXSIZE 524288)
+set(GENERIC_G563RETX_MAXDATASIZE 114688)
+set(GENERIC_G563RETX_MCU cortex-m33)
+set(GENERIC_G563RETX_FPCONF "-")
+add_library(GENERIC_G563RETX INTERFACE)
+target_compile_options(GENERIC_G563RETX INTERFACE
+  "SHELL:-DUSE_HALV2_DRIVER"
+  "SHELL:-DSTM32G563xx"
+  "SHELL:-mfpu=fpv5-sp-d16 -mfloat-abi=hard"
+  -mcpu=${GENERIC_G563RETX_MCU}
+)
+target_compile_definitions(GENERIC_G563RETX INTERFACE
+  "STM32G5xx"
+	"ARDUINO_GENERIC_G563RETX"
+	"BOARD_NAME=\"GENERIC_G563RETX\""
+	"BOARD_ID=GENERIC_G563RETX"
+	"VARIANT_H=\"variant_generic.h\""
+)
+target_include_directories(GENERIC_G563RETX INTERFACE
+  ${CMAKE_CURRENT_LIST_DIR}/../system/STM32G5xx
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/STM32G5xx_HAL_Driver/Inc
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/STM32G5xx_HAL_Driver/Src
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Include/
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Source/
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Source/Templates/gcc/
+  ${GENERIC_G563RETX_VARIANT_PATH}
+)
+
+target_link_options(GENERIC_G563RETX INTERFACE
+  "LINKER:--default-script=${GENERIC_G563RETX_VARIANT_PATH}/ldscript.ld"
+  "LINKER:--defsym=LD_FLASH_OFFSET=0x0"
+  "LINKER:--defsym=LD_MAX_SIZE=524288"
+  "LINKER:--defsym=LD_MAX_DATA_SIZE=114688"
+  "SHELL:-mfpu=fpv5-sp-d16 -mfloat-abi=hard"
+  -mcpu=${GENERIC_G563RETX_MCU}
+)
+
+add_library(GENERIC_G563RETX_serial_disabled INTERFACE)
+target_compile_options(GENERIC_G563RETX_serial_disabled INTERFACE
+)
+add_library(GENERIC_G563RETX_serial_generic INTERFACE)
+target_compile_options(GENERIC_G563RETX_serial_generic INTERFACE
+  "SHELL:-DHAL_UART_MODULE_ENABLED"
+)
+add_library(GENERIC_G563RETX_serial_none INTERFACE)
+target_compile_options(GENERIC_G563RETX_serial_none INTERFACE
+  "SHELL:-DHAL_UART_MODULE_ENABLED -DHWSERIAL_NONE"
+)
+
+# GENERIC_G564RBTX
+# -----------------------------------------------------------------------------
+
+set(GENERIC_G564RBTX_VARIANT_PATH "${CMAKE_CURRENT_LIST_DIR}/../variants/STM32G5xx/G553R(B-C-E)T_G554RETx(Z)_G563RET_G564R(B-C-E)Tx(Z)")
+set(GENERIC_G564RBTX_MAXSIZE 131072)
+set(GENERIC_G564RBTX_MAXDATASIZE 114688)
+set(GENERIC_G564RBTX_MCU cortex-m33)
+set(GENERIC_G564RBTX_FPCONF "-")
+add_library(GENERIC_G564RBTX INTERFACE)
+target_compile_options(GENERIC_G564RBTX INTERFACE
+  "SHELL:-DUSE_HALV2_DRIVER"
+  "SHELL:-DSTM32G564xx"
+  "SHELL:-mfpu=fpv5-sp-d16 -mfloat-abi=hard"
+  -mcpu=${GENERIC_G564RBTX_MCU}
+)
+target_compile_definitions(GENERIC_G564RBTX INTERFACE
+  "STM32G5xx"
+	"ARDUINO_GENERIC_G564RBTX"
+	"BOARD_NAME=\"GENERIC_G564RBTX\""
+	"BOARD_ID=GENERIC_G564RBTX"
+	"VARIANT_H=\"variant_generic.h\""
+)
+target_include_directories(GENERIC_G564RBTX INTERFACE
+  ${CMAKE_CURRENT_LIST_DIR}/../system/STM32G5xx
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/STM32G5xx_HAL_Driver/Inc
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/STM32G5xx_HAL_Driver/Src
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Include/
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Source/
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Source/Templates/gcc/
+  ${GENERIC_G564RBTX_VARIANT_PATH}
+)
+
+target_link_options(GENERIC_G564RBTX INTERFACE
+  "LINKER:--default-script=${GENERIC_G564RBTX_VARIANT_PATH}/ldscript.ld"
+  "LINKER:--defsym=LD_FLASH_OFFSET=0x0"
+  "LINKER:--defsym=LD_MAX_SIZE=131072"
+  "LINKER:--defsym=LD_MAX_DATA_SIZE=114688"
+  "SHELL:-mfpu=fpv5-sp-d16 -mfloat-abi=hard"
+  -mcpu=${GENERIC_G564RBTX_MCU}
+)
+
+add_library(GENERIC_G564RBTX_serial_disabled INTERFACE)
+target_compile_options(GENERIC_G564RBTX_serial_disabled INTERFACE
+)
+add_library(GENERIC_G564RBTX_serial_generic INTERFACE)
+target_compile_options(GENERIC_G564RBTX_serial_generic INTERFACE
+  "SHELL:-DHAL_UART_MODULE_ENABLED"
+)
+add_library(GENERIC_G564RBTX_serial_none INTERFACE)
+target_compile_options(GENERIC_G564RBTX_serial_none INTERFACE
+  "SHELL:-DHAL_UART_MODULE_ENABLED -DHWSERIAL_NONE"
+)
+
+# GENERIC_G564RBTXZ
+# -----------------------------------------------------------------------------
+
+set(GENERIC_G564RBTXZ_VARIANT_PATH "${CMAKE_CURRENT_LIST_DIR}/../variants/STM32G5xx/G553R(B-C-E)T_G554RETx(Z)_G563RET_G564R(B-C-E)Tx(Z)")
+set(GENERIC_G564RBTXZ_MAXSIZE 131072)
+set(GENERIC_G564RBTXZ_MAXDATASIZE 114688)
+set(GENERIC_G564RBTXZ_MCU cortex-m33)
+set(GENERIC_G564RBTXZ_FPCONF "-")
+add_library(GENERIC_G564RBTXZ INTERFACE)
+target_compile_options(GENERIC_G564RBTXZ INTERFACE
+  "SHELL:-DUSE_HALV2_DRIVER"
+  "SHELL:-DSTM32G564xx"
+  "SHELL:-mfpu=fpv5-sp-d16 -mfloat-abi=hard"
+  -mcpu=${GENERIC_G564RBTXZ_MCU}
+)
+target_compile_definitions(GENERIC_G564RBTXZ INTERFACE
+  "STM32G5xx"
+	"ARDUINO_GENERIC_G564RBTXZ"
+	"BOARD_NAME=\"GENERIC_G564RBTXZ\""
+	"BOARD_ID=GENERIC_G564RBTXZ"
+	"VARIANT_H=\"variant_generic.h\""
+)
+target_include_directories(GENERIC_G564RBTXZ INTERFACE
+  ${CMAKE_CURRENT_LIST_DIR}/../system/STM32G5xx
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/STM32G5xx_HAL_Driver/Inc
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/STM32G5xx_HAL_Driver/Src
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Include/
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Source/
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Source/Templates/gcc/
+  ${GENERIC_G564RBTXZ_VARIANT_PATH}
+)
+
+target_link_options(GENERIC_G564RBTXZ INTERFACE
+  "LINKER:--default-script=${GENERIC_G564RBTXZ_VARIANT_PATH}/ldscript.ld"
+  "LINKER:--defsym=LD_FLASH_OFFSET=0x0"
+  "LINKER:--defsym=LD_MAX_SIZE=131072"
+  "LINKER:--defsym=LD_MAX_DATA_SIZE=114688"
+  "SHELL:-mfpu=fpv5-sp-d16 -mfloat-abi=hard"
+  -mcpu=${GENERIC_G564RBTXZ_MCU}
+)
+
+add_library(GENERIC_G564RBTXZ_serial_disabled INTERFACE)
+target_compile_options(GENERIC_G564RBTXZ_serial_disabled INTERFACE
+)
+add_library(GENERIC_G564RBTXZ_serial_generic INTERFACE)
+target_compile_options(GENERIC_G564RBTXZ_serial_generic INTERFACE
+  "SHELL:-DHAL_UART_MODULE_ENABLED"
+)
+add_library(GENERIC_G564RBTXZ_serial_none INTERFACE)
+target_compile_options(GENERIC_G564RBTXZ_serial_none INTERFACE
+  "SHELL:-DHAL_UART_MODULE_ENABLED -DHWSERIAL_NONE"
+)
+
+# GENERIC_G564RCTX
+# -----------------------------------------------------------------------------
+
+set(GENERIC_G564RCTX_VARIANT_PATH "${CMAKE_CURRENT_LIST_DIR}/../variants/STM32G5xx/G553R(B-C-E)T_G554RETx(Z)_G563RET_G564R(B-C-E)Tx(Z)")
+set(GENERIC_G564RCTX_MAXSIZE 262144)
+set(GENERIC_G564RCTX_MAXDATASIZE 114688)
+set(GENERIC_G564RCTX_MCU cortex-m33)
+set(GENERIC_G564RCTX_FPCONF "-")
+add_library(GENERIC_G564RCTX INTERFACE)
+target_compile_options(GENERIC_G564RCTX INTERFACE
+  "SHELL:-DUSE_HALV2_DRIVER"
+  "SHELL:-DSTM32G564xx"
+  "SHELL:-mfpu=fpv5-sp-d16 -mfloat-abi=hard"
+  -mcpu=${GENERIC_G564RCTX_MCU}
+)
+target_compile_definitions(GENERIC_G564RCTX INTERFACE
+  "STM32G5xx"
+	"ARDUINO_GENERIC_G564RCTX"
+	"BOARD_NAME=\"GENERIC_G564RCTX\""
+	"BOARD_ID=GENERIC_G564RCTX"
+	"VARIANT_H=\"variant_generic.h\""
+)
+target_include_directories(GENERIC_G564RCTX INTERFACE
+  ${CMAKE_CURRENT_LIST_DIR}/../system/STM32G5xx
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/STM32G5xx_HAL_Driver/Inc
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/STM32G5xx_HAL_Driver/Src
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Include/
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Source/
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Source/Templates/gcc/
+  ${GENERIC_G564RCTX_VARIANT_PATH}
+)
+
+target_link_options(GENERIC_G564RCTX INTERFACE
+  "LINKER:--default-script=${GENERIC_G564RCTX_VARIANT_PATH}/ldscript.ld"
+  "LINKER:--defsym=LD_FLASH_OFFSET=0x0"
+  "LINKER:--defsym=LD_MAX_SIZE=262144"
+  "LINKER:--defsym=LD_MAX_DATA_SIZE=114688"
+  "SHELL:-mfpu=fpv5-sp-d16 -mfloat-abi=hard"
+  -mcpu=${GENERIC_G564RCTX_MCU}
+)
+
+add_library(GENERIC_G564RCTX_serial_disabled INTERFACE)
+target_compile_options(GENERIC_G564RCTX_serial_disabled INTERFACE
+)
+add_library(GENERIC_G564RCTX_serial_generic INTERFACE)
+target_compile_options(GENERIC_G564RCTX_serial_generic INTERFACE
+  "SHELL:-DHAL_UART_MODULE_ENABLED"
+)
+add_library(GENERIC_G564RCTX_serial_none INTERFACE)
+target_compile_options(GENERIC_G564RCTX_serial_none INTERFACE
+  "SHELL:-DHAL_UART_MODULE_ENABLED -DHWSERIAL_NONE"
+)
+
+# GENERIC_G564RCTXZ
+# -----------------------------------------------------------------------------
+
+set(GENERIC_G564RCTXZ_VARIANT_PATH "${CMAKE_CURRENT_LIST_DIR}/../variants/STM32G5xx/G553R(B-C-E)T_G554RETx(Z)_G563RET_G564R(B-C-E)Tx(Z)")
+set(GENERIC_G564RCTXZ_MAXSIZE 262144)
+set(GENERIC_G564RCTXZ_MAXDATASIZE 114688)
+set(GENERIC_G564RCTXZ_MCU cortex-m33)
+set(GENERIC_G564RCTXZ_FPCONF "-")
+add_library(GENERIC_G564RCTXZ INTERFACE)
+target_compile_options(GENERIC_G564RCTXZ INTERFACE
+  "SHELL:-DUSE_HALV2_DRIVER"
+  "SHELL:-DSTM32G564xx"
+  "SHELL:-mfpu=fpv5-sp-d16 -mfloat-abi=hard"
+  -mcpu=${GENERIC_G564RCTXZ_MCU}
+)
+target_compile_definitions(GENERIC_G564RCTXZ INTERFACE
+  "STM32G5xx"
+	"ARDUINO_GENERIC_G564RCTXZ"
+	"BOARD_NAME=\"GENERIC_G564RCTXZ\""
+	"BOARD_ID=GENERIC_G564RCTXZ"
+	"VARIANT_H=\"variant_generic.h\""
+)
+target_include_directories(GENERIC_G564RCTXZ INTERFACE
+  ${CMAKE_CURRENT_LIST_DIR}/../system/STM32G5xx
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/STM32G5xx_HAL_Driver/Inc
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/STM32G5xx_HAL_Driver/Src
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Include/
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Source/
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Source/Templates/gcc/
+  ${GENERIC_G564RCTXZ_VARIANT_PATH}
+)
+
+target_link_options(GENERIC_G564RCTXZ INTERFACE
+  "LINKER:--default-script=${GENERIC_G564RCTXZ_VARIANT_PATH}/ldscript.ld"
+  "LINKER:--defsym=LD_FLASH_OFFSET=0x0"
+  "LINKER:--defsym=LD_MAX_SIZE=262144"
+  "LINKER:--defsym=LD_MAX_DATA_SIZE=114688"
+  "SHELL:-mfpu=fpv5-sp-d16 -mfloat-abi=hard"
+  -mcpu=${GENERIC_G564RCTXZ_MCU}
+)
+
+add_library(GENERIC_G564RCTXZ_serial_disabled INTERFACE)
+target_compile_options(GENERIC_G564RCTXZ_serial_disabled INTERFACE
+)
+add_library(GENERIC_G564RCTXZ_serial_generic INTERFACE)
+target_compile_options(GENERIC_G564RCTXZ_serial_generic INTERFACE
+  "SHELL:-DHAL_UART_MODULE_ENABLED"
+)
+add_library(GENERIC_G564RCTXZ_serial_none INTERFACE)
+target_compile_options(GENERIC_G564RCTXZ_serial_none INTERFACE
+  "SHELL:-DHAL_UART_MODULE_ENABLED -DHWSERIAL_NONE"
+)
+
+# GENERIC_G564RETX
+# -----------------------------------------------------------------------------
+
+set(GENERIC_G564RETX_VARIANT_PATH "${CMAKE_CURRENT_LIST_DIR}/../variants/STM32G5xx/G553R(B-C-E)T_G554RETx(Z)_G563RET_G564R(B-C-E)Tx(Z)")
+set(GENERIC_G564RETX_MAXSIZE 524288)
+set(GENERIC_G564RETX_MAXDATASIZE 114688)
+set(GENERIC_G564RETX_MCU cortex-m33)
+set(GENERIC_G564RETX_FPCONF "-")
+add_library(GENERIC_G564RETX INTERFACE)
+target_compile_options(GENERIC_G564RETX INTERFACE
+  "SHELL:-DUSE_HALV2_DRIVER"
+  "SHELL:-DSTM32G564xx"
+  "SHELL:-mfpu=fpv5-sp-d16 -mfloat-abi=hard"
+  -mcpu=${GENERIC_G564RETX_MCU}
+)
+target_compile_definitions(GENERIC_G564RETX INTERFACE
+  "STM32G5xx"
+	"ARDUINO_GENERIC_G564RETX"
+	"BOARD_NAME=\"GENERIC_G564RETX\""
+	"BOARD_ID=GENERIC_G564RETX"
+	"VARIANT_H=\"variant_generic.h\""
+)
+target_include_directories(GENERIC_G564RETX INTERFACE
+  ${CMAKE_CURRENT_LIST_DIR}/../system/STM32G5xx
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/STM32G5xx_HAL_Driver/Inc
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/STM32G5xx_HAL_Driver/Src
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Include/
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Source/
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Source/Templates/gcc/
+  ${GENERIC_G564RETX_VARIANT_PATH}
+)
+
+target_link_options(GENERIC_G564RETX INTERFACE
+  "LINKER:--default-script=${GENERIC_G564RETX_VARIANT_PATH}/ldscript.ld"
+  "LINKER:--defsym=LD_FLASH_OFFSET=0x0"
+  "LINKER:--defsym=LD_MAX_SIZE=524288"
+  "LINKER:--defsym=LD_MAX_DATA_SIZE=114688"
+  "SHELL:-mfpu=fpv5-sp-d16 -mfloat-abi=hard"
+  -mcpu=${GENERIC_G564RETX_MCU}
+)
+
+add_library(GENERIC_G564RETX_serial_disabled INTERFACE)
+target_compile_options(GENERIC_G564RETX_serial_disabled INTERFACE
+)
+add_library(GENERIC_G564RETX_serial_generic INTERFACE)
+target_compile_options(GENERIC_G564RETX_serial_generic INTERFACE
+  "SHELL:-DHAL_UART_MODULE_ENABLED"
+)
+add_library(GENERIC_G564RETX_serial_none INTERFACE)
+target_compile_options(GENERIC_G564RETX_serial_none INTERFACE
+  "SHELL:-DHAL_UART_MODULE_ENABLED -DHWSERIAL_NONE"
+)
+
+# GENERIC_G564RETXZ
+# -----------------------------------------------------------------------------
+
+set(GENERIC_G564RETXZ_VARIANT_PATH "${CMAKE_CURRENT_LIST_DIR}/../variants/STM32G5xx/G553R(B-C-E)T_G554RETx(Z)_G563RET_G564R(B-C-E)Tx(Z)")
+set(GENERIC_G564RETXZ_MAXSIZE 524288)
+set(GENERIC_G564RETXZ_MAXDATASIZE 114688)
+set(GENERIC_G564RETXZ_MCU cortex-m33)
+set(GENERIC_G564RETXZ_FPCONF "-")
+add_library(GENERIC_G564RETXZ INTERFACE)
+target_compile_options(GENERIC_G564RETXZ INTERFACE
+  "SHELL:-DUSE_HALV2_DRIVER"
+  "SHELL:-DSTM32G564xx"
+  "SHELL:-mfpu=fpv5-sp-d16 -mfloat-abi=hard"
+  -mcpu=${GENERIC_G564RETXZ_MCU}
+)
+target_compile_definitions(GENERIC_G564RETXZ INTERFACE
+  "STM32G5xx"
+	"ARDUINO_GENERIC_G564RETXZ"
+	"BOARD_NAME=\"GENERIC_G564RETXZ\""
+	"BOARD_ID=GENERIC_G564RETXZ"
+	"VARIANT_H=\"variant_generic.h\""
+)
+target_include_directories(GENERIC_G564RETXZ INTERFACE
+  ${CMAKE_CURRENT_LIST_DIR}/../system/STM32G5xx
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/STM32G5xx_HAL_Driver/Inc
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/STM32G5xx_HAL_Driver/Src
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Include/
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Source/
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Source/Templates/gcc/
+  ${GENERIC_G564RETXZ_VARIANT_PATH}
+)
+
+target_link_options(GENERIC_G564RETXZ INTERFACE
+  "LINKER:--default-script=${GENERIC_G564RETXZ_VARIANT_PATH}/ldscript.ld"
+  "LINKER:--defsym=LD_FLASH_OFFSET=0x0"
+  "LINKER:--defsym=LD_MAX_SIZE=524288"
+  "LINKER:--defsym=LD_MAX_DATA_SIZE=114688"
+  "SHELL:-mfpu=fpv5-sp-d16 -mfloat-abi=hard"
+  -mcpu=${GENERIC_G564RETXZ_MCU}
+)
+
+add_library(GENERIC_G564RETXZ_serial_disabled INTERFACE)
+target_compile_options(GENERIC_G564RETXZ_serial_disabled INTERFACE
+)
+add_library(GENERIC_G564RETXZ_serial_generic INTERFACE)
+target_compile_options(GENERIC_G564RETXZ_serial_generic INTERFACE
+  "SHELL:-DHAL_UART_MODULE_ENABLED"
+)
+add_library(GENERIC_G564RETXZ_serial_none INTERFACE)
+target_compile_options(GENERIC_G564RETXZ_serial_none INTERFACE
+  "SHELL:-DHAL_UART_MODULE_ENABLED -DHWSERIAL_NONE"
+)
+
 # GENERIC_H503CBTX
 # -----------------------------------------------------------------------------
 
@@ -110269,6 +110905,85 @@ target_compile_options(NUCLEO_G474RE_xusb_HS INTERFACE
 )
 add_library(NUCLEO_G474RE_xusb_HSFS INTERFACE)
 target_compile_options(NUCLEO_G474RE_xusb_HSFS INTERFACE
+  "SHELL:-DUSE_USB_HS -DUSE_USB_HS_IN_FS"
+)
+
+# NUCLEO_G564RE
+# -----------------------------------------------------------------------------
+
+set(NUCLEO_G564RE_VARIANT_PATH "${CMAKE_CURRENT_LIST_DIR}/../variants/STM32G5xx/G553R(B-C-E)T_G554RETx(Z)_G563RET_G564R(B-C-E)Tx(Z)")
+set(NUCLEO_G564RE_MAXSIZE 524288)
+set(NUCLEO_G564RE_MAXDATASIZE 114688)
+set(NUCLEO_G564RE_MCU cortex-m33)
+set(NUCLEO_G564RE_FPCONF "fpv5-sp-d16-hard")
+add_library(NUCLEO_G564RE INTERFACE)
+target_compile_options(NUCLEO_G564RE INTERFACE
+  "SHELL:-DUSE_HALV2_DRIVER"
+  "SHELL:-DSTM32G564xx"
+  "SHELL:-mfpu=fpv5-sp-d16 -mfloat-abi=hard"
+  -mcpu=${NUCLEO_G564RE_MCU}
+)
+target_compile_definitions(NUCLEO_G564RE INTERFACE
+  "STM32G5xx"
+	"ARDUINO_NUCLEO_G564RE"
+	"BOARD_NAME=\"NUCLEO_G564RE\""
+	"BOARD_ID=NUCLEO_G564RE"
+	"VARIANT_H=\"variant_NUCLEO_G564RE.h\""
+)
+target_include_directories(NUCLEO_G564RE INTERFACE
+  ${CMAKE_CURRENT_LIST_DIR}/../system/STM32G5xx
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/STM32G5xx_HAL_Driver/Inc
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/STM32G5xx_HAL_Driver/Src
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Include/
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Source/
+  ${CMAKE_CURRENT_LIST_DIR}/../system/Drivers/CMSIS/Device/ST/STM32G5xx/Source/Templates/gcc/
+  ${NUCLEO_G564RE_VARIANT_PATH}
+)
+
+target_link_options(NUCLEO_G564RE INTERFACE
+  "LINKER:--default-script=${NUCLEO_G564RE_VARIANT_PATH}/ldscript.ld"
+  "LINKER:--defsym=LD_FLASH_OFFSET=0x0"
+  "LINKER:--defsym=LD_MAX_SIZE=524288"
+  "LINKER:--defsym=LD_MAX_DATA_SIZE=114688"
+  "SHELL:-mfpu=fpv5-sp-d16 -mfloat-abi=hard"
+  -mcpu=${NUCLEO_G564RE_MCU}
+)
+
+add_library(NUCLEO_G564RE_serial_disabled INTERFACE)
+target_compile_options(NUCLEO_G564RE_serial_disabled INTERFACE
+)
+add_library(NUCLEO_G564RE_serial_generic INTERFACE)
+target_compile_options(NUCLEO_G564RE_serial_generic INTERFACE
+  "SHELL:-DHAL_UART_MODULE_ENABLED"
+)
+add_library(NUCLEO_G564RE_serial_none INTERFACE)
+target_compile_options(NUCLEO_G564RE_serial_none INTERFACE
+  "SHELL:-DHAL_UART_MODULE_ENABLED -DHWSERIAL_NONE"
+)
+add_library(NUCLEO_G564RE_usb_CDC INTERFACE)
+target_compile_options(NUCLEO_G564RE_usb_CDC INTERFACE
+  "SHELL:-DUSBCON -DUSBD_VID=0x0483 -DUSBD_PID=0x5740 -DHAL_PCD_MODULE_ENABLED -DUSBD_USE_CDC -DDISABLE_GENERIC_SERIALUSB"
+)
+add_library(NUCLEO_G564RE_usb_CDCgen INTERFACE)
+target_compile_options(NUCLEO_G564RE_usb_CDCgen INTERFACE
+  "SHELL:-DUSBCON -DUSBD_VID=0x0483 -DUSBD_PID=0x5740 -DHAL_PCD_MODULE_ENABLED -DUSBD_USE_CDC"
+)
+add_library(NUCLEO_G564RE_usb_HID INTERFACE)
+target_compile_options(NUCLEO_G564RE_usb_HID INTERFACE
+  "SHELL:-DUSBCON -DUSBD_VID=0x0483 -DUSBD_PID=0x5740 -DHAL_PCD_MODULE_ENABLED -DUSBD_USE_HID_COMPOSITE"
+)
+add_library(NUCLEO_G564RE_usb_none INTERFACE)
+target_compile_options(NUCLEO_G564RE_usb_none INTERFACE
+)
+add_library(NUCLEO_G564RE_xusb_FS INTERFACE)
+target_compile_options(NUCLEO_G564RE_xusb_FS INTERFACE
+)
+add_library(NUCLEO_G564RE_xusb_HS INTERFACE)
+target_compile_options(NUCLEO_G564RE_xusb_HS INTERFACE
+  "SHELL:-DUSE_USB_HS"
+)
+add_library(NUCLEO_G564RE_xusb_HSFS INTERFACE)
+target_compile_options(NUCLEO_G564RE_xusb_HSFS INTERFACE
   "SHELL:-DUSE_USB_HS -DUSE_USB_HS_IN_FS"
 )
 
