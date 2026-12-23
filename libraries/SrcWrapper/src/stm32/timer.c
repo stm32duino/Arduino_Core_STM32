@@ -113,17 +113,29 @@ void enableTimerClock(TIM_TypeDef *instance)
 #endif
 #if defined(TIM9_BASE)
   if (instance == TIM9) {
+#if defined(__HAL_RCC_TIM9_CLK_ENABLE)
     __HAL_RCC_TIM9_CLK_ENABLE();
+#else
+    HAL_RCC_TIM9_EnableClock();
+#endif
   }
 #endif
 #if defined(TIM10_BASE)
   if (instance == TIM10) {
+#if defined(__HAL_RCC_TIM10_CLK_ENABLE)
     __HAL_RCC_TIM10_CLK_ENABLE();
+#else
+    HAL_RCC_TIM10_EnableClock();
+#endif
   }
 #endif
 #if defined(TIM11_BASE)
   if (instance == TIM11) {
+#if defined(__HAL_RCC_TIM11_CLK_ENABLE)
     __HAL_RCC_TIM11_CLK_ENABLE();
+#else
+    HAL_RCC_TIM11_EnableClock();
+#endif
   }
 #endif
 #if defined(TIM12_BASE)
@@ -137,12 +149,20 @@ void enableTimerClock(TIM_TypeDef *instance)
 #endif
 #if defined(TIM13_BASE)
   if (instance == TIM13) {
+#if defined(__HAL_RCC_TIM13_CLK_ENABLE)
     __HAL_RCC_TIM13_CLK_ENABLE();
+#else
+    HAL_RCC_TIM13_EnableClock();
+#endif
   }
 #endif
 #if defined(TIM14_BASE)
   if (instance == TIM14) {
+#if defined(__HAL_RCC_TIM14_CLK_ENABLE)
     __HAL_RCC_TIM14_CLK_ENABLE();
+#else
+    HAL_RCC_TIM14_EnableClock();
+#endif
   }
 #endif
 #if defined(TIM15_BASE)
@@ -184,7 +204,11 @@ void enableTimerClock(TIM_TypeDef *instance)
 #endif
 #if defined(TIM20_BASE)
   if (instance == TIM20) {
+#if defined(__HAL_RCC_TIM20_CLK_ENABLE)
     __HAL_RCC_TIM20_CLK_ENABLE();
+#else
+    HAL_RCC_TIM20_EnableClock();
+#endif
   }
 #endif
 #if defined(TIM21_BASE)
@@ -278,17 +302,29 @@ void disableTimerClock(TIM_TypeDef *instance)
 #endif
 #if defined(TIM9_BASE)
   if (instance == TIM9) {
+#if defined(__HAL_RCC_TIM9_CLK_DISABLE)
     __HAL_RCC_TIM9_CLK_DISABLE();
+#else
+    HAL_RCC_TIM9_DisableClock();
+#endif
   }
 #endif
 #if defined(TIM10_BASE)
   if (instance == TIM10) {
+#if defined(__HAL_RCC_TIM10_CLK_DISABLE)
     __HAL_RCC_TIM10_CLK_DISABLE();
+#else
+    HAL_RCC_TIM10_DisableClock();
+#endif
   }
 #endif
 #if defined(TIM11_BASE)
   if (instance == TIM11) {
+#if defined(__HAL_RCC_TIM11_CLK_DISABLE)
     __HAL_RCC_TIM11_CLK_DISABLE();
+#else
+    HAL_RCC_TIM11_DisableClock();
+#endif
   }
 #endif
 #if defined(TIM12_BASE)
@@ -302,12 +338,20 @@ void disableTimerClock(TIM_TypeDef *instance)
 #endif
 #if defined(TIM13_BASE)
   if (instance == TIM13) {
+#if defined(__HAL_RCC_TIM13_CLK_DISABLE)
     __HAL_RCC_TIM13_CLK_DISABLE();
+#else
+    HAL_RCC_TIM13_DisableClock();
+#endif
   }
 #endif
 #if defined(TIM14_BASE)
   if (instance == TIM14) {
+#if defined(__HAL_RCC_TIM14_CLK_DISABLE)
     __HAL_RCC_TIM14_CLK_DISABLE();
+#else
+    HAL_RCC_TIM14_DisableClock();
+#endif
   }
 #endif
 #if defined(TIM15_BASE)
@@ -349,7 +393,11 @@ void disableTimerClock(TIM_TypeDef *instance)
 #endif
 #if defined(TIM20_BASE)
   if (instance == TIM20) {
+#if defined(__HAL_RCC_TIM20_CLK_DISABLE)
     __HAL_RCC_TIM20_CLK_DISABLE();
+#else
+    HAL_RCC_TIM20_DisableClock();
+#endif
   }
 #endif
 #if defined(TIM21_BASE)

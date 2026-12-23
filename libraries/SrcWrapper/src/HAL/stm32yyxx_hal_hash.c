@@ -10,6 +10,8 @@
   #include "stm32f4xx_hal_hash.c"
 #elif STM32F7xx
   #include "stm32f7xx_hal_hash.c"
+#elif STM32G5xx
+  #include "stm32g5xx_hal_hash.c"
 #elif STM32H5xx
   #include "stm32h5xx_hal_hash.c"
 #elif STM32H7xx

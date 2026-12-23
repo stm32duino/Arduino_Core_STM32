@@ -32,6 +32,7 @@
 #include "stm32yyxx_ll_fmpi2c.h"
 #include "stm32yyxx_ll_fsmc.h"
 #include "stm32yyxx_ll_gpio.h"
+#include "stm32yyxx_ll_gtzc.h"
 #include "stm32yyxx_ll_hrtim.h"
 #include "stm32yyxx_ll_hsem.h"
 #include "stm32yyxx_ll_i2c.h"
@@ -50,6 +51,7 @@
 #include "stm32yyxx_ll_opamp.h"
 #include "stm32yyxx_ll_pka.h"
 #include "stm32yyxx_ll_play.h"
+#include "stm32yyxx_ll_posenc.h"
 #include "stm32yyxx_ll_pwr.h"
 #include "stm32yyxx_ll_radio.h"
 #include "stm32yyxx_ll_radio_timer.h"
@@ -68,6 +70,7 @@
 #include "stm32yyxx_ll_usart.h"
 #include "stm32yyxx_ll_usb.h"
 #include "stm32yyxx_ll_utils.h"
+#include "stm32yyxx_ll_vrefbuf.h"
 #include "stm32yyxx_ll_wwdg.h"
 #pragma GCC diagnostic pop
 #endif /* _STM32YYXX_LL_H_ */

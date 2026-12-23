@@ -12,6 +12,7 @@
  */
 #include "analog.h"
 #include "lock_resource.h"
+#include "stm32_icache.h"
 #include "stm32yyxx_ll_adc.h"
 #include "PinAF_STM32F1.h"
 
@@ -35,6 +36,8 @@ static PinName g_current_pin = NC;
 #ifndef ADC_SAMPLINGTIME
 #if defined(LL_ADC_SAMPLINGTIME_8CYCLES)
 #define ADC_SAMPLINGTIME        HAL_ADC_SAMPLING_TIME_8CYCLES
+#elif defined(LL_ADC_SAMPLINGTIME_12CYCLES_5)
+#define ADC_SAMPLINGTIME        HAL_ADC_SAMPLING_TIME_12CYCLES_5
 #else
 #error "ADC sampling time could not be defined!"
 #endif
@@ -42,6 +45,8 @@ static PinName g_current_pin = NC;
 #ifndef ADC_SAMPLINGTIME_INTERNAL
 #if defined(LL_ADC_SAMPLINGTIME_289CYCLES)
 #define ADC_SAMPLINGTIME_INTERNAL HAL_ADC_SAMPLING_TIME_289CYCLES
+#elif defined(LL_ADC_SAMPLINGTIME_848CYCLES_5)
+#define ADC_SAMPLINGTIME_INTERNAL HAL_ADC_SAMPLING_TIME_848CYCLES_5
 #else
 #error "ADC sampling time could not be defined for internal channels!"
 #endif
@@ -153,6 +158,36 @@ hal_adc_channel_t get_adc_channel(PinName pin)
     case 13:
       channel = HAL_ADC_CHANNEL_13;
       break;
+#if defined(LL_ADC_CHANNEL_14)
+    case 14:
+      channel = HAL_ADC_CHANNEL_14;
+      break;
+#endif
+#if defined(LL_ADC_CHANNEL_15)
+    case 15:
+      channel = HAL_ADC_CHANNEL_15;
+      break;
+#endif
+#if defined(LL_ADC_CHANNEL_16)
+    case 16:
+      channel = HAL_ADC_CHANNEL_16;
+      break;
+#endif
+#if defined(LL_ADC_CHANNEL_17)
+    case 17:
+      channel = HAL_ADC_CHANNEL_17;
+      break;
+#endif
+#if defined(LL_ADC_CHANNEL_18)
+    case 18:
+      channel = HAL_ADC_CHANNEL_18;
+      break;
+#endif
+#if defined(LL_ADC_CHANNEL_19)
+    case 19:
+      channel = HAL_ADC_CHANNEL_19;
+      break;
+#endif
     default:
       _Error_Handler("ADC: Unknown adc channel", (int)(STM_PIN_CHANNEL(function)));
       break;
@@ -1383,28 +1418,18 @@ void dac_write_value(PinName pin, uint32_t value, bool do_init)
     dacChannelConf.DAC_OutputSwitch = DAC_OUTPUTSWITCH_ENABLE;
 #endif
     /*##-2- Configure DAC channel1 #############################################*/
-#if defined(STM32H5xx) && !defined(TIM8) && !defined(HAL_ICACHE_MODULE_DISABLED)
-    bool icache_enabled = false;
-    if (HAL_ICACHE_IsEnabled() == 1) {
-      icache_enabled = true;
-      /* Disable instruction cache prior to internal cacheable memory update */
-      if (HAL_ICACHE_Disable() != HAL_OK) {
-        Error_Handler();
-      }
-    }
-#endif /* STM32H5xx && !defined(TIM8) &&!HAL_ICACHE_MODULE_DISABLED */
-    if (HAL_DAC_ConfigChannel(&DacHandle, &dacChannelConf, dacChannel) != HAL_OK) {
+#if defined(STM32H5xx) && !defined(TIM8)
+    /* Disable instruction cache prior to internal cacheable memory update */
+    bool icache_enabled = icache_disable();
+#endif
+    HAL_StatusTypeDef status = HAL_DAC_ConfigChannel(&DacHandle, &dacChannelConf, dacChannel);
+#if defined(STM32H5xx) && !defined(TIM8)
+    icache_restore(icache_enabled);
+#endif
+    if (status != HAL_OK) {
       /* Channel configuration Error */
       return;
     }
-#if defined(STM32H5xx) && !defined(TIM8) && !defined(HAL_ICACHE_MODULE_DISABLED)
-    if (icache_enabled) {
-      /* Re-enable instruction cache */
-      if (HAL_ICACHE_Enable() != HAL_OK) {
-        Error_Handler();
-      }
-    }
-#endif /* STM32H5xx && !defined(TIM8) && !HAL_ICACHE_MODULE_DISABLED */
   }
 
   /*##-3- Set DAC Channel1 DHR register ######################################*/

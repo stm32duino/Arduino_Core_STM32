@@ -1,0 +1,185 @@
+# This file help to add generic board entry.
+# upload.maximum_size and product_line have to be verified
+# and changed if needed.
+# See: https://stm32duino.github.io/development/Add-a-new-variant/
+
+# Generic G553QBTx
+GenG5.menu.pnum.GENERIC_G553QBTX=Generic G553QBTx
+GenG5.menu.pnum.GENERIC_G553QBTX.upload.maximum_size=131072
+GenG5.menu.pnum.GENERIC_G553QBTX.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G553QBTX.build.board=GENERIC_G553QBTX
+GenG5.menu.pnum.GENERIC_G553QBTX.build.product_line=STM32G553xx
+GenG5.menu.pnum.GENERIC_G553QBTX.build.variant=STM32G5xx/G553Q(B-C-E)(T-Z)_G554QE(T-Z)x(Z)_G563QE(T-Z)_G564Q(B-C-E)(T-Z)x(Z)
+GenG5.menu.pnum.GENERIC_G553QBTX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G553.svd
+
+# Generic G553QBZx
+GenG5.menu.pnum.GENERIC_G553QBZX=Generic G553QBZx
+GenG5.menu.pnum.GENERIC_G553QBZX.upload.maximum_size=131072
+GenG5.menu.pnum.GENERIC_G553QBZX.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G553QBZX.build.board=GENERIC_G553QBZX
+GenG5.menu.pnum.GENERIC_G553QBZX.build.product_line=STM32G553xx
+GenG5.menu.pnum.GENERIC_G553QBZX.build.variant=STM32G5xx/G553Q(B-C-E)(T-Z)_G554QE(T-Z)x(Z)_G563QE(T-Z)_G564Q(B-C-E)(T-Z)x(Z)
+GenG5.menu.pnum.GENERIC_G553QBZX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G553.svd
+
+# Generic G553QCTx
+GenG5.menu.pnum.GENERIC_G553QCTX=Generic G553QCTx
+GenG5.menu.pnum.GENERIC_G553QCTX.upload.maximum_size=262144
+GenG5.menu.pnum.GENERIC_G553QCTX.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G553QCTX.build.board=GENERIC_G553QCTX
+GenG5.menu.pnum.GENERIC_G553QCTX.build.product_line=STM32G553xx
+GenG5.menu.pnum.GENERIC_G553QCTX.build.variant=STM32G5xx/G553Q(B-C-E)(T-Z)_G554QE(T-Z)x(Z)_G563QE(T-Z)_G564Q(B-C-E)(T-Z)x(Z)
+GenG5.menu.pnum.GENERIC_G553QCTX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G553.svd
+
+# Generic G553QCZx
+GenG5.menu.pnum.GENERIC_G553QCZX=Generic G553QCZx
+GenG5.menu.pnum.GENERIC_G553QCZX.upload.maximum_size=262144
+GenG5.menu.pnum.GENERIC_G553QCZX.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G553QCZX.build.board=GENERIC_G553QCZX
+GenG5.menu.pnum.GENERIC_G553QCZX.build.product_line=STM32G553xx
+GenG5.menu.pnum.GENERIC_G553QCZX.build.variant=STM32G5xx/G553Q(B-C-E)(T-Z)_G554QE(T-Z)x(Z)_G563QE(T-Z)_G564Q(B-C-E)(T-Z)x(Z)
+GenG5.menu.pnum.GENERIC_G553QCZX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G553.svd
+
+# Generic G553QETx
+GenG5.menu.pnum.GENERIC_G553QETX=Generic G553QETx
+GenG5.menu.pnum.GENERIC_G553QETX.upload.maximum_size=524288
+GenG5.menu.pnum.GENERIC_G553QETX.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G553QETX.build.board=GENERIC_G553QETX
+GenG5.menu.pnum.GENERIC_G553QETX.build.product_line=STM32G553xx
+GenG5.menu.pnum.GENERIC_G553QETX.build.variant=STM32G5xx/G553Q(B-C-E)(T-Z)_G554QE(T-Z)x(Z)_G563QE(T-Z)_G564Q(B-C-E)(T-Z)x(Z)
+GenG5.menu.pnum.GENERIC_G553QETX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G553.svd
+
+# Generic G553QEZx
+GenG5.menu.pnum.GENERIC_G553QEZX=Generic G553QEZx
+GenG5.menu.pnum.GENERIC_G553QEZX.upload.maximum_size=524288
+GenG5.menu.pnum.GENERIC_G553QEZX.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G553QEZX.build.board=GENERIC_G553QEZX
+GenG5.menu.pnum.GENERIC_G553QEZX.build.product_line=STM32G553xx
+GenG5.menu.pnum.GENERIC_G553QEZX.build.variant=STM32G5xx/G553Q(B-C-E)(T-Z)_G554QE(T-Z)x(Z)_G563QE(T-Z)_G564Q(B-C-E)(T-Z)x(Z)
+GenG5.menu.pnum.GENERIC_G553QEZX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G553.svd
+
+# Generic G554QETx
+GenG5.menu.pnum.GENERIC_G554QETX=Generic G554QETx
+GenG5.menu.pnum.GENERIC_G554QETX.upload.maximum_size=524288
+GenG5.menu.pnum.GENERIC_G554QETX.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G554QETX.build.board=GENERIC_G554QETX
+GenG5.menu.pnum.GENERIC_G554QETX.build.product_line=STM32G554xx
+GenG5.menu.pnum.GENERIC_G554QETX.build.variant=STM32G5xx/G553Q(B-C-E)(T-Z)_G554QE(T-Z)x(Z)_G563QE(T-Z)_G564Q(B-C-E)(T-Z)x(Z)
+GenG5.menu.pnum.GENERIC_G554QETX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G554.svd
+
+# Generic G554QETxZ
+GenG5.menu.pnum.GENERIC_G554QETXZ=Generic G554QETxZ
+GenG5.menu.pnum.GENERIC_G554QETXZ.upload.maximum_size=524288
+GenG5.menu.pnum.GENERIC_G554QETXZ.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G554QETXZ.build.board=GENERIC_G554QETXZ
+GenG5.menu.pnum.GENERIC_G554QETXZ.build.product_line=STM32G554xx
+GenG5.menu.pnum.GENERIC_G554QETXZ.build.variant=STM32G5xx/G553Q(B-C-E)(T-Z)_G554QE(T-Z)x(Z)_G563QE(T-Z)_G564Q(B-C-E)(T-Z)x(Z)
+GenG5.menu.pnum.GENERIC_G554QETXZ.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G554.svd
+
+# Generic G554QEZx
+GenG5.menu.pnum.GENERIC_G554QEZX=Generic G554QEZx
+GenG5.menu.pnum.GENERIC_G554QEZX.upload.maximum_size=524288
+GenG5.menu.pnum.GENERIC_G554QEZX.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G554QEZX.build.board=GENERIC_G554QEZX
+GenG5.menu.pnum.GENERIC_G554QEZX.build.product_line=STM32G554xx
+GenG5.menu.pnum.GENERIC_G554QEZX.build.variant=STM32G5xx/G553Q(B-C-E)(T-Z)_G554QE(T-Z)x(Z)_G563QE(T-Z)_G564Q(B-C-E)(T-Z)x(Z)
+GenG5.menu.pnum.GENERIC_G554QEZX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G554.svd
+
+# Generic G563QETx
+GenG5.menu.pnum.GENERIC_G563QETX=Generic G563QETx
+GenG5.menu.pnum.GENERIC_G563QETX.upload.maximum_size=524288
+GenG5.menu.pnum.GENERIC_G563QETX.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G563QETX.build.board=GENERIC_G563QETX
+GenG5.menu.pnum.GENERIC_G563QETX.build.product_line=STM32G563xx
+GenG5.menu.pnum.GENERIC_G563QETX.build.variant=STM32G5xx/G553Q(B-C-E)(T-Z)_G554QE(T-Z)x(Z)_G563QE(T-Z)_G564Q(B-C-E)(T-Z)x(Z)
+GenG5.menu.pnum.GENERIC_G563QETX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G563.svd
+
+# Generic G563QEZx
+GenG5.menu.pnum.GENERIC_G563QEZX=Generic G563QEZx
+GenG5.menu.pnum.GENERIC_G563QEZX.upload.maximum_size=524288
+GenG5.menu.pnum.GENERIC_G563QEZX.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G563QEZX.build.board=GENERIC_G563QEZX
+GenG5.menu.pnum.GENERIC_G563QEZX.build.product_line=STM32G563xx
+GenG5.menu.pnum.GENERIC_G563QEZX.build.variant=STM32G5xx/G553Q(B-C-E)(T-Z)_G554QE(T-Z)x(Z)_G563QE(T-Z)_G564Q(B-C-E)(T-Z)x(Z)
+GenG5.menu.pnum.GENERIC_G563QEZX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G563.svd
+
+# Generic G564QBTx
+GenG5.menu.pnum.GENERIC_G564QBTX=Generic G564QBTx
+GenG5.menu.pnum.GENERIC_G564QBTX.upload.maximum_size=131072
+GenG5.menu.pnum.GENERIC_G564QBTX.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G564QBTX.build.board=GENERIC_G564QBTX
+GenG5.menu.pnum.GENERIC_G564QBTX.build.product_line=STM32G564xx
+GenG5.menu.pnum.GENERIC_G564QBTX.build.variant=STM32G5xx/G553Q(B-C-E)(T-Z)_G554QE(T-Z)x(Z)_G563QE(T-Z)_G564Q(B-C-E)(T-Z)x(Z)
+GenG5.menu.pnum.GENERIC_G564QBTX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G564.svd
+
+# Generic G564QBTxZ
+GenG5.menu.pnum.GENERIC_G564QBTXZ=Generic G564QBTxZ
+GenG5.menu.pnum.GENERIC_G564QBTXZ.upload.maximum_size=131072
+GenG5.menu.pnum.GENERIC_G564QBTXZ.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G564QBTXZ.build.board=GENERIC_G564QBTXZ
+GenG5.menu.pnum.GENERIC_G564QBTXZ.build.product_line=STM32G564xx
+GenG5.menu.pnum.GENERIC_G564QBTXZ.build.variant=STM32G5xx/G553Q(B-C-E)(T-Z)_G554QE(T-Z)x(Z)_G563QE(T-Z)_G564Q(B-C-E)(T-Z)x(Z)
+GenG5.menu.pnum.GENERIC_G564QBTXZ.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G564.svd
+
+# Generic G564QBZx
+GenG5.menu.pnum.GENERIC_G564QBZX=Generic G564QBZx
+GenG5.menu.pnum.GENERIC_G564QBZX.upload.maximum_size=131072
+GenG5.menu.pnum.GENERIC_G564QBZX.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G564QBZX.build.board=GENERIC_G564QBZX
+GenG5.menu.pnum.GENERIC_G564QBZX.build.product_line=STM32G564xx
+GenG5.menu.pnum.GENERIC_G564QBZX.build.variant=STM32G5xx/G553Q(B-C-E)(T-Z)_G554QE(T-Z)x(Z)_G563QE(T-Z)_G564Q(B-C-E)(T-Z)x(Z)
+GenG5.menu.pnum.GENERIC_G564QBZX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G564.svd
+
+# Generic G564QCTx
+GenG5.menu.pnum.GENERIC_G564QCTX=Generic G564QCTx
+GenG5.menu.pnum.GENERIC_G564QCTX.upload.maximum_size=262144
+GenG5.menu.pnum.GENERIC_G564QCTX.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G564QCTX.build.board=GENERIC_G564QCTX
+GenG5.menu.pnum.GENERIC_G564QCTX.build.product_line=STM32G564xx
+GenG5.menu.pnum.GENERIC_G564QCTX.build.variant=STM32G5xx/G553Q(B-C-E)(T-Z)_G554QE(T-Z)x(Z)_G563QE(T-Z)_G564Q(B-C-E)(T-Z)x(Z)
+GenG5.menu.pnum.GENERIC_G564QCTX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G564.svd
+
+# Generic G564QCTxZ
+GenG5.menu.pnum.GENERIC_G564QCTXZ=Generic G564QCTxZ
+GenG5.menu.pnum.GENERIC_G564QCTXZ.upload.maximum_size=262144
+GenG5.menu.pnum.GENERIC_G564QCTXZ.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G564QCTXZ.build.board=GENERIC_G564QCTXZ
+GenG5.menu.pnum.GENERIC_G564QCTXZ.build.product_line=STM32G564xx
+GenG5.menu.pnum.GENERIC_G564QCTXZ.build.variant=STM32G5xx/G553Q(B-C-E)(T-Z)_G554QE(T-Z)x(Z)_G563QE(T-Z)_G564Q(B-C-E)(T-Z)x(Z)
+GenG5.menu.pnum.GENERIC_G564QCTXZ.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G564.svd
+
+# Generic G564QCZx
+GenG5.menu.pnum.GENERIC_G564QCZX=Generic G564QCZx
+GenG5.menu.pnum.GENERIC_G564QCZX.upload.maximum_size=262144
+GenG5.menu.pnum.GENERIC_G564QCZX.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G564QCZX.build.board=GENERIC_G564QCZX
+GenG5.menu.pnum.GENERIC_G564QCZX.build.product_line=STM32G564xx
+GenG5.menu.pnum.GENERIC_G564QCZX.build.variant=STM32G5xx/G553Q(B-C-E)(T-Z)_G554QE(T-Z)x(Z)_G563QE(T-Z)_G564Q(B-C-E)(T-Z)x(Z)
+GenG5.menu.pnum.GENERIC_G564QCZX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G564.svd
+
+# Generic G564QETx
+GenG5.menu.pnum.GENERIC_G564QETX=Generic G564QETx
+GenG5.menu.pnum.GENERIC_G564QETX.upload.maximum_size=524288
+GenG5.menu.pnum.GENERIC_G564QETX.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G564QETX.build.board=GENERIC_G564QETX
+GenG5.menu.pnum.GENERIC_G564QETX.build.product_line=STM32G564xx
+GenG5.menu.pnum.GENERIC_G564QETX.build.variant=STM32G5xx/G553Q(B-C-E)(T-Z)_G554QE(T-Z)x(Z)_G563QE(T-Z)_G564Q(B-C-E)(T-Z)x(Z)
+GenG5.menu.pnum.GENERIC_G564QETX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G564.svd
+
+# Generic G564QETxZ
+GenG5.menu.pnum.GENERIC_G564QETXZ=Generic G564QETxZ
+GenG5.menu.pnum.GENERIC_G564QETXZ.upload.maximum_size=524288
+GenG5.menu.pnum.GENERIC_G564QETXZ.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G564QETXZ.build.board=GENERIC_G564QETXZ
+GenG5.menu.pnum.GENERIC_G564QETXZ.build.product_line=STM32G564xx
+GenG5.menu.pnum.GENERIC_G564QETXZ.build.variant=STM32G5xx/G553Q(B-C-E)(T-Z)_G554QE(T-Z)x(Z)_G563QE(T-Z)_G564Q(B-C-E)(T-Z)x(Z)
+GenG5.menu.pnum.GENERIC_G564QETXZ.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G564.svd
+
+# Generic G564QEZx
+GenG5.menu.pnum.GENERIC_G564QEZX=Generic G564QEZx
+GenG5.menu.pnum.GENERIC_G564QEZX.upload.maximum_size=524288
+GenG5.menu.pnum.GENERIC_G564QEZX.upload.maximum_data_size=114688
+GenG5.menu.pnum.GENERIC_G564QEZX.build.board=GENERIC_G564QEZX
+GenG5.menu.pnum.GENERIC_G564QEZX.build.product_line=STM32G564xx
+GenG5.menu.pnum.GENERIC_G564QEZX.build.variant=STM32G5xx/G553Q(B-C-E)(T-Z)_G554QE(T-Z)x(Z)_G563QE(T-Z)_G564Q(B-C-E)(T-Z)x(Z)
+GenG5.menu.pnum.GENERIC_G564QEZX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G564.svd
+

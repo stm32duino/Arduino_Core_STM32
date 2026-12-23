@@ -25,6 +25,18 @@
     #include "startup_stm32c593xx.c"
   #elif defined(STM32C5A3xx)
     #include "startup_stm32c5a3xx.c"
+  #elif defined(STM32G534xx)
+    #include "startup_stm32g534xx.c"
+  #elif defined(STM32G544xx)
+    #include "startup_stm32g544xx.c"
+  #elif defined(STM32G553xx)
+    #include "startup_stm32g553xx.c"
+  #elif defined(STM32G554xx)
+    #include "startup_stm32g554xx.c"
+  #elif defined(STM32G563xx)
+    #include "startup_stm32g563xx.c"
+  #elif defined(STM32G564xx)
+    #include "startup_stm32g564xx.c"
   #else
     #if !defined(CUSTOM_STARTUP_FILE)
       #error "No CMSIS startup file defined, custom one should be used"

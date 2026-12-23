@@ -1,0 +1,113 @@
+# This file help to add generic board entry.
+# upload.maximum_size and product_line have to be verified
+# and changed if needed.
+# See: https://stm32duino.github.io/development/Add-a-new-variant/
+
+# Generic G534R8Tx
+GenG5.menu.pnum.GENERIC_G534R8TX=Generic G534R8Tx
+GenG5.menu.pnum.GENERIC_G534R8TX.upload.maximum_size=65536
+GenG5.menu.pnum.GENERIC_G534R8TX.upload.maximum_data_size=61440
+GenG5.menu.pnum.GENERIC_G534R8TX.build.board=GENERIC_G534R8TX
+GenG5.menu.pnum.GENERIC_G534R8TX.build.product_line=STM32G534xx
+GenG5.menu.pnum.GENERIC_G534R8TX.build.variant=STM32G5xx/G534R(8-B-C)Tx(Z)_G544R(8-B-C)Tx(Z)
+GenG5.menu.pnum.GENERIC_G534R8TX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G534.svd
+
+# Generic G534R8TxZ
+GenG5.menu.pnum.GENERIC_G534R8TXZ=Generic G534R8TxZ
+GenG5.menu.pnum.GENERIC_G534R8TXZ.upload.maximum_size=65536
+GenG5.menu.pnum.GENERIC_G534R8TXZ.upload.maximum_data_size=61440
+GenG5.menu.pnum.GENERIC_G534R8TXZ.build.board=GENERIC_G534R8TXZ
+GenG5.menu.pnum.GENERIC_G534R8TXZ.build.product_line=STM32G534xx
+GenG5.menu.pnum.GENERIC_G534R8TXZ.build.variant=STM32G5xx/G534R(8-B-C)Tx(Z)_G544R(8-B-C)Tx(Z)
+GenG5.menu.pnum.GENERIC_G534R8TXZ.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G534.svd
+
+# Generic G534RBTx
+GenG5.menu.pnum.GENERIC_G534RBTX=Generic G534RBTx
+GenG5.menu.pnum.GENERIC_G534RBTX.upload.maximum_size=131072
+GenG5.menu.pnum.GENERIC_G534RBTX.upload.maximum_data_size=61440
+GenG5.menu.pnum.GENERIC_G534RBTX.build.board=GENERIC_G534RBTX
+GenG5.menu.pnum.GENERIC_G534RBTX.build.product_line=STM32G534xx
+GenG5.menu.pnum.GENERIC_G534RBTX.build.variant=STM32G5xx/G534R(8-B-C)Tx(Z)_G544R(8-B-C)Tx(Z)
+GenG5.menu.pnum.GENERIC_G534RBTX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G534.svd
+
+# Generic G534RBTxZ
+GenG5.menu.pnum.GENERIC_G534RBTXZ=Generic G534RBTxZ
+GenG5.menu.pnum.GENERIC_G534RBTXZ.upload.maximum_size=131072
+GenG5.menu.pnum.GENERIC_G534RBTXZ.upload.maximum_data_size=61440
+GenG5.menu.pnum.GENERIC_G534RBTXZ.build.board=GENERIC_G534RBTXZ
+GenG5.menu.pnum.GENERIC_G534RBTXZ.build.product_line=STM32G534xx
+GenG5.menu.pnum.GENERIC_G534RBTXZ.build.variant=STM32G5xx/G534R(8-B-C)Tx(Z)_G544R(8-B-C)Tx(Z)
+GenG5.menu.pnum.GENERIC_G534RBTXZ.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G534.svd
+
+# Generic G534RCTx
+GenG5.menu.pnum.GENERIC_G534RCTX=Generic G534RCTx
+GenG5.menu.pnum.GENERIC_G534RCTX.upload.maximum_size=262144
+GenG5.menu.pnum.GENERIC_G534RCTX.upload.maximum_data_size=61440
+GenG5.menu.pnum.GENERIC_G534RCTX.build.board=GENERIC_G534RCTX
+GenG5.menu.pnum.GENERIC_G534RCTX.build.product_line=STM32G534xx
+GenG5.menu.pnum.GENERIC_G534RCTX.build.variant=STM32G5xx/G534R(8-B-C)Tx(Z)_G544R(8-B-C)Tx(Z)
+GenG5.menu.pnum.GENERIC_G534RCTX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G534.svd
+
+# Generic G534RCTxZ
+GenG5.menu.pnum.GENERIC_G534RCTXZ=Generic G534RCTxZ
+GenG5.menu.pnum.GENERIC_G534RCTXZ.upload.maximum_size=262144
+GenG5.menu.pnum.GENERIC_G534RCTXZ.upload.maximum_data_size=61440
+GenG5.menu.pnum.GENERIC_G534RCTXZ.build.board=GENERIC_G534RCTXZ
+GenG5.menu.pnum.GENERIC_G534RCTXZ.build.product_line=STM32G534xx
+GenG5.menu.pnum.GENERIC_G534RCTXZ.build.variant=STM32G5xx/G534R(8-B-C)Tx(Z)_G544R(8-B-C)Tx(Z)
+GenG5.menu.pnum.GENERIC_G534RCTXZ.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G534.svd
+
+# Generic G544R8Tx
+GenG5.menu.pnum.GENERIC_G544R8TX=Generic G544R8Tx
+GenG5.menu.pnum.GENERIC_G544R8TX.upload.maximum_size=65536
+GenG5.menu.pnum.GENERIC_G544R8TX.upload.maximum_data_size=61440
+GenG5.menu.pnum.GENERIC_G544R8TX.build.board=GENERIC_G544R8TX
+GenG5.menu.pnum.GENERIC_G544R8TX.build.product_line=STM32G544xx
+GenG5.menu.pnum.GENERIC_G544R8TX.build.variant=STM32G5xx/G534R(8-B-C)Tx(Z)_G544R(8-B-C)Tx(Z)
+GenG5.menu.pnum.GENERIC_G544R8TX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G544.svd
+
+# Generic G544R8TxZ
+GenG5.menu.pnum.GENERIC_G544R8TXZ=Generic G544R8TxZ
+GenG5.menu.pnum.GENERIC_G544R8TXZ.upload.maximum_size=65536
+GenG5.menu.pnum.GENERIC_G544R8TXZ.upload.maximum_data_size=61440
+GenG5.menu.pnum.GENERIC_G544R8TXZ.build.board=GENERIC_G544R8TXZ
+GenG5.menu.pnum.GENERIC_G544R8TXZ.build.product_line=STM32G544xx
+GenG5.menu.pnum.GENERIC_G544R8TXZ.build.variant=STM32G5xx/G534R(8-B-C)Tx(Z)_G544R(8-B-C)Tx(Z)
+GenG5.menu.pnum.GENERIC_G544R8TXZ.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G544.svd
+
+# Generic G544RBTx
+GenG5.menu.pnum.GENERIC_G544RBTX=Generic G544RBTx
+GenG5.menu.pnum.GENERIC_G544RBTX.upload.maximum_size=131072
+GenG5.menu.pnum.GENERIC_G544RBTX.upload.maximum_data_size=61440
+GenG5.menu.pnum.GENERIC_G544RBTX.build.board=GENERIC_G544RBTX
+GenG5.menu.pnum.GENERIC_G544RBTX.build.product_line=STM32G544xx
+GenG5.menu.pnum.GENERIC_G544RBTX.build.variant=STM32G5xx/G534R(8-B-C)Tx(Z)_G544R(8-B-C)Tx(Z)
+GenG5.menu.pnum.GENERIC_G544RBTX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G544.svd
+
+# Generic G544RBTxZ
+GenG5.menu.pnum.GENERIC_G544RBTXZ=Generic G544RBTxZ
+GenG5.menu.pnum.GENERIC_G544RBTXZ.upload.maximum_size=131072
+GenG5.menu.pnum.GENERIC_G544RBTXZ.upload.maximum_data_size=61440
+GenG5.menu.pnum.GENERIC_G544RBTXZ.build.board=GENERIC_G544RBTXZ
+GenG5.menu.pnum.GENERIC_G544RBTXZ.build.product_line=STM32G544xx
+GenG5.menu.pnum.GENERIC_G544RBTXZ.build.variant=STM32G5xx/G534R(8-B-C)Tx(Z)_G544R(8-B-C)Tx(Z)
+GenG5.menu.pnum.GENERIC_G544RBTXZ.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G544.svd
+
+# Generic G544RCTx
+GenG5.menu.pnum.GENERIC_G544RCTX=Generic G544RCTx
+GenG5.menu.pnum.GENERIC_G544RCTX.upload.maximum_size=262144
+GenG5.menu.pnum.GENERIC_G544RCTX.upload.maximum_data_size=61440
+GenG5.menu.pnum.GENERIC_G544RCTX.build.board=GENERIC_G544RCTX
+GenG5.menu.pnum.GENERIC_G544RCTX.build.product_line=STM32G544xx
+GenG5.menu.pnum.GENERIC_G544RCTX.build.variant=STM32G5xx/G534R(8-B-C)Tx(Z)_G544R(8-B-C)Tx(Z)
+GenG5.menu.pnum.GENERIC_G544RCTX.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G544.svd
+
+# Generic G544RCTxZ
+GenG5.menu.pnum.GENERIC_G544RCTXZ=Generic G544RCTxZ
+GenG5.menu.pnum.GENERIC_G544RCTXZ.upload.maximum_size=262144
+GenG5.menu.pnum.GENERIC_G544RCTXZ.upload.maximum_data_size=61440
+GenG5.menu.pnum.GENERIC_G544RCTXZ.build.board=GENERIC_G544RCTXZ
+GenG5.menu.pnum.GENERIC_G544RCTXZ.build.product_line=STM32G544xx
+GenG5.menu.pnum.GENERIC_G544RCTXZ.build.variant=STM32G5xx/G534R(8-B-C)Tx(Z)_G544R(8-B-C)Tx(Z)
+GenG5.menu.pnum.GENERIC_G544RCTXZ.debug.svd_file={runtime.tools.STM32_SVD.path}/svd/STM32G5xx/STM32G544.svd
+

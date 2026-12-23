@@ -13,6 +13,7 @@
 #include "dwt.h"
 #include "hw_config.h"
 #include "clock.h"
+#include "stm32_icache.h"
 #if defined (USBCON) && defined(USBD_USE_CDC)
   #include "usbd_if.h"
 #endif
@@ -67,7 +68,11 @@ void hw_config_init(void)
 #if !defined (SKIP_DISABLING_UCPD_DEAD_BATTERY)
 #if defined(PWR_CR3_UCPD_DBDIS) || defined(PWR_UCPDR_UCPD_DBDIS)
   /* Disable the internal Pull-Up in Dead Battery pins of UCPD peripheral */
+#if defined(USE_HALV2_DRIVER)
+  HAL_PWR_LP_DisableUCPDDeadBattery();
+#else
   HAL_PWREx_DisableUCPDDeadBattery();
+#endif
 #endif
 #if defined(SYSCFG_CFGR1_UCPD1_STROBE) || defined(SYSCFG_CFGR1_UCPD2_STROBE)
   /* Disable the internal Pull-Up in Dead Battery pins of UCPD peripheral */
@@ -100,15 +105,7 @@ void hw_config_init(void)
   USBD_CDC_init();
 #endif
 
-#if (__CORTEX_M == 33U) &&\
-  defined(HAL_ICACHE_MODULE_ENABLED) && !defined(HAL_ICACHE_MODULE_DISABLED)
-  if (HAL_ICACHE_ConfigAssociativityMode(ICACHE_1WAY) != HAL_OK) {
-    Error_Handler();
-  }
-  if (HAL_ICACHE_Enable() != HAL_OK) {
-    Error_Handler();
-  }
-#endif
+  icache_enable();
 }
 #ifdef __cplusplus
 }

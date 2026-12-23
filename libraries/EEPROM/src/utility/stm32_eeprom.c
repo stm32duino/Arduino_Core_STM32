@@ -20,12 +20,29 @@
 #include "stm32yyxx_ll_utils.h"
 #include <string.h>
 #include <stdbool.h>
+#include "stm32_icache.h"
 
-#if !defined(USE_HALV2_DRIVER)
 #ifdef __cplusplus
 extern "C" {
 #endif
 
+#if defined(USE_HALV2_DRIVER)
+/**
+ * @brief Start address of the flash area used for the EEPROM emulation.
+ *        Can be overridden.
+ *
+ * By default, use the last page of the flash to store data
+ * in order to prevent overwriting program data.
+ */
+#ifndef FLASH_BASE_ADDRESS
+#define FLASH_BASE_ADDRESS  ((uint32_t)(FLASH_BASE + FLASH_SIZE - FLASH_PAGE_SIZE))
+#endif
+
+/** @brief Timeout of a flash erase or program operation, in ms. */
+#ifndef EEPROM_FLASH_TIMEOUT
+#define EEPROM_FLASH_TIMEOUT  1000U
+#endif
+#else /* HALv1 */
 /**
  * @brief Flash bank used for the EEPROM emulation.
  *        Can be overridden before including this file.
@@ -120,6 +137,7 @@ extern "C" {
 #error "FLASH_BASE_ADDRESS could not be defined"
 #endif
 #endif /* FLASH_BASE_ADDRESS */
+#endif /* USE_HALV2_DRIVER */
 
 #if !defined(DATA_EEPROM_BASE)
 /**
@@ -173,25 +191,10 @@ void eeprom_buffered_write_byte(uint32_t pos, uint8_t value)
 
 void eeprom_buffer_fill(void)
 {
-#if defined(ICACHE) && defined (HAL_ICACHE_MODULE_ENABLED) && !defined(HAL_ICACHE_MODULE_DISABLED)
-  bool icache_enabled = false;
-  if (HAL_ICACHE_IsEnabled() == 1) {
-    icache_enabled = true;
-    /* Disable instruction cache prior to internal cacheable memory update */
-    if (HAL_ICACHE_Disable() != HAL_OK) {
-      Error_Handler();
-    }
-  }
-#endif /* ICACHE && HAL_ICACHE_MODULE_ENABLED && !HAL_ICACHE_MODULE_DISABLED */
+  /* Disable instruction cache prior to internal cacheable memory access */
+  bool icache_enabled = icache_disable();
   memcpy(eeprom_buffer, (uint8_t *)(FLASH_BASE_ADDRESS), E2END + 1);
-#if defined(ICACHE) && defined (HAL_ICACHE_MODULE_ENABLED) && !defined(HAL_ICACHE_MODULE_DISABLED)
-  if (icache_enabled) {
-    /* Re-enable instruction cache */
-    if (HAL_ICACHE_Enable() != HAL_OK) {
-      Error_Handler();
-    }
-  }
-#endif /* ICACHE && HAL_ICACHE_MODULE_ENABLED && !HAL_ICACHE_MODULE_DISABLED */
+  icache_restore(icache_enabled);
 }
 
 #if defined(EEPROM_RETRAM_MODE)
@@ -201,20 +204,40 @@ void eeprom_buffer_flush(void)
   memcpy((uint8_t *)(FLASH_BASE_ADDRESS), eeprom_buffer, E2END + 1);
 }
 
-#else /* defined(EEPROM_RETRAM_MODE) */
+#elif defined(USE_HALV2_DRIVER)
 
 void eeprom_buffer_flush(void)
 {
-#if defined(ICACHE) && defined (HAL_ICACHE_MODULE_ENABLED) && !defined(HAL_ICACHE_MODULE_DISABLED)
-  bool icache_enabled = false;
-  if (HAL_ICACHE_IsEnabled() == 1) {
-    icache_enabled = true;
-    /* Disable instruction cache prior to internal cacheable memory update */
-    if (HAL_ICACHE_Disable() != HAL_OK) {
-      Error_Handler();
-    }
+  hal_flash_handle_t hflash;
+  hal_status_t status;
+  /* Disable instruction cache prior to internal cacheable memory access */
+  bool icache_enabled = icache_disable();
+
+  /* The HAL reads the bank swap mode in SBS to select the bank to erase */
+  HAL_RCC_SBS_EnableClock();
+  status = HAL_FLASH_Init(&hflash, HAL_FLASH);
+  if (status == HAL_OK) {
+    status = HAL_FLASH_SetProgrammingMode(&hflash, HAL_FLASH_PROGRAM_QUADWORD);
   }
-#endif /* ICACHE && HAL_ICACHE_MODULE_ENABLED && !HAL_ICACHE_MODULE_DISABLED */
+  if ((status == HAL_OK) && (HAL_FLASH_ITF_Unlock(HAL_FLASH) == HAL_OK)) {
+    if (HAL_FLASH_EraseByAddr(&hflash, FLASH_BASE_ADDRESS, FLASH_PAGE_SIZE,
+                              EEPROM_FLASH_TIMEOUT) == HAL_OK) {
+      (void)HAL_FLASH_ProgramByAddr(&hflash, FLASH_BASE_ADDRESS,
+                                    (const uint32_t *)eeprom_buffer, E2END + 1,
+                                    EEPROM_FLASH_TIMEOUT);
+    }
+    (void)HAL_FLASH_ITF_Lock(HAL_FLASH);
+  }
+  HAL_FLASH_DeInit(&hflash);
+  icache_restore(icache_enabled);
+}
+
+#else /* HALv1 flash */
+
+void eeprom_buffer_flush(void)
+{
+  /* Disable instruction cache prior to internal cacheable memory access */
+  bool icache_enabled = icache_disable();
   FLASH_EraseInitTypeDef EraseInitStruct;
   uint32_t offset = 0;
   uint32_t address = FLASH_BASE_ADDRESS;
@@ -341,22 +364,14 @@ void eeprom_buffer_flush(void)
   }
   HAL_FLASH_Lock();
 #endif
-#if defined(ICACHE) && defined (HAL_ICACHE_MODULE_ENABLED) && !defined(HAL_ICACHE_MODULE_DISABLED)
-  if (icache_enabled) {
-    /* Re-enable instruction cache */
-    if (HAL_ICACHE_Enable() != HAL_OK) {
-      Error_Handler();
-    }
-  }
-#endif /* ICACHE && HAL_ICACHE_MODULE_ENABLED && !HAL_ICACHE_MODULE_DISABLED */
+  icache_restore(icache_enabled);
 }
 
-#endif /* defined(EEPROM_RETRAM_MODE) */
+#endif /* EEPROM_RETRAM_MODE */
 
 #endif /* ! DATA_EEPROM_BASE */
 
 #ifdef __cplusplus
 }
 #endif
-#endif /* !USE_HALV2_DRIVER */
 /************************ (C) COPYRIGHT STMicroelectronics *****END OF FILE****/

@@ -63,6 +63,7 @@
 | [Nucleo G0B1RE](https://www.st.com/en/evaluation-tools/nucleo-g0b1re.html) | [STM32G0B1RE](https://www.st.com/en/microcontrollers-microprocessors/stm32g0b1re.html) | `NUCLEO_G0B1RE` | 2.1.0 |  |
 | [Nucleo G431RB](https://www.st.com/en/evaluation-tools/nucleo-g431rb.html) | [STM32G431RB](https://www.st.com/en/microcontrollers-microprocessors/stm32g431rb.html) | `NUCLEO_G431RB` | 1.7.0 |  |
 | [Nucleo G474RE](https://www.st.com/en/evaluation-tools/nucleo-g474re.html) | [STM32G474RE](https://www.st.com/en/microcontrollers-microprocessors/stm32g474re.html) | `NUCLEO_G474RE` | 1.7.0 |  |
+| [Nucleo G564RE](https://www.st.com/en/evaluation-tools/nucleo-g564re.html) | [STM32G564RE](https://www.st.com/en/microcontrollers-microprocessors/stm32g564re.html) | `NUCLEO_G564RE` | Next release |  |
 | [Nucleo H503RB](https://www.st.com/en/evaluation-tools/nucleo-h503rb.html) | [STM32H503RB](https://www.st.com/en/microcontrollers-microprocessors/stm32h503rb.html) | `NUCLEO_H503RB` | 2.7.0 |  |
 | [Nucleo H533RE](https://www.st.com/en/evaluation-tools/nucleo-h533re.html) | [STM32H533RE](https://www.st.com/en/microcontrollers-microprocessors/stm32h533re.html) | `NUCLEO_H533RE` | 3.1.0 |  |
 | [Nucleo L010RB](https://www.st.com/en/evaluation-tools/nucleo-l010rb.html) | [STM32L010RB](https://www.st.com/en/microcontrollers-microprocessors/stm32l010rb.html) | `NUCLEO_L010RB` | 2.1.0 |  |
@@ -974,6 +975,23 @@
 | Generic G4A1RETx | [STM32G4A1RE](https://www.st.com/en/microcontrollers-microprocessors/stm32g4a1re.html) | `GENERIC_G4A1RETX` | 2.3.0 |  |
 | Generic G4A1REYx | [STM32G4A1RE](https://www.st.com/en/microcontrollers-microprocessors/stm32g4a1re.html) | `GENERIC_G4A1REYX` | 2.3.0 |  |
 | Generic G4A1VETx | [STM32G4A1VE](https://www.st.com/en/microcontrollers-microprocessors/stm32g4a1ve.html) | `GENERIC_G4A1VETX` | 2.4.0 |  |
+
+### Generic STM32G5 series boards
+
+| Board | STM32 MCU | `build.board` | First release | Notes |
+| --- | --- | --- | --- | --- |
+| Generic G553RBTx | [STM32G553RB](https://www.st.com/en/microcontrollers-microprocessors/stm32g553rb.html) | `GENERIC_G553RBTX` | Next release |  |
+| Generic G553RCTx | [STM32G553RC](https://www.st.com/en/microcontrollers-microprocessors/stm32g553rc.html) | `GENERIC_G553RCTX` | Next release |  |
+| Generic G553RETx | [STM32G553RE](https://www.st.com/en/microcontrollers-microprocessors/stm32g553re.html) | `GENERIC_G553RETX` | Next release |  |
+| Generic G554RETx | [STM32G554RE](https://www.st.com/en/microcontrollers-microprocessors/stm32g554re.html) | `GENERIC_G554RETX` | Next release |  |
+| Generic G554RETxZ | [STM32G554RE](https://www.st.com/en/microcontrollers-microprocessors/stm32g554re.html) | `GENERIC_G554RETXZ` | Next release |  |
+| Generic G563RETx | [STM32G563RE](https://www.st.com/en/microcontrollers-microprocessors/stm32g563re.html) | `GENERIC_G563RETX` | Next release |  |
+| Generic G564RBTx | [STM32G564RB](https://www.st.com/en/microcontrollers-microprocessors/stm32g564rb.html) | `GENERIC_G564RBTX` | Next release |  |
+| Generic G564RBTxZ | [STM32G564RB](https://www.st.com/en/microcontrollers-microprocessors/stm32g564rb.html) | `GENERIC_G564RBTXZ` | Next release |  |
+| Generic G564RCTx | [STM32G564RC](https://www.st.com/en/microcontrollers-microprocessors/stm32g564rc.html) | `GENERIC_G564RCTX` | Next release |  |
+| Generic G564RCTxZ | [STM32G564RC](https://www.st.com/en/microcontrollers-microprocessors/stm32g564rc.html) | `GENERIC_G564RCTXZ` | Next release |  |
+| Generic G564RETx | [STM32G564RE](https://www.st.com/en/microcontrollers-microprocessors/stm32g564re.html) | `GENERIC_G564RETX` | Next release |  |
+| Generic G564RETxZ | [STM32G564RE](https://www.st.com/en/microcontrollers-microprocessors/stm32g564re.html) | `GENERIC_G564RETXZ` | Next release |  |
 
 ### Generic STM32H5 series boards
 
