@@ -63,6 +63,7 @@ nav:
       - Custom Boards: customization/Custom-board-based-on-a-core.md
       - Build Options: customization/Customize-build-options-using-build_opt.h.md
       - HAL Configuration: customization/HAL-configuration.md
+      - Linker Script: customization/Linker-script.md
     - IDE:
       - Overview: development/ide/overview.md
       - PlatformIO: development/ide/PlatformIO.md
