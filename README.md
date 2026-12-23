@@ -50,7 +50,7 @@ Advanced users can use the repository to benefit from the latest development. Se
 
 To build sketches with CMake, see the [STM32duino CMake build documentation](https://stm32duino.github.io/latest/cmake/STM32duino-CMake-Build-System/).
 
-Users can add an STM32-based board by following [Add a board variant](https://stm32duino.github.io/latest/development/Add-a-new-variant/).
+Users can add an STM32-based board by following [Add a board variant](https://stm32duino.github.io/latest/development/Add-a-new-variant/overview/).
 
 ## Supported boards
 
