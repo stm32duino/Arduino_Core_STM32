@@ -32,6 +32,8 @@ Use one or more of these option types:
 
 Options are passed to the toolchain, so unsupported or incompatible options can make the build fail. Check the compiler and linker documentation for options that depend on a specific toolchain version or target.
 
+The Arduino IDE and Arduino CLI only use this file to compile. Linker options such as `-Wl,-T,<file>` are not passed to the link command. To change the memory layout, see [Linker script](Linker-script.md).
+
 ## Examples
 
 Enable or disable an STM32 HAL module:
