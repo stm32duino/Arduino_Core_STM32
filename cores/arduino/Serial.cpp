@@ -333,6 +333,9 @@ void Uart::init(PinName _rx, PinName _tx, PinName _rts, PinName _cts)
   _serial.tx_buff = _tx_buffer;
   _serial.tx_head = 0;
   _serial.tx_tail = 0;
+  _serial.rx_context = this;
+  _serial.rx_pending_callback = _rx_pending_irq;
+  _serial.rx_pending = 0;
 }
 
 void Uart::configForLowPower(void)
@@ -364,6 +367,34 @@ void Uart::_rx_complete_irq(serial_t *obj)
     if (i != obj->rx_tail) {
       obj->rx_buff[obj->rx_head] = c;
       obj->rx_head = i;
+
+      Uart *uart = static_cast<Uart *>(obj->rx_context);
+      if (uart->_ready && uart->_receiveCallback) {
+        if (__get_IPSR() == (static_cast<uint32_t>(obj->irq) + 16U)) {
+          uart->_receiveCallback();
+        } else {
+          // TX polling can service RX outside this UART's interrupt.
+          const uint32_t primask = core_critical_enter();
+          ++obj->rx_pending;
+          NVIC_SetPendingIRQ(obj->irq);
+          core_critical_exit(primask);
+        }
+      }
+    }
+  }
+}
+
+void Uart::_rx_pending_irq(serial_t *obj)
+{
+  Uart *uart = static_cast<Uart *>(obj->rx_context);
+  const uint32_t primask = core_critical_enter();
+  const uint32_t pending = obj->rx_pending;
+  obj->rx_pending = 0;
+  core_critical_exit(primask);
+
+  if (uart->_ready && uart->_receiveCallback) {
+    for (uint32_t count = 0; count < pending; ++count) {
+      uart->_receiveCallback();
     }
   }
 }
@@ -512,7 +543,10 @@ void Uart::begin(unsigned long baud, uint16_t config)
 
 void Uart::end()
 {
+  const uint32_t primask = core_critical_enter();
   _ready = false;
+  _serial.rx_pending = 0;
+  core_critical_exit(primask);
 
   // wait for transmission of outgoing data
   flush(TX_TIMEOUT);
@@ -521,6 +555,14 @@ void Uart::end()
 
   // clear any received data
   _serial.rx_head = _serial.rx_tail;
+}
+
+void Uart::onReceive(callback_function_t callback)
+{
+  const uint32_t primask = core_critical_enter();
+  _receiveCallback.swap(callback);
+  _serial.rx_pending = 0;
+  core_critical_exit(primask);
 }
 
 int Uart::available(void)

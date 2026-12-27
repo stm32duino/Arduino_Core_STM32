@@ -113,6 +113,16 @@ struct serial_s {
   volatile uint16_t tx_tail;
   /** Number of bytes of the transfer in progress */
   size_t tx_size;
+  /** Owning Uart object for sketch receive notifications */
+  void *rx_context;
+  /** Delivers deferred receive notifications in the UART IRQ */
+  void (*rx_pending_callback)(serial_t *);
+  /** Number of receive notifications deferred by UART polling */
+  volatile uint32_t rx_pending;
+#if !defined(__CORTEX_M) || (__CORTEX_M == 0U)
+  /** IRQ dispatch in progress on cores without NVIC active bits */
+  volatile bool irq_active;
+#endif
 };
 
 /* Exported constants --------------------------------------------------------*/

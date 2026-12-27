@@ -162,9 +162,27 @@ static void uart_irq_dispatch(uint8_t index)
   if (uart_irq_hooks[index] != NULL) {
     uart_irq_hooks[index]();
   } else if (uart_handlers[index] != NULL) {
+    serial_t *obj = get_serial_obj(uart_handlers[index]);
+#if !defined(__CORTEX_M) || (__CORTEX_M == 0U)
+    /* Cover the pending check as well as HAL to keep RX notifications ordered. */
+    obj->irq_active = true;
+#endif
+    if (obj->rx_pending != 0U) {
+      obj->rx_pending_callback(obj);
+    }
     HAL_UART_IRQHandler(uart_handlers[index]);
+#if !defined(__CORTEX_M) || (__CORTEX_M == 0U)
+    obj->irq_active = false;
+#endif
   }
 }
+
+#if defined(STM32F091xC) || defined(STM32F098xx)
+static bool uart_rx_notification_pending(uint8_t index)
+{
+  return uart_handlers[index] != NULL && get_serial_obj(uart_handlers[index])->rx_pending != 0U;
+}
+#endif
 
 uint8_t serial_rx_active(serial_t *obj)
 {
@@ -416,22 +434,23 @@ void USART3_IRQHandler(void)
   HAL_NVIC_ClearPendingIRQ(USART3_IRQn);
 #endif
 #if defined(STM32F091xC) || defined (STM32F098xx)
-  if (__HAL_GET_PENDING_IT(HAL_ITLINE_USART3) != RESET) {
+  /* Software-pended receive notifications do not set a peripheral flag. */
+  if (__HAL_GET_PENDING_IT(HAL_ITLINE_USART3) != RESET || uart_rx_notification_pending(UART3_INDEX)) {
     uart_irq_dispatch(UART3_INDEX);
   }
-  if (__HAL_GET_PENDING_IT(HAL_ITLINE_USART4) != RESET) {
+  if (__HAL_GET_PENDING_IT(HAL_ITLINE_USART4) != RESET || uart_rx_notification_pending(UART4_INDEX)) {
     uart_irq_dispatch(UART4_INDEX);
   }
-  if (__HAL_GET_PENDING_IT(HAL_ITLINE_USART5) != RESET) {
+  if (__HAL_GET_PENDING_IT(HAL_ITLINE_USART5) != RESET || uart_rx_notification_pending(UART5_INDEX)) {
     uart_irq_dispatch(UART5_INDEX);
   }
-  if (__HAL_GET_PENDING_IT(HAL_ITLINE_USART6) != RESET) {
+  if (__HAL_GET_PENDING_IT(HAL_ITLINE_USART6) != RESET || uart_rx_notification_pending(UART6_INDEX)) {
     uart_irq_dispatch(UART6_INDEX);
   }
-  if (__HAL_GET_PENDING_IT(HAL_ITLINE_USART7) != RESET) {
+  if (__HAL_GET_PENDING_IT(HAL_ITLINE_USART7) != RESET || uart_rx_notification_pending(UART7_INDEX)) {
     uart_irq_dispatch(UART7_INDEX);
   }
-  if (__HAL_GET_PENDING_IT(HAL_ITLINE_USART8) != RESET) {
+  if (__HAL_GET_PENDING_IT(HAL_ITLINE_USART8) != RESET || uart_rx_notification_pending(UART8_INDEX)) {
     uart_irq_dispatch(UART8_INDEX);
   }
 #else
