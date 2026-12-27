@@ -60,20 +60,8 @@ uint8_t SPIClass::transfer(uint8_t data, bool skipReceive)
 
 uint16_t SPIClass::transfer16(uint16_t data, bool skipReceive)
 {
-  uint16_t tmp;
-
-  if (_spiSettings.getBitOrder()) {
-    tmp = ((data & 0xff00) >> 8) | ((data & 0xff) << 8);
-    data = tmp;
-  }
-  spi_transfer(&_spi, (uint8_t *)&data, (!skipReceive) ? (uint8_t *)&data : NULL, sizeof(uint16_t));
-
-  if (_spiSettings.getBitOrder()) {
-    tmp = ((data & 0xff00) >> 8) | ((data & 0xff) << 8);
-    data = tmp;
-  }
-
-  return data;
+  const uint16_t received = spi_transfer16(&_spi, data);
+  return skipReceive ? data : received;
 }
 
 void SPIClass::transfer(void *buf, size_t count, bool skipReceive)

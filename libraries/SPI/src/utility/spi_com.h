@@ -137,6 +137,13 @@ void spi_deinit(spi_t *obj);
   */
 spi_status_e spi_transfer(spi_t *obj, const uint8_t *tx_buffer, uint8_t *rx_buffer, uint16_t len);
 /**
+  * @brief  Exchange one 16-bit SPI frame.
+  * @param  obj Pointer to spi_t structure.
+  * @param  data Word to transmit in the configured bit order.
+  * @return Received word.
+  */
+uint16_t spi_transfer16(spi_t *obj, uint16_t data);
+/**
   * @brief  Return the clock frequency of an SPI instance.
   * @param  obj Pointer to spi_t structure.
   * @return Clock frequency of the instance, or SystemCoreClock if not found.
