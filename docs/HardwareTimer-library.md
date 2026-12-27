@@ -16,10 +16,11 @@ __Example__:
 
 Each timer may provide several channels. All channels of the same timer share the same counter, prescaler, and overflow value, and therefore have the same period/frequency. Only their compare values, duty cycles, or capture events can differ.
 
-> [!WARNING]
-> For genericity purpose, HardwareTimer library uses all timers like a 16bits timer (even if some may be wider).
+The configured tick period can use the native counter width. A 16-bit timer accepts up to 65536 ticks and a 32-bit timer up to 4294967296 ticks. The initial period remains 65536 ticks on both. The prescaler still supports factors from 1 to 65536.
 
-This limits the directly configured counter period and compare values to the 16-bit range. Longer periods can often be obtained by increasing the prescaler.
+`setOverflow()` takes a `uint64_t` and `getOverflow()` returns a `uint64_t`. Existing calls that pass a 32-bit value still work. Store the result in a `uint64_t` when the period may exceed 32 bits. Update declarations that name either exact member-function type and rebuild code compiled against the old API.
+
+Tick and microsecond requests above the hardware limit saturate. A zero-hertz request leaves the configuration unchanged, and frequencies above the timer clock select a one-tick period. On a 32-bit timer, microsecond and hertz requests select the smallest prescale factor whose counter period fits. A 16-bit timer retains the existing microsecond conversion and prescale factor selection for representable requests. Results are quantized to hardware ticks. At the maximum auto-reload value, PWM compare can reach one tick short of a full period.
 
 
 ##  2. <a name='API'></a>API
@@ -35,8 +36,8 @@ This limits the directly configured counter period and compare values to the 16-
     void setPrescaleFactor(uint32_t prescaler); // set prescaler register (which is factor value - 1)
     uint32_t getPrescaleFactor();
 
-    void setOverflow(uint32_t val, TimerFormat_t format = TICK_FORMAT); // set AutoReload register depending on format provided
-    uint32_t getOverflow(TimerFormat_t format = TICK_FORMAT); // return overflow depending on format provided
+    void setOverflow(uint64_t val, TimerFormat_t format = TICK_FORMAT); // set AutoReload register depending on format provided
+    uint64_t getOverflow(TimerFormat_t format = TICK_FORMAT); // return overflow depending on format provided
 
     void setPWM(uint32_t channel, PinName pin, uint32_t frequency, uint32_t dutycycle, callback_function_t PeriodCallback = nullptr, callback_function_t CompareCallback = nullptr); // Set all in one command freq in HZ, Duty in percentage. Including both interrupt.
     void setPWM(uint32_t channel, uint32_t pin, uint32_t frequency, uint32_t dutycycle, callback_function_t PeriodCallback = nullptr, callback_function_t CompareCallback = nullptr);
@@ -173,7 +174,7 @@ Then it is possible to configure *overflow* (also called rollover or update). Th
 
 For __output__ it correspond to period or frequency.
 
-For __input capture__ it is suggested to use max value: 0x10000 to avoid rollover before capture occurs .
+For __input capture__, configure the full period for the timer width to reduce rollovers between captured edges.
 
 > [!NOTE]
 > Configuration of *prescaler* is automatic when using method `setOverflow` with `format == MICROSEC_FORMAT` or `format == HERTZ_FORMAT`.
@@ -182,12 +183,15 @@ For __input capture__ it is suggested to use max value: 0x10000 to avoid rollove
 > *overflow* is common to all channel.
 
 > [!NOTE]
-> *Overflow* range: [1.. 0x10000] (Hardware register will range [0..0xFFFF]).
+> *Overflow* in ticks ranges from 1 to 65536 on a 16-bit timer and from 1 to 4294967296 on a 32-bit timer. ARR stores this value minus one.
 
 __Example__:
 ```C++
     timer.setOverflow(10000); // Default format is TICK_FORMAT. Rollover occurs after 10000 ticks (the counter runs from 0 to 9999)
     timer.setOverflow(10000, TICK_FORMAT);
+    // For a 32-bit timer, use the whole counter range:
+    // timer.setOverflow(uint64_t{1} << 32, TICK_FORMAT);
+    // uint64_t period = timer.getOverflow(TICK_FORMAT);
     timer.setOverflow(10000, MICROSEC_FORMAT); // 10000 microseconds = 10 milliseconds
     timer.setOverflow(10000, HERTZ_FORMAT); // 10 kHz
 ```
@@ -198,7 +202,7 @@ Then it is possible to configure *CaptureCompare* (channel specific CaptureCompa
 > *CaptureCompare* is for one channel only.
 
 > [!NOTE]
-> *CaptureCompare* range: [0.. 0xFFFF]
+> *CaptureCompare* in ticks ranges from 0 to 0xFFFF on a 16-bit timer and from 0 to 0xFFFFFFFF on a 32-bit timer.
 
 __Example__:
 ```C++
@@ -390,6 +394,4 @@ New optional parameter *destruct* has been added to *noTone* to decide whether t
 noTone(uint8_t _pin, bool destruct = false)
 ```
 ##  6. <a name= Restriction ></a> Restriction
-There is a special case where period is set to its maximum value 0xFFFF and 100% duty cycle is requested.
-It is not possible to achieve this from hardware point of view (except changing mode to `TIMER_OUTPUT_COMPARE_FORCED_ACTIVE`).
-In this specific case there will be 1 tick (the last one) which will be LOW. Then we lose only 1 tick out of 65535 => 99,998..%
+When ARR is at the native maximum, a PWM 100% request would need a CCR one larger than ARR. CCR saturates at the native maximum, leaving the last tick low in PWM mode 1. Use `TIMER_OUTPUT_COMPARE_FORCED_ACTIVE` when the output needs to remain active.
