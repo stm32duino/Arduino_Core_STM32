@@ -9,12 +9,12 @@ To write the linker script of a new variant, see the [generic variant guide](../
 Two scripts are passed to the linker by `recipe.c.combine.pattern` in [`platform.txt`](https://github.com/stm32duino/Arduino_Core_STM32/blob/main/platform.txt):
 
 ```text
-"-Wl,--default-script={build.variant.path}/{build.ldscript}" "-Wl,--script={build.system.path}/ldscript.ld"
+"-Wl,--default-script={build.path}/ldscript.ld" "-Wl,--script={build.system.path}/ldscript.ld"
 ```
 
 | Script | Role |
 | --- | --- |
-| `variants/<series>/<variant>/ldscript.ld` | Main script: memory regions, sections, heap and stack sizes. |
+| `{build.path}/ldscript.ld` | Main script: memory regions, sections, heap and stack sizes. |
 | `system/ldscript.ld` | Common to all boards. Adds the `.noinit` section after `.bss`, for variables that keep their value across a reset. |
 
 `build.ldscript` is `ldscript.ld` by default. A board that shares a variant folder but needs another layout sets it to another file of that folder in `boards.txt`:
@@ -23,8 +23,9 @@ Two scripts are passed to the linker by `recipe.c.combine.pattern` in [`platform
 GenH7.menu.pnum.DAISY_SEED.build.ldscript=DAISY_SEED.ld
 ```
 
-> [!IMPORTANT]
-> The script is always searched in the variant folder. An `ldscript.ld` file in the sketch folder is ignored, without any warning. Linker options in [`build_opt.h`](Customize-build-options-using-build_opt.h.md) are ignored too: with the Arduino IDE and Arduino CLI, this file is only used to compile, not to link.
+Before linking, the prebuild hook copies the sketch's `ldscript.ld` to the build folder if present. Otherwise it copies `{build.variant.path}/{build.ldscript}`, including any board-specific filename. The common `system/ldscript.ld` is used in both cases.
+
+Linker options in [`build_opt.h`](Customize-build-options-using-build_opt.h.md) have no effect because the Arduino IDE and Arduino CLI use that file only for compilation.
 
 ## Memory layout properties
 
@@ -60,7 +61,7 @@ MEMORY
 | Upload address with STM32CubeProgrammer | `upload.address` + `build.flash_offset`, because a `.bin` file has no address. |
 | Upload address with OpenOCD or Black Magic Probe | The `.elf` file, so the linker script. |
 
-A script with a hard-coded flash address and a `build.flash_offset` left at `0x0` therefore builds without error, but the interrupts use the vector table at the start of the flash, and STM32CubeProgrammer writes the application over the bootloader. Always change the offset with `build.flash_offset`.
+A variant script with a hard-coded flash address and a `build.flash_offset` left at `0x0` therefore builds without error, but the interrupts use the vector table at the start of the flash, and STM32CubeProgrammer writes the application over the bootloader. Always change the offset with `build.flash_offset`.
 
 The STM32F0 has no `VTOR` register. Setting the offset is not enough: the vector table must also be copied to the start of the RAM, and the RAM remapped at address 0.
 
@@ -108,30 +109,19 @@ Do not reduce `upload.maximum_size` for the application: the offset is already s
 
 A different script is only needed when the properties above are not enough, for example to add a memory region or a section.
 
-With Arduino CLI, add a second `--default-script` option. The last one is used:
+Copy your board's linker script to the folder containing the main `.ino` file and name it `ldscript.ld`. Edit this copy to change the layout. The build prints `Using sketch linker script:` followed by the path. Remove the file to use the board script again.
 
-```console
-arduino-cli compile --fqbn <fqbn> \
-  --build-property 'compiler.c.elf.extra_flags="-Wl,--default-script={build.source.path}/ldscript.ld"' \
-  <sketch-directory>
-```
+For a sketch-local script, the linker checks that the vector section starts at `upload.address + build.flash_offset`. This check does not apply to the STM32MP1, which has a separate vector region in RAM. If the check fails, compare the `MEMORY` block with the board's flash offset.
 
-The Arduino IDE has no setting for this in the sketch folder. The same property can be set in a `platform.local.txt` file next to `platform.txt`, but it then applies to every sketch, and those without an `ldscript.ld` file no longer link. In a board menu, as above, it is only used when the option is selected:
-
-```text
-GenL0.menu.flash_layout.custom=Linker script of the sketch
-GenL0.menu.flash_layout.custom.build.flash_offset=0x5600
-GenL0.menu.flash_layout.custom.compiler.c.elf.extra_flags="-Wl,--default-script={build.source.path}/ldscript.ld"
-```
-
-In both cases, also set `build.flash_offset` if the script places the firmware after a bootloader: see [What depends on the flash offset](#what-depends-on-the-flash-offset).
+> [!WARNING]
+> A local script cannot set `build.flash_offset`. For an application after a bootloader, [set the offset](#place-an-application-after-a-bootloader) for both compilation and upload. The link check cannot verify the options passed to a separate upload command.
 
 ### Requirements for a custom script
 
 Start from a copy of the script of your variant, and keep:
 
 - The `LD_FLASH_OFFSET`, `LD_MAX_SIZE` and `LD_MAX_DATA_SIZE` symbols in the `MEMORY` block.
-- The vector table section first in flash: `.isr_vector`, or `.vectors` for the STM32C5.
+- The vector table section first in flash: `.isr_vector`, `.vectors` for the STM32C5, or `.intvec` for the STM32WB0 and STM32WL3.
 - The `.bss` output section: `system/ldscript.ld` inserts `.noinit` after it.
 - The symbols used by the startup code and by `_sbrk()`: `_estack`, `_sidata`, `_sdata`, `_edata`, `_sbss`, `_ebss`, `_end` and `_Min_Stack_Size`. The STM32C5 scripts use other names, such as `HEAP_SIZE`, `STACK_SIZE` and `end`.
 
@@ -165,6 +155,6 @@ The `<sketch>.ino.map` file, in the same folder, lists the memory regions and th
 | Symptom | Cause |
 | --- | --- |
 | ``region `FLASH' overflowed`` | The firmware is larger than `upload.maximum_size - build.flash_offset`. |
-| The changes of `ldscript.ld` have no effect | The file is in the sketch folder, or the board uses another `build.ldscript`. Look for `--default-script` in the verbose output. |
+| The changes of `ldscript.ld` have no effect | Check that `ldscript.ld` is next to the main `.ino` file. Look for `Using sketch linker script:` in the verbose output. |
 | The application starts, then stops at the first interrupt | `SCB->VTOR` does not match the link address. Check `build.flash_offset` and the `MEMORY` block. |
 | The bootloader is erased by the upload | `build.flash_offset` was not set for the upload. |
