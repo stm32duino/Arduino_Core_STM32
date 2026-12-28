@@ -5,10 +5,34 @@ BUILD_SOURCE_PATH="$2"
 BOARD_PLATFORM_PATH="$3"
 BUILD_USB="$4"
 BUILD_VIRTIO="$5"
+VARIANT_LDSCRIPT="$6"
+VECTOR_ADDRESS="$7"
+BUILD_SERIES="$8"
 
 # Create sketch dir if not exists
 if [ ! -f "$BUILD_PATH/sketch" ]; then
   mkdir -p "$BUILD_PATH/sketch"
+fi
+
+# Refresh the build copy even when the sketch script was removed.
+if [ -f "$BUILD_SOURCE_PATH/ldscript.ld" ]; then
+  echo "Using sketch linker script: $BUILD_SOURCE_PATH/ldscript.ld"
+  cp -f "$BUILD_SOURCE_PATH/ldscript.ld" "$BUILD_PATH/ldscript.ld" || exit 1
+
+  # Check the vector address against the board offset used for startup and
+  # binary uploads. The STM32MP1 boots from RAM with a separate vector region.
+  case "$BUILD_SERIES" in
+    STM32C5xx) vector_section=.vectors ;;
+    STM32WB0x | STM32WL3x) vector_section=.intvec ;;
+    STM32MP1xx) vector_section= ;;
+    *) vector_section=.isr_vector ;;
+  esac
+  if [ -n "$vector_section" ]; then
+    printf '\nASSERT(ADDR(%s) == %s, "Check ldscript.ld and build.flash_offset: vector address mismatch")\n' \
+      "$vector_section" "$VECTOR_ADDRESS" >>"$BUILD_PATH/ldscript.ld" || exit 1
+  fi
+else
+  cp -f "$VARIANT_LDSCRIPT" "$BUILD_PATH/ldscript.ld" || exit 1
 fi
 
 # Create empty build.opt or clear it if build_opt.h does not exists in the original sketch dir
